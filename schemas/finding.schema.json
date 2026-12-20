@@ -1,0 +1,171 @@
+{
+  "$defs": {
+    "HealthAssessment": {
+      "enum": [
+        "unknown",
+        "within_reference",
+        "warming",
+        "advisory",
+        "critical"
+      ],
+      "title": "HealthAssessment",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Output of one health rule at one moment.\n\n``proposed`` is what the rule computed. ``assessment`` is what the\nproduct may state: it stays ``unknown`` unless every input is\ncross-validated vehicle data and the rule basis is not illustrative.",
+  "properties": {
+    "assessment": {
+      "$ref": "#/$defs/HealthAssessment"
+    },
+    "basis": {
+      "enum": [
+        "illustrative",
+        "oem",
+        "observed",
+        "user",
+        "vehicle_reported"
+      ],
+      "title": "Basis",
+      "type": "string"
+    },
+    "context": {
+      "additionalProperties": {
+        "anyOf": [
+          {
+            "type": "number"
+          },
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "title": "Context",
+      "type": "object"
+    },
+    "epoch": {
+      "minimum": 0,
+      "title": "Epoch",
+      "type": "integer"
+    },
+    "explanation": {
+      "title": "Explanation",
+      "type": "string"
+    },
+    "gate_reason": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Gate Reason"
+    },
+    "proposed": {
+      "$ref": "#/$defs/HealthAssessment"
+    },
+    "record": {
+      "const": "finding",
+      "default": "finding",
+      "title": "Record",
+      "type": "string"
+    },
+    "rule_id": {
+      "title": "Rule Id",
+      "type": "string"
+    },
+    "rule_version": {
+      "title": "Rule Version",
+      "type": "string"
+    },
+    "signals": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Signals",
+      "type": "array"
+    },
+    "since_ns": {
+      "minimum": 0,
+      "title": "Since Ns",
+      "type": "integer"
+    },
+    "state": {
+      "enum": [
+        "raised",
+        "updated",
+        "cleared",
+        "unknown"
+      ],
+      "title": "State",
+      "type": "string"
+    },
+    "t_ns": {
+      "minimum": 0,
+      "title": "T Ns",
+      "type": "integer"
+    },
+    "threshold": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Threshold"
+    },
+    "title": {
+      "title": "Title",
+      "type": "string"
+    },
+    "unit": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Unit"
+    },
+    "value": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Value"
+    }
+  },
+  "required": [
+    "rule_id",
+    "rule_version",
+    "title",
+    "state",
+    "proposed",
+    "assessment",
+    "basis",
+    "signals",
+    "explanation",
+    "since_ns",
+    "t_ns",
+    "epoch"
+  ],
+  "title": "Finding",
+  "type": "object"
+}

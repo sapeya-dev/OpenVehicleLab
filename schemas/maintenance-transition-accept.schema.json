@@ -1,0 +1,477 @@
+{
+  "$defs": {
+    "BatteryScope": {
+      "additionalProperties": false,
+      "properties": {
+        "connection_epoch": {
+          "minimum": 1,
+          "title": "Connection Epoch",
+          "type": "integer"
+        },
+        "end_ns": {
+          "minimum": 0,
+          "title": "End Ns",
+          "type": "integer"
+        },
+        "session_id": {
+          "title": "Session Id",
+          "type": "string"
+        },
+        "start_ns": {
+          "minimum": 0,
+          "title": "Start Ns",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "session_id",
+        "connection_epoch",
+        "start_ns",
+        "end_ns"
+      ],
+      "title": "BatteryScope",
+      "type": "object"
+    },
+    "ConfigurationEpoch": {
+      "additionalProperties": false,
+      "description": "One vehicle configuration a baseline may be reused within.\n\nA change of profile, decoder or reported calibration starts a new epoch, so\nhistory from before a change is never silently compared with after it.",
+      "properties": {
+        "calibrations": {
+          "default": [],
+          "description": "Sorted 'ECU=calibration id' pairs that were observed",
+          "items": {
+            "type": "string"
+          },
+          "title": "Calibrations",
+          "type": "array"
+        },
+        "decoder_version": {
+          "title": "Decoder Version",
+          "type": "string"
+        },
+        "epoch_id": {
+          "title": "Epoch Id",
+          "type": "string"
+        },
+        "profile_hash": {
+          "title": "Profile Hash",
+          "type": "string"
+        },
+        "profile_id": {
+          "title": "Profile Id",
+          "type": "string"
+        },
+        "source": {
+          "default": "session_header",
+          "enum": [
+            "session_header",
+            "manual"
+          ],
+          "title": "Source",
+          "type": "string"
+        },
+        "synthetic": {
+          "title": "Synthetic",
+          "type": "boolean"
+        },
+        "vehicle_ref": {
+          "description": "Pseudonymous local vehicle identity; never VIN text",
+          "title": "Vehicle Ref",
+          "type": "string"
+        }
+      },
+      "required": [
+        "epoch_id",
+        "vehicle_ref",
+        "synthetic",
+        "profile_id",
+        "profile_hash",
+        "decoder_version"
+      ],
+      "title": "ConfigurationEpoch",
+      "type": "object"
+    },
+    "HistoryCandidate": {
+      "additionalProperties": false,
+      "properties": {
+        "acquisition_fingerprint": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Acquisition Fingerprint",
+          "type": "string"
+        },
+        "assigned_partition_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Assigned Partition Id"
+        },
+        "configuration": {
+          "$ref": "#/$defs/ConfigurationEpoch"
+        },
+        "recording_end_utc_ns": {
+          "pattern": "^(0|[1-9][0-9]{0,20})$",
+          "title": "Recording End Utc Ns",
+          "type": "string"
+        },
+        "recording_start_utc_ns": {
+          "pattern": "^(0|[1-9][0-9]{0,20})$",
+          "title": "Recording Start Utc Ns",
+          "type": "string"
+        },
+        "scope": {
+          "$ref": "#/$defs/BatteryScope"
+        },
+        "scope_end_utc_ns": {
+          "pattern": "^(0|[1-9][0-9]{0,20})$",
+          "title": "Scope End Utc Ns",
+          "type": "string"
+        },
+        "scope_start_utc_ns": {
+          "pattern": "^(0|[1-9][0-9]{0,20})$",
+          "title": "Scope Start Utc Ns",
+          "type": "string"
+        },
+        "source": {
+          "$ref": "#/$defs/RawRef"
+        }
+      },
+      "required": [
+        "source",
+        "configuration",
+        "acquisition_fingerprint",
+        "recording_start_utc_ns",
+        "recording_end_utc_ns",
+        "scope_start_utc_ns",
+        "scope_end_utc_ns",
+        "scope"
+      ],
+      "title": "HistoryCandidate",
+      "type": "object"
+    },
+    "HistoryPartition": {
+      "additionalProperties": false,
+      "properties": {
+        "configuration": {
+          "$ref": "#/$defs/ConfigurationEpoch"
+        },
+        "created_utc": {
+          "title": "Created Utc",
+          "type": "string"
+        },
+        "declared_by": {
+          "maxLength": 120,
+          "minLength": 1,
+          "title": "Declared By",
+          "type": "string"
+        },
+        "format": {
+          "const": "toyotascan.history-partition",
+          "default": "toyotascan.history-partition",
+          "title": "Format",
+          "type": "string"
+        },
+        "format_version": {
+          "const": 1,
+          "default": 1,
+          "title": "Format Version",
+          "type": "integer"
+        },
+        "interpretation": {
+          "const": "Operator-declared unchanged vehicle/pack configuration; not independently verified.",
+          "default": "Operator-declared unchanged vehicle/pack configuration; not independently verified.",
+          "title": "Interpretation",
+          "type": "string"
+        },
+        "label": {
+          "maxLength": 120,
+          "minLength": 1,
+          "title": "Label",
+          "type": "string"
+        },
+        "maintenance_transition_required": {
+          "anyOf": [
+            {
+              "const": true,
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Present only on AR11 transition groups; a matching immutable reservation is mandatory.",
+          "title": "Maintenance Transition Required"
+        },
+        "partition_id": {
+          "default": "",
+          "title": "Partition Id",
+          "type": "string"
+        },
+        "rationale": {
+          "maxLength": 2000,
+          "minLength": 1,
+          "title": "Rationale",
+          "type": "string"
+        }
+      },
+      "required": [
+        "configuration",
+        "label",
+        "declared_by",
+        "rationale",
+        "created_utc"
+      ],
+      "title": "HistoryPartition",
+      "type": "object"
+    },
+    "HistorySelection": {
+      "additionalProperties": false,
+      "properties": {
+        "expected_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Expected Sha256",
+          "type": "string"
+        },
+        "scope": {
+          "$ref": "#/$defs/BatteryScope"
+        }
+      },
+      "required": [
+        "scope",
+        "expected_sha256"
+      ],
+      "title": "HistorySelection",
+      "type": "object"
+    },
+    "RawRef": {
+      "additionalProperties": false,
+      "description": "A raw session file this derivation read.",
+      "properties": {
+        "decoder_version": {
+          "title": "Decoder Version",
+          "type": "string"
+        },
+        "integrity": {
+          "enum": [
+            "verified",
+            "unterminated",
+            "hash_mismatch",
+            "corrupt"
+          ],
+          "title": "Integrity",
+          "type": "string"
+        },
+        "profile_hash": {
+          "title": "Profile Hash",
+          "type": "string"
+        },
+        "session_id": {
+          "title": "Session Id",
+          "type": "string"
+        },
+        "sha256": {
+          "description": "SHA-256 of the file bytes as stored",
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Sha256",
+          "type": "string"
+        },
+        "source_mode": {
+          "title": "Source Mode",
+          "type": "string"
+        }
+      },
+      "required": [
+        "session_id",
+        "sha256",
+        "integrity",
+        "source_mode",
+        "profile_hash",
+        "decoder_version"
+      ],
+      "title": "RawRef",
+      "type": "object"
+    },
+    "TransitionImpact": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "enum": [
+            "baseline",
+            "comparison",
+            "recording",
+            "assignment"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "reason": {
+          "maxLength": 2000,
+          "minLength": 1,
+          "title": "Reason",
+          "type": "string"
+        },
+        "ref_id": {
+          "title": "Ref Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "ref_id",
+        "reason"
+      ],
+      "title": "TransitionImpact",
+      "type": "object"
+    },
+    "TransitionPreview": {
+      "additionalProperties": false,
+      "properties": {
+        "anchor": {
+          "$ref": "#/$defs/HistoryCandidate"
+        },
+        "created_utc": {
+          "title": "Created Utc",
+          "type": "string"
+        },
+        "format": {
+          "const": "toyotascan.maintenance-transition",
+          "default": "toyotascan.maintenance-transition",
+          "title": "Format",
+          "type": "string"
+        },
+        "format_version": {
+          "const": 1,
+          "default": 1,
+          "title": "Format Version",
+          "type": "integer"
+        },
+        "from_partition": {
+          "$ref": "#/$defs/HistoryPartition"
+        },
+        "impacts": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/TransitionImpact"
+          },
+          "title": "Impacts",
+          "type": "array"
+        },
+        "new_partition": {
+          "$ref": "#/$defs/HistoryPartition"
+        },
+        "preview_id": {
+          "default": "",
+          "title": "Preview Id",
+          "type": "string"
+        },
+        "request": {
+          "$ref": "#/$defs/TransitionRequest"
+        },
+        "vehicle_ref": {
+          "maxLength": 160,
+          "minLength": 1,
+          "title": "Vehicle Ref",
+          "type": "string"
+        },
+        "warnings": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Warnings",
+          "type": "array"
+        }
+      },
+      "required": [
+        "vehicle_ref",
+        "request",
+        "from_partition",
+        "new_partition",
+        "anchor",
+        "created_utc"
+      ],
+      "title": "TransitionPreview",
+      "type": "object"
+    },
+    "TransitionRequest": {
+      "additionalProperties": false,
+      "properties": {
+        "actor": {
+          "maxLength": 120,
+          "minLength": 1,
+          "title": "Actor",
+          "type": "string"
+        },
+        "after_anchor": {
+          "$ref": "#/$defs/HistorySelection"
+        },
+        "effective_at_utc": {
+          "title": "Effective At Utc",
+          "type": "string"
+        },
+        "expected_head_id": {
+          "pattern": "^mh-[0-9a-f]{64}$",
+          "title": "Expected Head Id",
+          "type": "string"
+        },
+        "from_partition_id": {
+          "pattern": "^hp-[0-9a-f]{64}$",
+          "title": "From Partition Id",
+          "type": "string"
+        },
+        "label": {
+          "maxLength": 120,
+          "minLength": 1,
+          "title": "Label",
+          "type": "string"
+        },
+        "rationale": {
+          "maxLength": 2000,
+          "minLength": 1,
+          "title": "Rationale",
+          "type": "string"
+        },
+        "trigger_entry_id": {
+          "pattern": "^me-[0-9a-f]{64}$",
+          "title": "Trigger Entry Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "expected_head_id",
+        "trigger_entry_id",
+        "from_partition_id",
+        "after_anchor",
+        "effective_at_utc",
+        "label",
+        "rationale",
+        "actor"
+      ],
+      "title": "TransitionRequest",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "preserve_historical_results_acknowledged": {
+      "const": true,
+      "title": "Preserve Historical Results Acknowledged",
+      "type": "boolean"
+    },
+    "preview": {
+      "$ref": "#/$defs/TransitionPreview"
+    }
+  },
+  "required": [
+    "preview",
+    "preserve_historical_results_acknowledged"
+  ],
+  "title": "TransitionAccept",
+  "type": "object"
+}

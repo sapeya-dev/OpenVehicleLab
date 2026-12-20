@@ -1,0 +1,196 @@
+{
+  "$defs": {
+    "ExchangeStatus": {
+      "description": "Outcome of one diagnostic transaction at the transport boundary.",
+      "enum": [
+        "ok",
+        "no_data",
+        "timeout",
+        "negative_response",
+        "truncated",
+        "adapter_error",
+        "disconnected"
+      ],
+      "title": "ExchangeStatus",
+      "type": "string"
+    },
+    "TimestampQuality": {
+      "enum": [
+        "synthetic_virtual_clock",
+        "host_receive",
+        "source_supplied"
+      ],
+      "title": "TimestampQuality",
+      "type": "string"
+    },
+    "Timestamps": {
+      "additionalProperties": false,
+      "properties": {
+        "quality": {
+          "$ref": "#/$defs/TimestampQuality"
+        },
+        "received_utc": {
+          "title": "Received Utc",
+          "type": "string"
+        },
+        "request_started_monotonic_ns": {
+          "minimum": 0,
+          "title": "Request Started Monotonic Ns",
+          "type": "integer"
+        },
+        "response_completed_monotonic_ns": {
+          "minimum": 0,
+          "title": "Response Completed Monotonic Ns",
+          "type": "integer"
+        },
+        "source_sample_time": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Source Sample Time"
+        },
+        "uncertainty_ms": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Uncertainty Ms"
+        }
+      },
+      "required": [
+        "request_started_monotonic_ns",
+        "response_completed_monotonic_ns",
+        "received_utc",
+        "quality"
+      ],
+      "title": "Timestamps",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "One diagnostic transaction as seen at the transport boundary.\n\n``response_payload`` is the assembled diagnostic payload (service byte\nonward). Adapter framing such as the ELM ``>`` prompt is not payload.",
+  "properties": {
+    "detail": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Detail"
+    },
+    "ecu_id": {
+      "title": "Ecu Id",
+      "type": "string"
+    },
+    "epoch": {
+      "minimum": 1,
+      "title": "Epoch",
+      "type": "integer"
+    },
+    "query_id": {
+      "title": "Query Id",
+      "type": "string"
+    },
+    "raw_adapter_text": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Adapter text between command and prompt, when the transport is text framed",
+      "title": "Raw Adapter Text"
+    },
+    "record": {
+      "const": "exchange",
+      "default": "exchange",
+      "title": "Record",
+      "type": "string"
+    },
+    "request_payload": {
+      "pattern": "^([0-9A-F]{2})*$",
+      "title": "Request Payload",
+      "type": "string"
+    },
+    "responder_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Responder Id"
+    },
+    "response_payload": {
+      "anyOf": [
+        {
+          "pattern": "^([0-9A-F]{2})*$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Response Payload"
+    },
+    "seq": {
+      "minimum": 0,
+      "title": "Seq",
+      "type": "integer"
+    },
+    "status": {
+      "$ref": "#/$defs/ExchangeStatus"
+    },
+    "timestamps": {
+      "$ref": "#/$defs/Timestamps"
+    },
+    "transaction": {
+      "anyOf": [
+        {
+          "minimum": 0,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Shared by every reply to one request (multi-ECU answers)",
+      "title": "Transaction"
+    }
+  },
+  "required": [
+    "seq",
+    "epoch",
+    "query_id",
+    "ecu_id",
+    "request_payload",
+    "status",
+    "timestamps"
+  ],
+  "title": "Exchange",
+  "type": "object"
+}

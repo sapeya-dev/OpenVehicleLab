@@ -1,0 +1,286 @@
+{
+  "$defs": {
+    "ConfigurationEpoch": {
+      "additionalProperties": false,
+      "description": "One vehicle configuration a baseline may be reused within.\n\nA change of profile, decoder or reported calibration starts a new epoch, so\nhistory from before a change is never silently compared with after it.",
+      "properties": {
+        "calibrations": {
+          "default": [],
+          "description": "Sorted 'ECU=calibration id' pairs that were observed",
+          "items": {
+            "type": "string"
+          },
+          "title": "Calibrations",
+          "type": "array"
+        },
+        "decoder_version": {
+          "title": "Decoder Version",
+          "type": "string"
+        },
+        "epoch_id": {
+          "title": "Epoch Id",
+          "type": "string"
+        },
+        "profile_hash": {
+          "title": "Profile Hash",
+          "type": "string"
+        },
+        "profile_id": {
+          "title": "Profile Id",
+          "type": "string"
+        },
+        "source": {
+          "default": "session_header",
+          "enum": [
+            "session_header",
+            "manual"
+          ],
+          "title": "Source",
+          "type": "string"
+        },
+        "synthetic": {
+          "title": "Synthetic",
+          "type": "boolean"
+        },
+        "vehicle_ref": {
+          "description": "Pseudonymous local vehicle identity; never VIN text",
+          "title": "Vehicle Ref",
+          "type": "string"
+        }
+      },
+      "required": [
+        "epoch_id",
+        "vehicle_ref",
+        "synthetic",
+        "profile_id",
+        "profile_hash",
+        "decoder_version"
+      ],
+      "title": "ConfigurationEpoch",
+      "type": "object"
+    },
+    "CoolantChange": {
+      "additionalProperties": false,
+      "properties": {
+        "first_c": {
+          "title": "First C",
+          "type": "number"
+        },
+        "first_ns": {
+          "minimum": 0,
+          "title": "First Ns",
+          "type": "integer"
+        },
+        "last_c": {
+          "title": "Last C",
+          "type": "number"
+        },
+        "last_ns": {
+          "exclusiveMinimum": 0,
+          "title": "Last Ns",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "first_ns",
+        "last_ns",
+        "first_c",
+        "last_c"
+      ],
+      "title": "CoolantChange",
+      "type": "object"
+    },
+    "EngineScope": {
+      "additionalProperties": false,
+      "properties": {
+        "connection_epoch": {
+          "minimum": 1,
+          "title": "Connection Epoch",
+          "type": "integer"
+        },
+        "end_ns": {
+          "exclusiveMinimum": 0,
+          "title": "End Ns",
+          "type": "integer"
+        },
+        "session_id": {
+          "minLength": 1,
+          "title": "Session Id",
+          "type": "string"
+        },
+        "start_ns": {
+          "minimum": 0,
+          "title": "Start Ns",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "session_id",
+        "connection_epoch",
+        "start_ns",
+        "end_ns"
+      ],
+      "title": "EngineScope",
+      "type": "object"
+    },
+    "WorkspaceInterval": {
+      "additionalProperties": false,
+      "properties": {
+        "end_ns": {
+          "exclusiveMinimum": 0,
+          "title": "End Ns",
+          "type": "integer"
+        },
+        "start_ns": {
+          "minimum": 0,
+          "title": "Start Ns",
+          "type": "integer"
+        },
+        "value": {
+          "title": "Value",
+          "type": "number"
+        }
+      },
+      "required": [
+        "start_ns",
+        "end_ns",
+        "value"
+      ],
+      "title": "WorkspaceInterval",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "calculated_load": {
+      "const": "unavailable",
+      "title": "Calculated Load",
+      "type": "string"
+    },
+    "combustion": {
+      "const": "unsupported",
+      "title": "Combustion",
+      "type": "string"
+    },
+    "configuration": {
+      "$ref": "#/$defs/ConfigurationEpoch"
+    },
+    "coolant": {
+      "items": {
+        "$ref": "#/$defs/WorkspaceInterval"
+      },
+      "maxItems": 2000,
+      "title": "Coolant",
+      "type": "array"
+    },
+    "coolant_change": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/CoolantChange"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "coolant_rotating_ns": {
+      "minimum": 0,
+      "title": "Coolant Rotating Ns",
+      "type": "integer"
+    },
+    "display_truncated": {
+      "title": "Display Truncated",
+      "type": "boolean"
+    },
+    "health_claim_allowed": {
+      "const": false,
+      "title": "Health Claim Allowed",
+      "type": "boolean"
+    },
+    "mean_rotating_c": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Mean Rotating C"
+    },
+    "mean_rotating_rpm": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Mean Rotating Rpm"
+    },
+    "method": {
+      "const": "engine-operation-1",
+      "title": "Method",
+      "type": "string"
+    },
+    "not_ready_ns": {
+      "minimum": 0,
+      "title": "Not Ready Ns",
+      "type": "integer"
+    },
+    "raw_sha256": {
+      "pattern": "^[a-f0-9]{64}$",
+      "title": "Raw Sha256",
+      "type": "string"
+    },
+    "rotating_ready_ns": {
+      "minimum": 0,
+      "title": "Rotating Ready Ns",
+      "type": "integer"
+    },
+    "rpm": {
+      "items": {
+        "$ref": "#/$defs/WorkspaceInterval"
+      },
+      "maxItems": 2000,
+      "title": "Rpm",
+      "type": "array"
+    },
+    "scope": {
+      "$ref": "#/$defs/EngineScope"
+    },
+    "stopped_ready_ns": {
+      "minimum": 0,
+      "title": "Stopped Ready Ns",
+      "type": "integer"
+    },
+    "unknown_ns": {
+      "minimum": 0,
+      "title": "Unknown Ns",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "method",
+    "scope",
+    "raw_sha256",
+    "configuration",
+    "rotating_ready_ns",
+    "stopped_ready_ns",
+    "not_ready_ns",
+    "unknown_ns",
+    "mean_rotating_rpm",
+    "coolant_rotating_ns",
+    "mean_rotating_c",
+    "coolant_change",
+    "coolant",
+    "rpm",
+    "display_truncated",
+    "calculated_load",
+    "combustion",
+    "health_claim_allowed"
+  ],
+  "title": "EngineInvestigation",
+  "type": "object"
+}

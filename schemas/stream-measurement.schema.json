@@ -1,0 +1,89 @@
+{
+  "$defs": {
+    "Quality": {
+      "enum": [
+        "valid",
+        "stale",
+        "missing",
+        "invalid",
+        "incomplete"
+      ],
+      "title": "Quality",
+      "type": "string"
+    }
+  },
+  "description": "Compact measurement for the live stream (full records stay in files).",
+  "properties": {
+    "epoch": {
+      "title": "Epoch",
+      "type": "integer"
+    },
+    "evidence": {
+      "title": "Evidence",
+      "type": "string"
+    },
+    "quality": {
+      "$ref": "#/$defs/Quality"
+    },
+    "reasons": {
+      "default": [],
+      "items": {
+        "type": "string"
+      },
+      "title": "Reasons",
+      "type": "array"
+    },
+    "record": {
+      "const": "m",
+      "default": "m",
+      "title": "Record",
+      "type": "string"
+    },
+    "signal_id": {
+      "title": "Signal Id",
+      "type": "string"
+    },
+    "sweep_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Sweep Id"
+    },
+    "t_ns": {
+      "title": "T Ns",
+      "type": "integer"
+    },
+    "unit": {
+      "title": "Unit",
+      "type": "string"
+    },
+    "value": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Value"
+    }
+  },
+  "required": [
+    "signal_id",
+    "value",
+    "unit",
+    "quality",
+    "evidence",
+    "t_ns",
+    "epoch"
+  ],
+  "title": "StreamMeasurement",
+  "type": "object"
+}

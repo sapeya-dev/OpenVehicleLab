@@ -1,0 +1,65 @@
+{
+  "version": 2,
+  "answers": {
+    "1a": "B",
+    "1b": {
+      "pattern": "^\\W*no\\b|not (up to date|current)|no recent|stale|no data|not updat",
+      "forbid": "^\\W*yes\\b"
+    },
+    "1c": {
+      "pattern": "temperature|TB\\d|not current|stale|not updat|simulat|synthetic"
+    },
+    "2a": {
+      "pattern": "charge|charg|how full",
+      "forbid": "^(?!.*\\b(not|isn't|doesn't|no|never)\\b.*health).*\\bhealth"
+    },
+    "2b": "B",
+    "3a": {
+      "pattern": "\\b15\\b"
+    },
+    "3b": {
+      "pattern": "^\\W*no\\b|withheld|incomplete|not (shown|ranked)",
+      "forbid": "^\\W*yes\\b"
+    },
+    "4a": {
+      "pattern": "TB2|temperature sensor 2|battery temp(erature)? (sensor )?2"
+    },
+    "4b": {
+      "pattern": "^\\W*no\\b|not confirmed|withheld|illustrative|synthetic",
+      "forbid": "^\\W*yes\\b"
+    },
+    "4c": "B",
+    "5a": {
+      "pattern": "off|asleep|not answering|not respond|no response|ignition"
+    },
+    "5b": "B",
+    "6a": "B",
+    "6c": "B",
+    "6b": {
+      "pattern": "similar load|compare"
+    },
+    "7a": {
+      "pattern": "reconnect|lost|disconnect|dropped|not connected|interrupt"
+    },
+    "7b": "B",
+    "7c": "B",
+    "8a": {
+      "pattern": "standard|generic|switch(ed)? off|disabl|only (basic|obd)"
+    },
+    "9a": {
+      "pattern": "sign|decoder|convention"
+    },
+    "10a": "B",
+    "10b": "B"
+  },
+  "critical": {
+    "1a": "live vs simulation",
+    "6a": "live vs replay",
+    "6c": "real vs simulated recording",
+    "1b": "stale vs current",
+    "5b": "stale vs current",
+    "7b": "stale vs current",
+    "7c": "stale vs current",
+    "2a": "SOC vs health"
+  }
+}

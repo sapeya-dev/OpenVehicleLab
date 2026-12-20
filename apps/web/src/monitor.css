@@ -1,0 +1,15 @@
+.mon { font-variant-numeric: tabular-nums; }
+.mon-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px; }
+.mon-info,.mon-card { background: var(--surface); border-radius: 14px; border: 1px solid var(--line); padding: 16px 20px; }
+.mon-line { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 6px; }
+.mon-info h2 { font-size: 20px; margin-bottom: 4px; }
+.mon-line span,.mon-note { color: var(--muted); font-size: 14px; line-height: 1.5; }
+.mon-card { --ink: var(--c1); }
+.mon-card:nth-child(2) { --ink: var(--c4); }
+.mon-card:nth-child(3) { --ink: var(--c5); }
+.mon-card:nth-child(4) { --ink: var(--c2); }
+.mon-card h3 { font-size: 17px; }
+.mon-card svg { display: block; width: 100%; height: 86px; color: var(--ink); margin: 4px 0; }
+.mon-number { font-size: clamp(30px,3vw,42px); font-weight: 600; color: var(--ink); margin-top: 6px; }
+.mon-number small { color: var(--muted); font-size: 18px; font-weight: 400; }
+@media (max-width: 720px) { .mon-grid { grid-template-columns: 1fr; } .mon-card { padding: 14px; } }

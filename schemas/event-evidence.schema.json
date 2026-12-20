@@ -1,0 +1,413 @@
+{
+  "$defs": {
+    "BatterySpreadTrigger": {
+      "additionalProperties": false,
+      "description": "Illustrative synthetic trigger; never a battery-health threshold.",
+      "properties": {
+        "above_v": {
+          "default": 0.15,
+          "exclusiveMinimum": 0,
+          "maximum": 100,
+          "title": "Above V",
+          "type": "number"
+        },
+        "cooldown_s": {
+          "default": 60,
+          "maximum": 600,
+          "minimum": 1,
+          "title": "Cooldown S",
+          "type": "number"
+        },
+        "dwell_s": {
+          "default": 1,
+          "maximum": 60,
+          "minimum": 0,
+          "title": "Dwell S",
+          "type": "number"
+        },
+        "reset_below_v": {
+          "default": 0.08,
+          "maximum": 100,
+          "minimum": 0,
+          "title": "Reset Below V",
+          "type": "number"
+        },
+        "rule_id": {
+          "default": "synthetic-spread-step",
+          "pattern": "^[a-z0-9-]{1,64}$",
+          "title": "Rule Id",
+          "type": "string"
+        },
+        "synthetic_only": {
+          "const": true,
+          "default": true,
+          "title": "Synthetic Only",
+          "type": "boolean"
+        }
+      },
+      "title": "BatterySpreadTrigger",
+      "type": "object"
+    },
+    "CaptureConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "plan_id": {
+          "title": "Plan Id",
+          "type": "string"
+        },
+        "plan_sha256": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Plan Sha256",
+          "type": "string"
+        },
+        "plan_version": {
+          "title": "Plan Version",
+          "type": "string"
+        },
+        "post_s": {
+          "maximum": 600,
+          "minimum": 1e-09,
+          "title": "Post S",
+          "type": "number"
+        },
+        "pre_s": {
+          "maximum": 600,
+          "minimum": 0,
+          "title": "Pre S",
+          "type": "number"
+        },
+        "required_signals": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Required Signals",
+          "type": "array"
+        },
+        "trigger": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/BatterySpreadTrigger"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "plan_id",
+        "plan_version",
+        "plan_sha256",
+        "pre_s",
+        "post_s",
+        "required_signals"
+      ],
+      "title": "CaptureConfig",
+      "type": "object"
+    },
+    "EventWindow": {
+      "additionalProperties": false,
+      "properties": {
+        "activation_ns": {
+          "minimum": 0,
+          "title": "Activation Ns",
+          "type": "integer"
+        },
+        "config": {
+          "$ref": "#/$defs/CaptureConfig"
+        },
+        "connection_epoch": {
+          "minimum": 1,
+          "title": "Connection Epoch",
+          "type": "integer"
+        },
+        "end_ns": {
+          "minimum": 0,
+          "title": "End Ns",
+          "type": "integer"
+        },
+        "event_id": {
+          "pattern": "^event-[a-f0-9]{24}$",
+          "title": "Event Id",
+          "type": "string"
+        },
+        "exchange_seqs": {
+          "items": {
+            "type": "integer"
+          },
+          "title": "Exchange Seqs",
+          "type": "array"
+        },
+        "finalized_ns": {
+          "minimum": 0,
+          "title": "Finalized Ns",
+          "type": "integer"
+        },
+        "format": {
+          "const": "toyotascan.event-window",
+          "default": "toyotascan.event-window",
+          "title": "Format",
+          "type": "string"
+        },
+        "format_version": {
+          "const": 1,
+          "default": 1,
+          "title": "Format Version",
+          "type": "integer"
+        },
+        "health_claim_allowed": {
+          "const": false,
+          "default": false,
+          "title": "Health Claim Allowed",
+          "type": "boolean"
+        },
+        "issues": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Issues",
+          "type": "array"
+        },
+        "label": {
+          "maxLength": 120,
+          "minLength": 1,
+          "title": "Label",
+          "type": "string"
+        },
+        "method_version": {
+          "const": "events-1",
+          "default": "events-1",
+          "title": "Method Version",
+          "type": "string"
+        },
+        "requested_end_ns": {
+          "exclusiveMinimum": 0,
+          "title": "Requested End Ns",
+          "type": "integer"
+        },
+        "requested_start_ns": {
+          "title": "Requested Start Ns",
+          "type": "integer"
+        },
+        "session_id": {
+          "title": "Session Id",
+          "type": "string"
+        },
+        "signals": {
+          "items": {
+            "$ref": "#/$defs/SignalCoverage"
+          },
+          "title": "Signals",
+          "type": "array"
+        },
+        "source_kind": {
+          "enum": [
+            "synthetic",
+            "vehicle"
+          ],
+          "title": "Source Kind",
+          "type": "string"
+        },
+        "spread_max_v": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Spread Max V"
+        },
+        "spread_min_v": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Spread Min V"
+        },
+        "start_ns": {
+          "minimum": 0,
+          "title": "Start Ns",
+          "type": "integer"
+        },
+        "status": {
+          "enum": [
+            "complete",
+            "partial"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "trigger_kind": {
+          "enum": [
+            "manual",
+            "automatic"
+          ],
+          "title": "Trigger Kind",
+          "type": "string"
+        },
+        "trigger_ns": {
+          "minimum": 0,
+          "title": "Trigger Ns",
+          "type": "integer"
+        },
+        "trigger_rule": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Trigger Rule"
+        }
+      },
+      "required": [
+        "event_id",
+        "session_id",
+        "connection_epoch",
+        "trigger_kind",
+        "trigger_rule",
+        "label",
+        "trigger_ns",
+        "requested_start_ns",
+        "requested_end_ns",
+        "start_ns",
+        "end_ns",
+        "finalized_ns",
+        "config",
+        "activation_ns",
+        "status",
+        "issues",
+        "signals",
+        "spread_min_v",
+        "spread_max_v",
+        "exchange_seqs",
+        "source_kind"
+      ],
+      "title": "EventWindow",
+      "type": "object"
+    },
+    "SignalCoverage": {
+      "additionalProperties": false,
+      "properties": {
+        "coverage": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Coverage",
+          "type": "number"
+        },
+        "eligible_s": {
+          "minimum": 0,
+          "title": "Eligible S",
+          "type": "number"
+        },
+        "maximum": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Maximum"
+        },
+        "mean": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Mean"
+        },
+        "minimum": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Minimum"
+        },
+        "signal_id": {
+          "title": "Signal Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "signal_id",
+        "eligible_s",
+        "coverage",
+        "minimum",
+        "maximum",
+        "mean"
+      ],
+      "title": "SignalCoverage",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "event_sha256": {
+      "pattern": "^[a-f0-9]{64}$",
+      "title": "Event Sha256",
+      "type": "string"
+    },
+    "format": {
+      "const": "toyotascan.event-evidence",
+      "default": "toyotascan.event-evidence",
+      "title": "Format",
+      "type": "string"
+    },
+    "format_version": {
+      "const": 1,
+      "default": 1,
+      "title": "Format Version",
+      "type": "integer"
+    },
+    "health_claim_allowed": {
+      "const": false,
+      "default": false,
+      "title": "Health Claim Allowed",
+      "type": "boolean"
+    },
+    "raw_integrity": {
+      "enum": [
+        "verified",
+        "unterminated"
+      ],
+      "title": "Raw Integrity",
+      "type": "string"
+    },
+    "raw_sha256": {
+      "pattern": "^[a-f0-9]{64}$",
+      "title": "Raw Sha256",
+      "type": "string"
+    },
+    "window": {
+      "$ref": "#/$defs/EventWindow"
+    }
+  },
+  "required": [
+    "raw_sha256",
+    "raw_integrity",
+    "event_sha256",
+    "window"
+  ],
+  "title": "EventEvidence",
+  "type": "object"
+}

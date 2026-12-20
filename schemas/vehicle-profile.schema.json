@@ -1,0 +1,696 @@
+{
+  "$defs": {
+    "BatteryTopology": {
+      "additionalProperties": false,
+      "properties": {
+        "block_count": {
+          "exclusiveMinimum": 0,
+          "maximum": 64,
+          "title": "Block Count",
+          "type": "integer"
+        },
+        "chemistry": {
+          "title": "Chemistry",
+          "type": "string"
+        },
+        "intake_temperature": {
+          "title": "Intake Temperature",
+          "type": "boolean"
+        },
+        "modules_per_block": {
+          "exclusiveMinimum": 0,
+          "title": "Modules Per Block",
+          "type": "integer"
+        },
+        "thermal_targets": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Thermal Targets",
+          "type": "array"
+        }
+      },
+      "required": [
+        "chemistry",
+        "block_count",
+        "modules_per_block",
+        "thermal_targets",
+        "intake_temperature"
+      ],
+      "title": "BatteryTopology",
+      "type": "object"
+    },
+    "BlockArrayDecoder": {
+      "additionalProperties": false,
+      "description": "A counted array of equally sized items, e.g. battery block voltages.\n\nThe declared count byte is read from the payload and checked against the\nprofile topology by the normalizer; the decoder never assumes it.",
+      "properties": {
+        "add": {
+          "default": 0.0,
+          "title": "Add",
+          "type": "number"
+        },
+        "byte_order": {
+          "default": "big",
+          "enum": [
+            "big",
+            "little"
+          ],
+          "title": "Byte Order",
+          "type": "string"
+        },
+        "count_offset": {
+          "exclusiveMaximum": 4096,
+          "minimum": 0,
+          "title": "Count Offset",
+          "type": "integer"
+        },
+        "first_item_offset": {
+          "exclusiveMaximum": 4096,
+          "minimum": 0,
+          "title": "First Item Offset",
+          "type": "integer"
+        },
+        "item_length": {
+          "maximum": 4,
+          "minimum": 1,
+          "title": "Item Length",
+          "type": "integer"
+        },
+        "op": {
+          "const": "block_array",
+          "default": "block_array",
+          "title": "Op",
+          "type": "string"
+        },
+        "plausible_max": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Plausible Max"
+        },
+        "plausible_min": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Plausible Min"
+        },
+        "scale": {
+          "default": 1.0,
+          "title": "Scale",
+          "type": "number"
+        },
+        "sentinels": {
+          "default": [],
+          "description": "Raw integer values that mean 'not available'",
+          "items": {
+            "type": "integer"
+          },
+          "title": "Sentinels",
+          "type": "array"
+        },
+        "signal_id_template": {
+          "pattern": "^[a-z][a-z0-9_.]*\\{n:02d\\}$",
+          "title": "Signal Id Template",
+          "type": "string"
+        },
+        "signed": {
+          "default": false,
+          "title": "Signed",
+          "type": "boolean"
+        },
+        "topology_ref": {
+          "const": "battery.block_count",
+          "default": "battery.block_count",
+          "title": "Topology Ref",
+          "type": "string"
+        }
+      },
+      "required": [
+        "count_offset",
+        "first_item_offset",
+        "item_length",
+        "signal_id_template"
+      ],
+      "title": "BlockArrayDecoder",
+      "type": "object"
+    },
+    "EcuRoute": {
+      "additionalProperties": false,
+      "properties": {
+        "description": {
+          "title": "Description",
+          "type": "string"
+        },
+        "id": {
+          "pattern": "^[A-Za-z0-9_-]+$",
+          "title": "Id",
+          "type": "string"
+        },
+        "request_id": {
+          "anyOf": [
+            {
+              "pattern": "^([0-9A-F]{3}|[0-9A-F]{8})$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "CAN request identifier (hex)",
+          "title": "Request Id"
+        },
+        "response_id": {
+          "anyOf": [
+            {
+              "pattern": "^([0-9A-F]{3}|[0-9A-F]{8})$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "CAN response identifier (hex)",
+          "title": "Response Id"
+        }
+      },
+      "required": [
+        "id",
+        "description"
+      ],
+      "title": "EcuRoute",
+      "type": "object"
+    },
+    "Evidence": {
+      "description": "Support evidence for a signal on a vehicle configuration.\n\n``synthetic`` is off the evidence ladder: it marks simulator output and can\nnever be promoted to vehicle evidence.",
+      "enum": [
+        "synthetic",
+        "candidate",
+        "documented",
+        "observed",
+        "cross_validated"
+      ],
+      "title": "Evidence",
+      "type": "string"
+    },
+    "IdentityCheck": {
+      "additionalProperties": false,
+      "description": "Expected calibration ids for one ECU. A mismatch puts the session in\ngeneric mode: queries for that ECU that are not generic OBD are disabled.",
+      "properties": {
+        "ecu": {
+          "title": "Ecu",
+          "type": "string"
+        },
+        "expected": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Expected",
+          "type": "array"
+        },
+        "query_id": {
+          "title": "Query Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "query_id",
+        "ecu",
+        "expected"
+      ],
+      "title": "IdentityCheck",
+      "type": "object"
+    },
+    "ProfileKind": {
+      "enum": [
+        "simulation",
+        "qualification",
+        "runtime"
+      ],
+      "title": "ProfileKind",
+      "type": "string"
+    },
+    "QueryDefinition": {
+      "additionalProperties": false,
+      "properties": {
+        "codec": {
+          "default": "signals",
+          "enum": [
+            "signals",
+            "obd_supported_pids",
+            "obd_dtcs",
+            "obd_monitor_status",
+            "obd_calibration_ids",
+            "obd_vin"
+          ],
+          "title": "Codec",
+          "type": "string"
+        },
+        "ecu": {
+          "description": "ECU route id, or FUNCTIONAL for the functional address",
+          "title": "Ecu",
+          "type": "string"
+        },
+        "id": {
+          "pattern": "^[a-z][a-z0-9_.]*$",
+          "title": "Id",
+          "type": "string"
+        },
+        "min_response_length": {
+          "maximum": 4096,
+          "minimum": 1,
+          "title": "Min Response Length",
+          "type": "integer"
+        },
+        "priority": {
+          "default": "normal",
+          "enum": [
+            "high",
+            "normal",
+            "low"
+          ],
+          "title": "Priority",
+          "type": "string"
+        },
+        "rate_hz": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "maximum": 20,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Maximum rate for periodic queries",
+          "title": "Rate Hz"
+        },
+        "request_payload": {
+          "minLength": 2,
+          "pattern": "^([0-9A-F]{2})*$",
+          "title": "Request Payload",
+          "type": "string"
+        },
+        "response_prefix": {
+          "description": "Expected positive-response prefix",
+          "minLength": 2,
+          "pattern": "^([0-9A-F]{2})*$",
+          "title": "Response Prefix",
+          "type": "string"
+        },
+        "schedule": {
+          "default": "periodic",
+          "enum": [
+            "periodic",
+            "on_demand"
+          ],
+          "title": "Schedule",
+          "type": "string"
+        },
+        "signals": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/SignalDefinition"
+          },
+          "title": "Signals",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "ecu",
+        "request_payload",
+        "response_prefix",
+        "min_response_length"
+      ],
+      "title": "QueryDefinition",
+      "type": "object"
+    },
+    "ScalarDecoder": {
+      "additionalProperties": false,
+      "properties": {
+        "add": {
+          "default": 0.0,
+          "title": "Add",
+          "type": "number"
+        },
+        "byte_order": {
+          "default": "big",
+          "enum": [
+            "big",
+            "little"
+          ],
+          "title": "Byte Order",
+          "type": "string"
+        },
+        "length": {
+          "maximum": 4,
+          "minimum": 1,
+          "title": "Length",
+          "type": "integer"
+        },
+        "offset": {
+          "exclusiveMaximum": 4096,
+          "minimum": 0,
+          "title": "Offset",
+          "type": "integer"
+        },
+        "op": {
+          "const": "scalar",
+          "default": "scalar",
+          "title": "Op",
+          "type": "string"
+        },
+        "plausible_max": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Plausible Max"
+        },
+        "plausible_min": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Plausible Min"
+        },
+        "scale": {
+          "default": 1.0,
+          "title": "Scale",
+          "type": "number"
+        },
+        "sentinels": {
+          "default": [],
+          "description": "Raw integer values that mean 'not available'",
+          "items": {
+            "type": "integer"
+          },
+          "title": "Sentinels",
+          "type": "array"
+        },
+        "signed": {
+          "default": false,
+          "title": "Signed",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "offset",
+        "length"
+      ],
+      "title": "ScalarDecoder",
+      "type": "object"
+    },
+    "SignalDefinition": {
+      "additionalProperties": false,
+      "properties": {
+        "decoder": {
+          "discriminator": {
+            "mapping": {
+              "block_array": "#/$defs/BlockArrayDecoder",
+              "scalar": "#/$defs/ScalarDecoder"
+            },
+            "propertyName": "op"
+          },
+          "oneOf": [
+            {
+              "$ref": "#/$defs/ScalarDecoder"
+            },
+            {
+              "$ref": "#/$defs/BlockArrayDecoder"
+            }
+          ],
+          "title": "Decoder"
+        },
+        "evidence": {
+          "$ref": "#/$defs/Evidence"
+        },
+        "freshness_ms": {
+          "description": "Age after which the last value is stale",
+          "exclusiveMinimum": 0,
+          "title": "Freshness Ms",
+          "type": "integer"
+        },
+        "id": {
+          "pattern": "^[a-z][a-z0-9_]*(\\.[A-Za-z0-9_]+)+$",
+          "title": "Id",
+          "type": "string"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "system": {
+          "enum": [
+            "engine",
+            "hv_battery",
+            "vehicle",
+            "hybrid"
+          ],
+          "title": "System",
+          "type": "string"
+        },
+        "unit": {
+          "title": "Unit",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "system",
+        "unit",
+        "evidence",
+        "freshness_ms",
+        "decoder"
+      ],
+      "title": "SignalDefinition",
+      "type": "object"
+    },
+    "SourceRecord": {
+      "additionalProperties": false,
+      "properties": {
+        "description": {
+          "title": "Description",
+          "type": "string"
+        },
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "license": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "License"
+        }
+      },
+      "required": [
+        "id",
+        "description"
+      ],
+      "title": "SourceRecord",
+      "type": "object"
+    },
+    "Topology": {
+      "additionalProperties": false,
+      "properties": {
+        "battery": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/BatteryTopology"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "title": "Topology",
+      "type": "object"
+    },
+    "VehicleIdentity": {
+      "additionalProperties": false,
+      "properties": {
+        "make": {
+          "title": "Make",
+          "type": "string"
+        },
+        "market": {
+          "title": "Market",
+          "type": "string"
+        },
+        "model": {
+          "title": "Model",
+          "type": "string"
+        },
+        "model_year": {
+          "title": "Model Year",
+          "type": "integer"
+        },
+        "synthetic": {
+          "description": "True when this identity describes no physical vehicle",
+          "title": "Synthetic",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "make",
+        "model",
+        "model_year",
+        "market",
+        "synthetic"
+      ],
+      "title": "VehicleIdentity",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "adapter_initializers": {
+      "default": [],
+      "items": {
+        "type": "string"
+      },
+      "title": "Adapter Initializers",
+      "type": "array"
+    },
+    "ecus": {
+      "items": {
+        "$ref": "#/$defs/EcuRoute"
+      },
+      "minItems": 1,
+      "title": "Ecus",
+      "type": "array"
+    },
+    "functional_request_id": {
+      "anyOf": [
+        {
+          "pattern": "^([0-9A-F]{3}|[0-9A-F]{8})$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Functional (broadcast) request id",
+      "title": "Functional Request Id"
+    },
+    "identity": {
+      "$ref": "#/$defs/VehicleIdentity"
+    },
+    "identity_checks": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/IdentityCheck"
+      },
+      "title": "Identity Checks",
+      "type": "array"
+    },
+    "kind": {
+      "$ref": "#/$defs/ProfileKind"
+    },
+    "live_enabled": {
+      "default": false,
+      "title": "Live Enabled",
+      "type": "boolean"
+    },
+    "notes": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Notes"
+    },
+    "profile_id": {
+      "pattern": "^[a-z0-9_.-]+$",
+      "title": "Profile Id",
+      "type": "string"
+    },
+    "profile_version": {
+      "title": "Profile Version",
+      "type": "string"
+    },
+    "queries": {
+      "items": {
+        "$ref": "#/$defs/QueryDefinition"
+      },
+      "minItems": 1,
+      "title": "Queries",
+      "type": "array"
+    },
+    "runtime_eligible": {
+      "default": false,
+      "title": "Runtime Eligible",
+      "type": "boolean"
+    },
+    "schema_version": {
+      "const": "1",
+      "default": "1",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "sources": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/SourceRecord"
+      },
+      "title": "Sources",
+      "type": "array"
+    },
+    "topology": {
+      "$ref": "#/$defs/Topology"
+    }
+  },
+  "required": [
+    "profile_id",
+    "profile_version",
+    "kind",
+    "identity",
+    "topology",
+    "ecus",
+    "queries"
+  ],
+  "title": "VehicleProfile",
+  "type": "object"
+}

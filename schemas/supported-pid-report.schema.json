@@ -1,0 +1,232 @@
+{
+  "$defs": {
+    "Provenance": {
+      "additionalProperties": false,
+      "description": "Where a value came from and which definitions produced it.",
+      "properties": {
+        "adapter": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Adapter"
+        },
+        "decoder_version": {
+          "title": "Decoder Version",
+          "type": "string"
+        },
+        "epoch": {
+          "description": "Connection epoch; a reconnect starts a new one",
+          "minimum": 1,
+          "title": "Epoch",
+          "type": "integer"
+        },
+        "origin_mode": {
+          "$ref": "#/$defs/SourceMode",
+          "description": "Mode that acquired the raw exchanges; differs from source_mode only in replay"
+        },
+        "profile_hash": {
+          "title": "Profile Hash",
+          "type": "string"
+        },
+        "profile_id": {
+          "title": "Profile Id",
+          "type": "string"
+        },
+        "session_id": {
+          "title": "Session Id",
+          "type": "string"
+        },
+        "source_mode": {
+          "$ref": "#/$defs/SourceMode"
+        }
+      },
+      "required": [
+        "session_id",
+        "source_mode",
+        "origin_mode",
+        "epoch",
+        "profile_id",
+        "profile_hash",
+        "decoder_version"
+      ],
+      "title": "Provenance",
+      "type": "object"
+    },
+    "Quality": {
+      "enum": [
+        "valid",
+        "stale",
+        "missing",
+        "invalid",
+        "incomplete"
+      ],
+      "title": "Quality",
+      "type": "string"
+    },
+    "SourceMode": {
+      "description": "Exactly one acquisition mode per session.",
+      "enum": [
+        "simulation",
+        "replay",
+        "host_polling",
+        "wican_telemetry"
+      ],
+      "title": "SourceMode",
+      "type": "string"
+    },
+    "TimestampQuality": {
+      "enum": [
+        "synthetic_virtual_clock",
+        "host_receive",
+        "source_supplied"
+      ],
+      "title": "TimestampQuality",
+      "type": "string"
+    },
+    "Timestamps": {
+      "additionalProperties": false,
+      "properties": {
+        "quality": {
+          "$ref": "#/$defs/TimestampQuality"
+        },
+        "received_utc": {
+          "title": "Received Utc",
+          "type": "string"
+        },
+        "request_started_monotonic_ns": {
+          "minimum": 0,
+          "title": "Request Started Monotonic Ns",
+          "type": "integer"
+        },
+        "response_completed_monotonic_ns": {
+          "minimum": 0,
+          "title": "Response Completed Monotonic Ns",
+          "type": "integer"
+        },
+        "source_sample_time": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Source Sample Time"
+        },
+        "uncertainty_ms": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Uncertainty Ms"
+        }
+      },
+      "required": [
+        "request_started_monotonic_ns",
+        "response_completed_monotonic_ns",
+        "received_utc",
+        "quality"
+      ],
+      "title": "Timestamps",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Supported mode 01 PIDs announced by one responder for one range.",
+  "properties": {
+    "base": {
+      "maximum": 224,
+      "minimum": 0,
+      "title": "Base",
+      "type": "integer"
+    },
+    "ecu_id": {
+      "title": "Ecu Id",
+      "type": "string"
+    },
+    "exchange_seq": {
+      "anyOf": [
+        {
+          "minimum": 0,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Exchange Seq"
+    },
+    "pids": {
+      "default": [],
+      "items": {
+        "type": "integer"
+      },
+      "title": "Pids",
+      "type": "array"
+    },
+    "provenance": {
+      "$ref": "#/$defs/Provenance"
+    },
+    "quality": {
+      "$ref": "#/$defs/Quality"
+    },
+    "quality_reasons": {
+      "default": [],
+      "items": {
+        "type": "string"
+      },
+      "title": "Quality Reasons",
+      "type": "array"
+    },
+    "query_id": {
+      "title": "Query Id",
+      "type": "string"
+    },
+    "record": {
+      "const": "supported_pids",
+      "default": "supported_pids",
+      "title": "Record",
+      "type": "string"
+    },
+    "responder_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Responder Id"
+    },
+    "timestamps": {
+      "$ref": "#/$defs/Timestamps"
+    }
+  },
+  "required": [
+    "query_id",
+    "ecu_id",
+    "base",
+    "quality",
+    "timestamps",
+    "provenance"
+  ],
+  "title": "SupportedPidReport",
+  "type": "object"
+}

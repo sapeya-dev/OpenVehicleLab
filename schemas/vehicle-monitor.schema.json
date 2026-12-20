@@ -1,0 +1,131 @@
+{
+  "$defs": {
+    "MonitorSample": {
+      "additionalProperties": false,
+      "properties": {
+        "at_ms": {
+          "minimum": 0,
+          "title": "At Ms",
+          "type": "integer"
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Value"
+        }
+      },
+      "required": [
+        "at_ms",
+        "value"
+      ],
+      "title": "MonitorSample",
+      "type": "object"
+    },
+    "MonitorTrace": {
+      "additionalProperties": false,
+      "properties": {
+        "freshness_ms": {
+          "exclusiveMinimum": 0,
+          "title": "Freshness Ms",
+          "type": "integer"
+        },
+        "pid": {
+          "enum": [
+            "0D",
+            "0C",
+            "05",
+            "0F"
+          ],
+          "title": "Pid",
+          "type": "string"
+        },
+        "samples": {
+          "items": {
+            "$ref": "#/$defs/MonitorSample"
+          },
+          "maxItems": 180,
+          "title": "Samples",
+          "type": "array"
+        }
+      },
+      "required": [
+        "pid",
+        "freshness_ms",
+        "samples"
+      ],
+      "title": "MonitorTrace",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "elapsed_ms": {
+      "default": 0,
+      "minimum": 0,
+      "title": "Elapsed Ms",
+      "type": "integer"
+    },
+    "end_ms": {
+      "default": 0,
+      "minimum": 0,
+      "title": "End Ms",
+      "type": "integer"
+    },
+    "epoch": {
+      "default": 0,
+      "minimum": 0,
+      "title": "Epoch",
+      "type": "integer"
+    },
+    "source": {
+      "const": "external_recording",
+      "default": "external_recording",
+      "title": "Source",
+      "type": "string"
+    },
+    "started_utc": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Started Utc"
+    },
+    "state": {
+      "enum": [
+        "waiting",
+        "provisional",
+        "stale",
+        "disconnected",
+        "sealed",
+        "interrupted"
+      ],
+      "title": "State",
+      "type": "string"
+    },
+    "traces": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/MonitorTrace"
+      },
+      "maxItems": 4,
+      "title": "Traces",
+      "type": "array"
+    }
+  },
+  "required": [
+    "state"
+  ],
+  "title": "VehicleMonitor",
+  "type": "object"
+}

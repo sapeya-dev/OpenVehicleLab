@@ -1,0 +1,195 @@
+{
+  "$defs": {
+    "BatterySpreadTrigger": {
+      "additionalProperties": false,
+      "description": "Illustrative synthetic trigger; never a battery-health threshold.",
+      "properties": {
+        "above_v": {
+          "default": 0.15,
+          "exclusiveMinimum": 0,
+          "maximum": 100,
+          "title": "Above V",
+          "type": "number"
+        },
+        "cooldown_s": {
+          "default": 60,
+          "maximum": 600,
+          "minimum": 1,
+          "title": "Cooldown S",
+          "type": "number"
+        },
+        "dwell_s": {
+          "default": 1,
+          "maximum": 60,
+          "minimum": 0,
+          "title": "Dwell S",
+          "type": "number"
+        },
+        "reset_below_v": {
+          "default": 0.08,
+          "maximum": 100,
+          "minimum": 0,
+          "title": "Reset Below V",
+          "type": "number"
+        },
+        "rule_id": {
+          "default": "synthetic-spread-step",
+          "pattern": "^[a-z0-9-]{1,64}$",
+          "title": "Rule Id",
+          "type": "string"
+        },
+        "synthetic_only": {
+          "const": true,
+          "default": true,
+          "title": "Synthetic Only",
+          "type": "boolean"
+        }
+      },
+      "title": "BatterySpreadTrigger",
+      "type": "object"
+    },
+    "ChannelGroup": {
+      "additionalProperties": false,
+      "properties": {
+        "base_rate_hz": {
+          "exclusiveMinimum": 0,
+          "maximum": 20,
+          "title": "Base Rate Hz",
+          "type": "number"
+        },
+        "max_rate_hz": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "maximum": 20,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Boost ceiling; None = no boost",
+          "title": "Max Rate Hz"
+        },
+        "min_rate_hz": {
+          "description": "Below this the plan is not met",
+          "exclusiveMinimum": 0,
+          "maximum": 20,
+          "title": "Min Rate Hz",
+          "type": "number"
+        },
+        "name": {
+          "pattern": "^[a-z][a-z0-9_]{0,40}$",
+          "title": "Name",
+          "type": "string"
+        },
+        "required": {
+          "default": true,
+          "title": "Required",
+          "type": "boolean"
+        },
+        "signals": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Signals",
+          "type": "array"
+        }
+      },
+      "required": [
+        "name",
+        "signals",
+        "base_rate_hz",
+        "min_rate_hz"
+      ],
+      "title": "ChannelGroup",
+      "type": "object"
+    },
+    "EventWindowSpec": {
+      "additionalProperties": false,
+      "properties": {
+        "post_s": {
+          "maximum": 600,
+          "minimum": 1e-09,
+          "title": "Post S",
+          "type": "number"
+        },
+        "pre_s": {
+          "maximum": 600,
+          "minimum": 0,
+          "title": "Pre S",
+          "type": "number"
+        }
+      },
+      "required": [
+        "pre_s",
+        "post_s"
+      ],
+      "title": "EventWindowSpec",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "battery_spread_trigger": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/BatterySpreadTrigger"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "event_window": {
+      "$ref": "#/$defs/EventWindowSpec",
+      "default": {
+        "post_s": 30.0,
+        "pre_s": 30.0
+      }
+    },
+    "groups": {
+      "items": {
+        "$ref": "#/$defs/ChannelGroup"
+      },
+      "minItems": 1,
+      "title": "Groups",
+      "type": "array"
+    },
+    "plan_id": {
+      "pattern": "^[a-z][a-z0-9-]{2,60}$",
+      "title": "Plan Id",
+      "type": "string"
+    },
+    "purpose": {
+      "title": "Purpose",
+      "type": "string"
+    },
+    "review": {
+      "description": "Who reviewed the plan and on what basis",
+      "title": "Review",
+      "type": "string"
+    },
+    "title": {
+      "title": "Title",
+      "type": "string"
+    },
+    "version": {
+      "title": "Version",
+      "type": "string"
+    }
+  },
+  "required": [
+    "plan_id",
+    "version",
+    "title",
+    "purpose",
+    "groups",
+    "review"
+  ],
+  "title": "CapturePlan",
+  "type": "object"
+}

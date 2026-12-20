@@ -1,0 +1,314 @@
+{
+  "$defs": {
+    "EvidenceSelection": {
+      "additionalProperties": false,
+      "properties": {
+        "expected_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Expected Sha256",
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "recording",
+            "case",
+            "baseline",
+            "comparison"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "ref_id": {
+          "maxLength": 160,
+          "minLength": 1,
+          "pattern": "^[a-zA-Z0-9_-]+$",
+          "title": "Ref Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "ref_id",
+        "expected_sha256"
+      ],
+      "title": "EvidenceSelection",
+      "type": "object"
+    },
+    "MaintenanceQuantity": {
+      "additionalProperties": false,
+      "properties": {
+        "basis": {
+          "enum": [
+            "measured",
+            "estimated",
+            "unknown"
+          ],
+          "title": "Basis",
+          "type": "string"
+        },
+        "unit": {
+          "maxLength": 24,
+          "minLength": 1,
+          "title": "Unit",
+          "type": "string"
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Value"
+        }
+      },
+      "required": [
+        "basis",
+        "value",
+        "unit"
+      ],
+      "title": "MaintenanceQuantity",
+      "type": "object"
+    },
+    "NamedQuantity": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "maxLength": 80,
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "quantity": {
+          "$ref": "#/$defs/MaintenanceQuantity"
+        }
+      },
+      "required": [
+        "name",
+        "quantity"
+      ],
+      "title": "NamedQuantity",
+      "type": "object"
+    },
+    "ObservationInput": {
+      "additionalProperties": false,
+      "properties": {
+        "components": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 20,
+          "title": "Components",
+          "type": "array"
+        },
+        "configuration_effect": {
+          "default": "not_assessed",
+          "enum": [
+            "not_assessed",
+            "reported_change",
+            "no_change_reported"
+          ],
+          "title": "Configuration Effect",
+          "type": "string"
+        },
+        "description": {
+          "maxLength": 2000,
+          "minLength": 1,
+          "title": "Description",
+          "type": "string"
+        },
+        "evidence": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/EvidenceSelection"
+          },
+          "maxItems": 20,
+          "title": "Evidence",
+          "type": "array"
+        },
+        "expected_change": {
+          "anyOf": [
+            {
+              "maxLength": 500,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Expected Change"
+        },
+        "kind": {
+          "enum": [
+            "observation",
+            "maintenance",
+            "repair",
+            "replacement",
+            "software_update",
+            "recalibration",
+            "inspection"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "occurred": {
+          "$ref": "#/$defs/Occurrence"
+        },
+        "odometer": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/MaintenanceQuantity"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "quantities": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/NamedQuantity"
+          },
+          "maxItems": 12,
+          "title": "Quantities",
+          "type": "array"
+        },
+        "source": {
+          "enum": [
+            "owner",
+            "mechanic",
+            "invoice",
+            "import"
+          ],
+          "title": "Source",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "occurred",
+        "description",
+        "source"
+      ],
+      "title": "ObservationInput",
+      "type": "object"
+    },
+    "Occurrence": {
+      "additionalProperties": false,
+      "properties": {
+        "date": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Date"
+        },
+        "instant_utc": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Instant Utc"
+        },
+        "precision": {
+          "enum": [
+            "unknown",
+            "date",
+            "instant"
+          ],
+          "title": "Precision",
+          "type": "string"
+        }
+      },
+      "required": [
+        "precision"
+      ],
+      "title": "Occurrence",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "actor": {
+      "maxLength": 120,
+      "minLength": 1,
+      "title": "Actor",
+      "type": "string"
+    },
+    "expected_head_id": {
+      "pattern": "^mh-[0-9a-f]{64}$",
+      "title": "Expected Head Id",
+      "type": "string"
+    },
+    "observation": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/ObservationInput"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "operation": {
+      "enum": [
+        "create",
+        "correct",
+        "retract"
+      ],
+      "title": "Operation",
+      "type": "string"
+    },
+    "reason": {
+      "anyOf": [
+        {
+          "maxLength": 2000,
+          "minLength": 1,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Reason"
+    },
+    "target_entry_id": {
+      "anyOf": [
+        {
+          "pattern": "^me-[0-9a-f]{64}$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Target Entry Id"
+    }
+  },
+  "required": [
+    "expected_head_id",
+    "operation",
+    "actor"
+  ],
+  "title": "MaintenanceMutation",
+  "type": "object"
+}

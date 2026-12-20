@@ -1,0 +1,85 @@
+{
+  "additionalProperties": false,
+  "description": "Connection, epoch and quality-transition events.",
+  "properties": {
+    "detail": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Detail"
+    },
+    "epoch": {
+      "minimum": 0,
+      "title": "Epoch",
+      "type": "integer"
+    },
+    "kind": {
+      "enum": [
+        "session_started",
+        "connected",
+        "disconnected",
+        "connect_attempt",
+        "epoch_closed",
+        "signal_stale",
+        "signal_recovered",
+        "policy_denied",
+        "scan_requested",
+        "scan_completed",
+        "vehicle_unresponsive",
+        "vehicle_responsive",
+        "identity_checked",
+        "identity_mismatch",
+        "recording_failed",
+        "bookmark",
+        "session_stopped",
+        "capture_plan_applied",
+        "capture_plan_changed",
+        "capture_plan_report",
+        "event_window"
+      ],
+      "title": "Kind",
+      "type": "string"
+    },
+    "monotonic_ns": {
+      "minimum": 0,
+      "title": "Monotonic Ns",
+      "type": "integer"
+    },
+    "record": {
+      "const": "event",
+      "default": "event",
+      "title": "Record",
+      "type": "string"
+    },
+    "signal_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Signal Id"
+    },
+    "wall_utc": {
+      "title": "Wall Utc",
+      "type": "string"
+    }
+  },
+  "required": [
+    "kind",
+    "epoch",
+    "monotonic_ns",
+    "wall_utc"
+  ],
+  "title": "SessionEvent",
+  "type": "object"
+}

@@ -1,0 +1,47 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "end_reason": {
+      "title": "End Reason",
+      "type": "string"
+    },
+    "ended_cleanly": {
+      "title": "Ended Cleanly",
+      "type": "boolean"
+    },
+    "identifiers_recorded": {
+      "default": [],
+      "description": "Private identifiers that appeared in records after the header was written",
+      "items": {
+        "const": "vin",
+        "type": "string"
+      },
+      "title": "Identifiers Recorded",
+      "type": "array"
+    },
+    "record": {
+      "const": "footer",
+      "default": "footer",
+      "title": "Record",
+      "type": "string"
+    },
+    "records": {
+      "description": "Lines before the footer, header included",
+      "minimum": 1,
+      "title": "Records",
+      "type": "integer"
+    },
+    "sha256": {
+      "title": "Sha256",
+      "type": "string"
+    }
+  },
+  "required": [
+    "records",
+    "sha256",
+    "ended_cleanly",
+    "end_reason"
+  ],
+  "title": "SessionFooter",
+  "type": "object"
+}

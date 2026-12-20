@@ -1,0 +1,12 @@
+candidate_id,area,source_request_payload_hex,source_request_can_id,source_response_can_id,source_id,source_scope,live_allowed,owner_vehicle_validated,closure_condition
+Q01,Generic engine,01 0C / 01 05 / 01 0D,discover,discover,S29,Generic standard candidates,false,false,Supported PID check and source ECU identity
+Q02,Generic identity,09 02 / 09 04,discover,discover,S29,Optional identification reads,false,false,Verify support and privacy handling
+Q03,Generic faults,03 / 07 / 0A,discover,discover,S29,Read services only; permanent category optional,false,false,Preserve per-ECU responses and support status
+Q04,Engine enhanced,21 01 / 21 03 / 21 04 / 21 45,7E0,7E8,S27,2010 Camry capture leads; hybrid match unverified,false,false,Independent exact-car decode; use correct variant
+Q05,Brakes,21 03 / 21 47 / 21 48 / 21 58,7B0,7B8,S26,2007 Camry Hybrid leads,false,false,Year/calibration and units must match
+Q06,Climate,21 21 / 21 22 / 21 3C,7C4,7CC,S26,2007 Camry Hybrid leads,false,false,Sensor mapping and scale checked
+Q07,Battery voltage,21 81,7E2,7EA,S26,2012-2017 debug definition only,false,false,Not target support; resolve inconsistent block fields
+Q08,Battery temperatures,21 87,7E2,7EA,S26,2012-2017 debug definition with three battery channels,false,false,Target data list has four; establish actual 2010 format
+Q09,Battery resistance,21 95,7E2,7EA,S26,2012-2017 debug definition only,false,false,Exact-car identity and all 17 fields independently checked
+Q10,Battery current and SOC context,21 98,7E2,7EA,S26,2012-2017 debug definition only,false,false,Do not confuse ignition-on SOC with current SOC
+Q11,Battery extrema and count,21 92,7E2,7EA,S26,2012-2017 debug definition only,false,false,Verify count extrema positions and current-value semantics

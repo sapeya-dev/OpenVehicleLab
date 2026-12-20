@@ -1,0 +1,631 @@
+{
+  "$defs": {
+    "ConfigurationEpoch": {
+      "additionalProperties": false,
+      "description": "One vehicle configuration a baseline may be reused within.\n\nA change of profile, decoder or reported calibration starts a new epoch, so\nhistory from before a change is never silently compared with after it.",
+      "properties": {
+        "calibrations": {
+          "default": [],
+          "description": "Sorted 'ECU=calibration id' pairs that were observed",
+          "items": {
+            "type": "string"
+          },
+          "title": "Calibrations",
+          "type": "array"
+        },
+        "decoder_version": {
+          "title": "Decoder Version",
+          "type": "string"
+        },
+        "epoch_id": {
+          "title": "Epoch Id",
+          "type": "string"
+        },
+        "profile_hash": {
+          "title": "Profile Hash",
+          "type": "string"
+        },
+        "profile_id": {
+          "title": "Profile Id",
+          "type": "string"
+        },
+        "source": {
+          "default": "session_header",
+          "enum": [
+            "session_header",
+            "manual"
+          ],
+          "title": "Source",
+          "type": "string"
+        },
+        "synthetic": {
+          "title": "Synthetic",
+          "type": "boolean"
+        },
+        "vehicle_ref": {
+          "description": "Pseudonymous local vehicle identity; never VIN text",
+          "title": "Vehicle Ref",
+          "type": "string"
+        }
+      },
+      "required": [
+        "epoch_id",
+        "vehicle_ref",
+        "synthetic",
+        "profile_id",
+        "profile_hash",
+        "decoder_version"
+      ],
+      "title": "ConfigurationEpoch",
+      "type": "object"
+    },
+    "ContextInterval": {
+      "additionalProperties": false,
+      "description": "One state of one context dimension over a bounded time in one segment.\n\nDimensions are independent: the classifier never forces a combined label.\n``unknown`` means the prerequisites were missing, stale or conflicting.",
+      "properties": {
+        "basis": {
+          "title": "Basis",
+          "type": "string"
+        },
+        "classifier_version": {
+          "title": "Classifier Version",
+          "type": "string"
+        },
+        "connection_epoch": {
+          "minimum": 1,
+          "title": "Connection Epoch",
+          "type": "integer"
+        },
+        "dimension": {
+          "enum": [
+            "thermal",
+            "motion",
+            "engine_rotation",
+            "battery_flow",
+            "vehicle_power",
+            "ecu_response"
+          ],
+          "title": "Dimension",
+          "type": "string"
+        },
+        "end_ns": {
+          "minimum": 0,
+          "title": "End Ns",
+          "type": "integer"
+        },
+        "inputs": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Inputs",
+          "type": "array"
+        },
+        "session_id": {
+          "title": "Session Id",
+          "type": "string"
+        },
+        "start_ns": {
+          "minimum": 0,
+          "title": "Start Ns",
+          "type": "integer"
+        },
+        "state": {
+          "title": "State",
+          "type": "string"
+        }
+      },
+      "required": [
+        "dimension",
+        "state",
+        "session_id",
+        "connection_epoch",
+        "start_ns",
+        "end_ns",
+        "inputs",
+        "classifier_version",
+        "basis"
+      ],
+      "title": "ContextInterval",
+      "type": "object"
+    },
+    "Exclusion": {
+      "additionalProperties": false,
+      "properties": {
+        "reason": {
+          "title": "Reason",
+          "type": "string"
+        },
+        "seconds": {
+          "minimum": 0,
+          "title": "Seconds",
+          "type": "number"
+        }
+      },
+      "required": [
+        "reason",
+        "seconds"
+      ],
+      "title": "Exclusion",
+      "type": "object"
+    },
+    "FeatureResult": {
+      "additionalProperties": false,
+      "description": "A reproducible number (or a reasoned absence) over a declared scope.",
+      "properties": {
+        "absence_reason": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Absence Reason"
+        },
+        "alignment": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Join rule when the method combines signals",
+          "title": "Alignment"
+        },
+        "coverage": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Coverage",
+          "type": "number"
+        },
+        "eligible_s": {
+          "description": "Time the inputs were valid and fresh enough to use",
+          "minimum": 0,
+          "title": "Eligible S",
+          "type": "number"
+        },
+        "events": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Independent episodes, where the method counts them",
+          "title": "Events"
+        },
+        "exclusions": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/Exclusion"
+          },
+          "title": "Exclusions",
+          "type": "array"
+        },
+        "feature_id": {
+          "title": "Feature Id",
+          "type": "string"
+        },
+        "health_claim": {
+          "const": false,
+          "default": false,
+          "title": "Health Claim",
+          "type": "boolean"
+        },
+        "inputs": {
+          "items": {
+            "$ref": "#/$defs/InputRef"
+          },
+          "minItems": 1,
+          "title": "Inputs",
+          "type": "array"
+        },
+        "interpolation": {
+          "enum": [
+            "hold_until_deadline",
+            "none"
+          ],
+          "title": "Interpolation",
+          "type": "string"
+        },
+        "method": {
+          "title": "Method",
+          "type": "string"
+        },
+        "method_version": {
+          "title": "Method Version",
+          "type": "string"
+        },
+        "samples": {
+          "minimum": 0,
+          "title": "Samples",
+          "type": "integer"
+        },
+        "scope": {
+          "description": "What the number covers, e.g. 'trip', 'segment <id>/<epoch>', or a context filter",
+          "title": "Scope",
+          "type": "string"
+        },
+        "scope_s": {
+          "description": "Recorded time in scope",
+          "minimum": 0,
+          "title": "Scope S",
+          "type": "number"
+        },
+        "uncertainty": {
+          "title": "Uncertainty",
+          "type": "string"
+        },
+        "unit": {
+          "title": "Unit",
+          "type": "string"
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Value"
+        }
+      },
+      "required": [
+        "feature_id",
+        "method",
+        "method_version",
+        "unit",
+        "value",
+        "scope",
+        "inputs",
+        "scope_s",
+        "eligible_s",
+        "coverage",
+        "samples",
+        "interpolation",
+        "uncertainty"
+      ],
+      "title": "FeatureResult",
+      "type": "object"
+    },
+    "InputRef": {
+      "additionalProperties": false,
+      "properties": {
+        "session_id": {
+          "title": "Session Id",
+          "type": "string"
+        },
+        "sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Sha256",
+          "type": "string"
+        },
+        "signal_id": {
+          "title": "Signal Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "session_id",
+        "sha256",
+        "signal_id"
+      ],
+      "title": "InputRef",
+      "type": "object"
+    },
+    "MissingInterval": {
+      "additionalProperties": false,
+      "description": "Time inside a trip that was not observed. Bounds are wall-clock UTC\nbecause a gap usually spans two monotonic clocks.",
+      "properties": {
+        "detail": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Detail"
+        },
+        "reason": {
+          "enum": [
+            "link_down",
+            "vehicle_unresponsive",
+            "between_sessions",
+            "unterminated_file",
+            "no_fresh_inputs"
+          ],
+          "title": "Reason",
+          "type": "string"
+        },
+        "session_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Session Id"
+        },
+        "wall_end_utc": {
+          "title": "Wall End Utc",
+          "type": "string"
+        },
+        "wall_start_utc": {
+          "title": "Wall Start Utc",
+          "type": "string"
+        }
+      },
+      "required": [
+        "reason",
+        "wall_start_utc",
+        "wall_end_utc"
+      ],
+      "title": "MissingInterval",
+      "type": "object"
+    },
+    "RawRef": {
+      "additionalProperties": false,
+      "description": "A raw session file this derivation read.",
+      "properties": {
+        "decoder_version": {
+          "title": "Decoder Version",
+          "type": "string"
+        },
+        "integrity": {
+          "enum": [
+            "verified",
+            "unterminated",
+            "hash_mismatch",
+            "corrupt"
+          ],
+          "title": "Integrity",
+          "type": "string"
+        },
+        "profile_hash": {
+          "title": "Profile Hash",
+          "type": "string"
+        },
+        "session_id": {
+          "title": "Session Id",
+          "type": "string"
+        },
+        "sha256": {
+          "description": "SHA-256 of the file bytes as stored",
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Sha256",
+          "type": "string"
+        },
+        "source_mode": {
+          "title": "Source Mode",
+          "type": "string"
+        }
+      },
+      "required": [
+        "session_id",
+        "sha256",
+        "integrity",
+        "source_mode",
+        "profile_hash",
+        "decoder_version"
+      ],
+      "title": "RawRef",
+      "type": "object"
+    },
+    "Segment": {
+      "additionalProperties": false,
+      "description": "One continuous observation: one session file, one connection epoch.\n\n``start_ns``/``end_ns`` are that session's monotonic clock and are only\nmeaningful inside this segment.",
+      "properties": {
+        "connection_epoch": {
+          "minimum": 1,
+          "title": "Connection Epoch",
+          "type": "integer"
+        },
+        "end_ns": {
+          "minimum": 0,
+          "title": "End Ns",
+          "type": "integer"
+        },
+        "observed_s": {
+          "default": 0,
+          "description": "Union of intervals with at least one fresh valid signal",
+          "minimum": 0,
+          "title": "Observed S",
+          "type": "number"
+        },
+        "session_id": {
+          "title": "Session Id",
+          "type": "string"
+        },
+        "start_ns": {
+          "minimum": 0,
+          "title": "Start Ns",
+          "type": "integer"
+        },
+        "wall_end_utc": {
+          "title": "Wall End Utc",
+          "type": "string"
+        },
+        "wall_start_utc": {
+          "title": "Wall Start Utc",
+          "type": "string"
+        }
+      },
+      "required": [
+        "session_id",
+        "connection_epoch",
+        "start_ns",
+        "end_ns",
+        "wall_start_utc",
+        "wall_end_utc"
+      ],
+      "title": "Segment",
+      "type": "object"
+    },
+    "Trip": {
+      "additionalProperties": false,
+      "properties": {
+        "completion": {
+          "enum": [
+            "complete",
+            "ended_unterminated"
+          ],
+          "title": "Completion",
+          "type": "string"
+        },
+        "configuration_epoch_id": {
+          "title": "Configuration Epoch Id",
+          "type": "string"
+        },
+        "missing": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/MissingInterval"
+          },
+          "title": "Missing",
+          "type": "array"
+        },
+        "notes": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Notes",
+          "type": "array"
+        },
+        "segments": {
+          "items": {
+            "$ref": "#/$defs/Segment"
+          },
+          "minItems": 1,
+          "title": "Segments",
+          "type": "array"
+        },
+        "trip_id": {
+          "title": "Trip Id",
+          "type": "string"
+        },
+        "vehicle_ref": {
+          "title": "Vehicle Ref",
+          "type": "string"
+        },
+        "wall_end_utc": {
+          "title": "Wall End Utc",
+          "type": "string"
+        },
+        "wall_start_utc": {
+          "title": "Wall Start Utc",
+          "type": "string"
+        }
+      },
+      "required": [
+        "trip_id",
+        "vehicle_ref",
+        "configuration_epoch_id",
+        "wall_start_utc",
+        "wall_end_utc",
+        "segments",
+        "completion"
+      ],
+      "title": "Trip",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "A derived sidecar: everything needed to reproduce and audit the result.",
+  "properties": {
+    "configuration": {
+      "$ref": "#/$defs/ConfigurationEpoch"
+    },
+    "contexts": {
+      "items": {
+        "$ref": "#/$defs/ContextInterval"
+      },
+      "title": "Contexts",
+      "type": "array"
+    },
+    "features": {
+      "items": {
+        "$ref": "#/$defs/FeatureResult"
+      },
+      "title": "Features",
+      "type": "array"
+    },
+    "format": {
+      "const": "toyotascan.derived",
+      "default": "toyotascan.derived",
+      "title": "Format",
+      "type": "string"
+    },
+    "format_version": {
+      "const": 2,
+      "default": 2,
+      "title": "Format Version",
+      "type": "integer"
+    },
+    "health_claim_allowed": {
+      "const": false,
+      "default": false,
+      "title": "Health Claim Allowed",
+      "type": "boolean"
+    },
+    "method_versions": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "title": "Method Versions",
+      "type": "object"
+    },
+    "raw": {
+      "items": {
+        "$ref": "#/$defs/RawRef"
+      },
+      "minItems": 1,
+      "title": "Raw",
+      "type": "array"
+    },
+    "software_version": {
+      "title": "Software Version",
+      "type": "string"
+    },
+    "source_kind": {
+      "enum": [
+        "synthetic",
+        "vehicle"
+      ],
+      "title": "Source Kind",
+      "type": "string"
+    },
+    "trip": {
+      "$ref": "#/$defs/Trip"
+    }
+  },
+  "required": [
+    "software_version",
+    "method_versions",
+    "raw",
+    "configuration",
+    "trip",
+    "contexts",
+    "features",
+    "source_kind"
+  ],
+  "title": "DerivationManifest",
+  "type": "object"
+}

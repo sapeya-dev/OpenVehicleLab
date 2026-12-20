@@ -1,0 +1,105 @@
+{
+  "$defs": {
+    "BatteryScope": {
+      "additionalProperties": false,
+      "properties": {
+        "connection_epoch": {
+          "minimum": 1,
+          "title": "Connection Epoch",
+          "type": "integer"
+        },
+        "end_ns": {
+          "minimum": 0,
+          "title": "End Ns",
+          "type": "integer"
+        },
+        "session_id": {
+          "title": "Session Id",
+          "type": "string"
+        },
+        "start_ns": {
+          "minimum": 0,
+          "title": "Start Ns",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "session_id",
+        "connection_epoch",
+        "start_ns",
+        "end_ns"
+      ],
+      "title": "BatteryScope",
+      "type": "object"
+    },
+    "HistorySelection": {
+      "additionalProperties": false,
+      "properties": {
+        "expected_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Expected Sha256",
+          "type": "string"
+        },
+        "scope": {
+          "$ref": "#/$defs/BatteryScope"
+        }
+      },
+      "required": [
+        "scope",
+        "expected_sha256"
+      ],
+      "title": "HistorySelection",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "accepted_by": {
+      "maxLength": 120,
+      "minLength": 1,
+      "title": "Accepted By",
+      "type": "string"
+    },
+    "observed_reference_acknowledged": {
+      "const": true,
+      "title": "Observed Reference Acknowledged",
+      "type": "boolean"
+    },
+    "partition_id": {
+      "pattern": "^hp-[0-9a-f]{64}$",
+      "title": "Partition Id",
+      "type": "string"
+    },
+    "rationale": {
+      "maxLength": 2000,
+      "minLength": 1,
+      "title": "Rationale",
+      "type": "string"
+    },
+    "references": {
+      "items": {
+        "$ref": "#/$defs/HistorySelection"
+      },
+      "maxItems": 12,
+      "minItems": 3,
+      "title": "References",
+      "type": "array"
+    },
+    "title": {
+      "maxLength": 160,
+      "minLength": 1,
+      "title": "Title",
+      "type": "string"
+    }
+  },
+  "required": [
+    "partition_id",
+    "references",
+    "title",
+    "accepted_by",
+    "rationale",
+    "observed_reference_acknowledged"
+  ],
+  "title": "HistoryBaselineRequest",
+  "type": "object"
+}

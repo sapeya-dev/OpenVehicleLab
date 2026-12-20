@@ -1,0 +1,87 @@
+{
+  "$defs": {
+    "BatteryScope": {
+      "additionalProperties": false,
+      "properties": {
+        "connection_epoch": {
+          "minimum": 1,
+          "title": "Connection Epoch",
+          "type": "integer"
+        },
+        "end_ns": {
+          "minimum": 0,
+          "title": "End Ns",
+          "type": "integer"
+        },
+        "session_id": {
+          "title": "Session Id",
+          "type": "string"
+        },
+        "start_ns": {
+          "minimum": 0,
+          "title": "Start Ns",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "session_id",
+        "connection_epoch",
+        "start_ns",
+        "end_ns"
+      ],
+      "title": "BatteryScope",
+      "type": "object"
+    },
+    "HistorySelection": {
+      "additionalProperties": false,
+      "properties": {
+        "expected_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Expected Sha256",
+          "type": "string"
+        },
+        "scope": {
+          "$ref": "#/$defs/BatteryScope"
+        }
+      },
+      "required": [
+        "scope",
+        "expected_sha256"
+      ],
+      "title": "HistorySelection",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "anchor": {
+      "$ref": "#/$defs/HistorySelection"
+    },
+    "declared_by": {
+      "maxLength": 120,
+      "minLength": 1,
+      "title": "Declared By",
+      "type": "string"
+    },
+    "label": {
+      "maxLength": 120,
+      "minLength": 1,
+      "title": "Label",
+      "type": "string"
+    },
+    "rationale": {
+      "maxLength": 2000,
+      "minLength": 1,
+      "title": "Rationale",
+      "type": "string"
+    }
+  },
+  "required": [
+    "anchor",
+    "label",
+    "declared_by",
+    "rationale"
+  ],
+  "title": "HistoryPartitionRequest",
+  "type": "object"
+}

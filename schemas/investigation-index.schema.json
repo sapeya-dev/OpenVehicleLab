@@ -1,0 +1,250 @@
+{
+  "$defs": {
+    "ConfigurationEpoch": {
+      "additionalProperties": false,
+      "description": "One vehicle configuration a baseline may be reused within.\n\nA change of profile, decoder or reported calibration starts a new epoch, so\nhistory from before a change is never silently compared with after it.",
+      "properties": {
+        "calibrations": {
+          "default": [],
+          "description": "Sorted 'ECU=calibration id' pairs that were observed",
+          "items": {
+            "type": "string"
+          },
+          "title": "Calibrations",
+          "type": "array"
+        },
+        "decoder_version": {
+          "title": "Decoder Version",
+          "type": "string"
+        },
+        "epoch_id": {
+          "title": "Epoch Id",
+          "type": "string"
+        },
+        "profile_hash": {
+          "title": "Profile Hash",
+          "type": "string"
+        },
+        "profile_id": {
+          "title": "Profile Id",
+          "type": "string"
+        },
+        "source": {
+          "default": "session_header",
+          "enum": [
+            "session_header",
+            "manual"
+          ],
+          "title": "Source",
+          "type": "string"
+        },
+        "synthetic": {
+          "title": "Synthetic",
+          "type": "boolean"
+        },
+        "vehicle_ref": {
+          "description": "Pseudonymous local vehicle identity; never VIN text",
+          "title": "Vehicle Ref",
+          "type": "string"
+        }
+      },
+      "required": [
+        "epoch_id",
+        "vehicle_ref",
+        "synthetic",
+        "profile_id",
+        "profile_hash",
+        "decoder_version"
+      ],
+      "title": "ConfigurationEpoch",
+      "type": "object"
+    },
+    "HistoryPartition": {
+      "additionalProperties": false,
+      "properties": {
+        "configuration": {
+          "$ref": "#/$defs/ConfigurationEpoch"
+        },
+        "created_utc": {
+          "title": "Created Utc",
+          "type": "string"
+        },
+        "declared_by": {
+          "maxLength": 120,
+          "minLength": 1,
+          "title": "Declared By",
+          "type": "string"
+        },
+        "format": {
+          "const": "toyotascan.history-partition",
+          "default": "toyotascan.history-partition",
+          "title": "Format",
+          "type": "string"
+        },
+        "format_version": {
+          "const": 1,
+          "default": 1,
+          "title": "Format Version",
+          "type": "integer"
+        },
+        "interpretation": {
+          "const": "Operator-declared unchanged vehicle/pack configuration; not independently verified.",
+          "default": "Operator-declared unchanged vehicle/pack configuration; not independently verified.",
+          "title": "Interpretation",
+          "type": "string"
+        },
+        "label": {
+          "maxLength": 120,
+          "minLength": 1,
+          "title": "Label",
+          "type": "string"
+        },
+        "maintenance_transition_required": {
+          "anyOf": [
+            {
+              "const": true,
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Present only on AR11 transition groups; a matching immutable reservation is mandatory.",
+          "title": "Maintenance Transition Required"
+        },
+        "partition_id": {
+          "default": "",
+          "title": "Partition Id",
+          "type": "string"
+        },
+        "rationale": {
+          "maxLength": 2000,
+          "minLength": 1,
+          "title": "Rationale",
+          "type": "string"
+        }
+      },
+      "required": [
+        "configuration",
+        "label",
+        "declared_by",
+        "rationale",
+        "created_utc"
+      ],
+      "title": "HistoryPartition",
+      "type": "object"
+    },
+    "InvestigationScope": {
+      "additionalProperties": false,
+      "properties": {
+        "configuration": {
+          "$ref": "#/$defs/ConfigurationEpoch"
+        },
+        "partition": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/HistoryPartition"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "configuration"
+      ],
+      "title": "InvestigationScope",
+      "type": "object"
+    },
+    "InvestigationSummary": {
+      "additionalProperties": false,
+      "properties": {
+        "head_id": {
+          "pattern": "^ih-[0-9a-f]{64}$",
+          "title": "Head Id",
+          "type": "string"
+        },
+        "investigation_id": {
+          "pattern": "^inv-[0-9a-f]{32}$",
+          "title": "Investigation Id",
+          "type": "string"
+        },
+        "outcome": {
+          "enum": [
+            "unresolved",
+            "inconclusive",
+            "reported_conclusion"
+          ],
+          "title": "Outcome",
+          "type": "string"
+        },
+        "recorded_utc": {
+          "title": "Recorded Utc",
+          "type": "string"
+        },
+        "revision_count": {
+          "title": "Revision Count",
+          "type": "integer"
+        },
+        "revision_id": {
+          "pattern": "^ir-[0-9a-f]{64}$",
+          "title": "Revision Id",
+          "type": "string"
+        },
+        "scope": {
+          "$ref": "#/$defs/InvestigationScope"
+        },
+        "status": {
+          "enum": [
+            "open",
+            "closed"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "title": {
+          "title": "Title",
+          "type": "string"
+        }
+      },
+      "required": [
+        "investigation_id",
+        "head_id",
+        "revision_id",
+        "revision_count",
+        "title",
+        "scope",
+        "status",
+        "outcome",
+        "recorded_utc"
+      ],
+      "title": "InvestigationSummary",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "excluded": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "title": "Excluded",
+      "type": "object"
+    },
+    "investigations": {
+      "items": {
+        "$ref": "#/$defs/InvestigationSummary"
+      },
+      "title": "Investigations",
+      "type": "array"
+    }
+  },
+  "required": [
+    "investigations"
+  ],
+  "title": "InvestigationIndex",
+  "type": "object"
+}

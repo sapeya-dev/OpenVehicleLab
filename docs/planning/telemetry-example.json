@@ -1,0 +1,46 @@
+{
+  "kind": "synthetic-planning-example",
+  "schema_version": "planning-0.1",
+  "session_id": "demo-session-001",
+  "source_mode": "simulation",
+  "source_epoch": 1,
+  "vehicle_id": "demo-camry",
+  "profile_id": "toyota.camry_hybrid.us.2010.draft",
+  "profile_hash": null,
+  "decoder_version": "synthetic-example-only",
+  "adapter_firmware": null,
+  "raw_exchange_ref": null,
+  "query_sequence": 42,
+  "ecu_id": "simulated-hybrid-ecu",
+  "evidence_status": "synthetic",
+  "timestamps": {
+    "request_started_monotonic_ns": 1200000000,
+    "response_completed_monotonic_ns": 1280000000,
+    "source_sample_time": null,
+    "received_utc": "2026-11-28T20:00:00Z",
+    "timestamp_quality": "synthetic_host_receive_time"
+  },
+  "battery_sweep": {
+    "sweep_id": "demo-sweep-42",
+    "expected_blocks": 17,
+    "received_blocks": 17,
+    "complete": true,
+    "source_atomicity": "synthetic_scenario",
+    "span_ms": 80,
+    "unit": "V",
+    "block_voltages": [15.62, 15.61, 15.63, 15.64, 15.60, 15.62, 15.61, 15.63, 15.64, 15.62, 15.61, 15.63, 15.60, 15.64, 15.62, 15.65, 15.59],
+    "quality": "valid",
+    "quality_reasons": [],
+    "health_assessment": "unknown",
+    "health_reason": "Synthetic example has no validated health threshold"
+  },
+  "other_signals": [
+    {"id": "hv_battery.soc", "value": 61.5, "unit": "%", "kind": "synthetic", "quality": "valid"},
+    {"id": "hv_battery.current", "value": 12.4, "unit": "A", "kind": "synthetic", "sign_convention": "positive_discharge", "quality": "valid"},
+    {"id": "hv_battery.temperature.TB1", "value": 31.2, "unit": "degC", "kind": "synthetic", "quality": "valid"},
+    {"id": "hv_battery.temperature.TB2", "value": 32.1, "unit": "degC", "kind": "synthetic", "quality": "valid"},
+    {"id": "hv_battery.temperature.TB3", "value": 31.8, "unit": "degC", "kind": "synthetic", "quality": "valid"},
+    {"id": "hv_battery.temperature.TB4", "value": 31.4, "unit": "degC", "kind": "synthetic", "quality": "valid"},
+    {"id": "hv_battery.intake_temperature", "value": 26.0, "unit": "degC", "kind": "synthetic", "quality": "valid"}
+  ]
+}

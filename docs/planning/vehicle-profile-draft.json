@@ -1,0 +1,50 @@
+{
+  "kind": "planning-only-vehicle-profile",
+  "schema_version": "planning-0.1",
+  "runtime_eligible": false,
+  "live_enabled": false,
+  "profile_id": "toyota.camry_hybrid.us.2010.draft",
+  "identity": {
+    "make": "Toyota",
+    "model": "Camry Hybrid",
+    "model_year": 2010,
+    "market": "US",
+    "platform_reference": "AHV40",
+    "vin": null,
+    "ecu_calibration_fingerprints": [],
+    "installed_battery_history": "unknown"
+  },
+  "documented_stock_topology": {
+    "chemistry": "NiMH",
+    "nominal_pack_voltage_v": 244.8,
+    "physical_module_count": 34,
+    "diagnostic_block_count": 17,
+    "modules_per_diagnostic_block": 2,
+    "battery_temperature_channel_targets": ["TB1", "TB2", "TB3", "TB4"],
+    "intake_temperature_target": true,
+    "individual_module_voltage_supported": "not_established",
+    "individual_cell_voltage_supported": "not_established",
+    "source_ids": ["S13", "S15", "S16"],
+    "confirmed_on_owner_vehicle": false
+  },
+  "transport": {
+    "preferred_adapter": "wican_pro_elm_tcp",
+    "adapter_firmware": null,
+    "vehicle_protocol": null,
+    "can_bitrate": null,
+    "ecu_routes": [],
+    "qualification_status": "pending_hardware"
+  },
+  "runtime_queries": [],
+  "runtime_health_rules": [],
+  "release_capabilities": [],
+  "vehicle_write_operations": [],
+  "open_research": [
+    "Confirm exact vehicle and battery configuration",
+    "Qualify installed firmware and ELM framing",
+    "Establish battery and hybrid ECU routes for this calibration",
+    "Map every battery field independently against reference data",
+    "Confirm four thermal channels and intake data",
+    "Determine available enhanced fault and freeze-frame data"
+  ]
+}

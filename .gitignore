@@ -1,0 +1,30 @@
+# Local tooling and secrets
+.codex/
+.claude/
+.env
+.env.*
+!.env.example
+.venv/
+node_modules/
+__pycache__/
+.pytest_cache/
+dist/
+build/
+
+# Vehicle sessions can contain VINs and other identifying information.
+private/
+captures/
+sessions/
+*.sqlite
+*.sqlite3
+*.db
+
+# Local preview output
+output/previews/
+output/rubric/
+output/qa/
+output/tickets/
+output/demos/
+.hypothesis/
+.ruff_cache/
+*.egg-info/

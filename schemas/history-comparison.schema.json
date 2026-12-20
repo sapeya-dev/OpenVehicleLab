@@ -1,0 +1,1342 @@
+{
+  "$defs": {
+    "AcceptedBaseline": {
+      "additionalProperties": false,
+      "properties": {
+        "accepted_by": {
+          "maxLength": 120,
+          "minLength": 1,
+          "title": "Accepted By",
+          "type": "string"
+        },
+        "accepted_utc": {
+          "title": "Accepted Utc",
+          "type": "string"
+        },
+        "baseline_id": {
+          "default": "",
+          "title": "Baseline Id",
+          "type": "string"
+        },
+        "blocks": {
+          "items": {
+            "$ref": "#/$defs/HistoryReferenceBlock"
+          },
+          "title": "Blocks",
+          "type": "array"
+        },
+        "cells": {
+          "items": {
+            "$ref": "#/$defs/HistoryCell"
+          },
+          "minItems": 1,
+          "title": "Cells",
+          "type": "array"
+        },
+        "format": {
+          "const": "toyotascan.history-baseline",
+          "default": "toyotascan.history-baseline",
+          "title": "Format",
+          "type": "string"
+        },
+        "format_version": {
+          "const": 1,
+          "default": 1,
+          "title": "Format Version",
+          "type": "integer"
+        },
+        "health_claim_allowed": {
+          "const": false,
+          "default": false,
+          "title": "Health Claim Allowed",
+          "type": "boolean"
+        },
+        "limitations": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Limitations",
+          "type": "array"
+        },
+        "partition": {
+          "$ref": "#/$defs/HistoryPartition"
+        },
+        "policy": {
+          "$ref": "#/$defs/HistoryPolicy",
+          "default": {
+            "center": "equal-recording-mean",
+            "maximum_windows": 12,
+            "method_version": "longitudinal-residual-1",
+            "minimum_cell_s": 1.0,
+            "minimum_matched_s": 5.0,
+            "minimum_references": 3,
+            "minimum_scope_fraction": 0.1,
+            "quantiles": "linear-type-7",
+            "variability": "sample-sd-of-complete-recording-scores",
+            "weights": "equal-reference-common-cells"
+          }
+        },
+        "rationale": {
+          "maxLength": 2000,
+          "minLength": 1,
+          "title": "Rationale",
+          "type": "string"
+        },
+        "reference_statement": {
+          "const": "Observed reference only; not a certified healthy battery.",
+          "default": "Observed reference only; not a certified healthy battery.",
+          "title": "Reference Statement",
+          "type": "string"
+        },
+        "references": {
+          "items": {
+            "$ref": "#/$defs/HistoryWindow"
+          },
+          "maxItems": 12,
+          "minItems": 3,
+          "title": "References",
+          "type": "array"
+        },
+        "status": {
+          "const": "accepted",
+          "default": "accepted",
+          "title": "Status",
+          "type": "string"
+        },
+        "support": {
+          "items": {
+            "$ref": "#/$defs/HistorySupport"
+          },
+          "title": "Support",
+          "type": "array"
+        },
+        "title": {
+          "maxLength": 160,
+          "minLength": 1,
+          "title": "Title",
+          "type": "string"
+        }
+      },
+      "required": [
+        "title",
+        "accepted_by",
+        "rationale",
+        "accepted_utc",
+        "partition",
+        "references",
+        "cells",
+        "support",
+        "blocks",
+        "limitations"
+      ],
+      "title": "AcceptedBaseline",
+      "type": "object"
+    },
+    "BatteryCoverage": {
+      "additionalProperties": false,
+      "properties": {
+        "eligible_s": {
+          "minimum": 0,
+          "title": "Eligible S",
+          "type": "number"
+        },
+        "fraction": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Fraction",
+          "type": "number"
+        },
+        "scope_s": {
+          "exclusiveMinimum": 0,
+          "title": "Scope S",
+          "type": "number"
+        }
+      },
+      "required": [
+        "scope_s",
+        "eligible_s",
+        "fraction"
+      ],
+      "title": "BatteryCoverage",
+      "type": "object"
+    },
+    "BatteryInterval": {
+      "additionalProperties": false,
+      "properties": {
+        "end_ns": {
+          "minimum": 0,
+          "title": "End Ns",
+          "type": "integer"
+        },
+        "residuals_mv": {
+          "items": {
+            "type": "number"
+          },
+          "title": "Residuals Mv",
+          "type": "array"
+        },
+        "start_ns": {
+          "minimum": 0,
+          "title": "Start Ns",
+          "type": "integer"
+        },
+        "sweep_id": {
+          "title": "Sweep Id",
+          "type": "string"
+        },
+        "voltages_v": {
+          "items": {
+            "type": "number"
+          },
+          "title": "Voltages V",
+          "type": "array"
+        }
+      },
+      "required": [
+        "start_ns",
+        "end_ns",
+        "sweep_id",
+        "voltages_v",
+        "residuals_mv"
+      ],
+      "title": "BatteryInterval",
+      "type": "object"
+    },
+    "BatteryInvestigation": {
+      "additionalProperties": false,
+      "properties": {
+        "block_ids": {
+          "items": {
+            "type": "integer"
+          },
+          "title": "Block Ids",
+          "type": "array"
+        },
+        "configuration": {
+          "$ref": "#/$defs/ConfigurationEpoch"
+        },
+        "display_truncated": {
+          "default": false,
+          "title": "Display Truncated",
+          "type": "boolean"
+        },
+        "excluded_sweeps": {
+          "additionalProperties": {
+            "type": "integer"
+          },
+          "title": "Excluded Sweeps",
+          "type": "object"
+        },
+        "format": {
+          "const": "toyotascan.battery-investigation",
+          "default": "toyotascan.battery-investigation",
+          "title": "Format",
+          "type": "string"
+        },
+        "format_version": {
+          "const": 1,
+          "default": 1,
+          "title": "Format Version",
+          "type": "integer"
+        },
+        "health_claim_allowed": {
+          "const": false,
+          "default": false,
+          "title": "Health Claim Allowed",
+          "type": "boolean"
+        },
+        "intervals": {
+          "items": {
+            "$ref": "#/$defs/BatteryInterval"
+          },
+          "title": "Intervals",
+          "type": "array"
+        },
+        "limitations": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Limitations",
+          "type": "array"
+        },
+        "method_version": {
+          "const": "battery-investigation-1",
+          "default": "battery-investigation-1",
+          "title": "Method Version",
+          "type": "string"
+        },
+        "residuals": {
+          "items": {
+            "$ref": "#/$defs/BatteryResidual"
+          },
+          "title": "Residuals",
+          "type": "array"
+        },
+        "scope": {
+          "$ref": "#/$defs/BatteryScope"
+        },
+        "slopes": {
+          "items": {
+            "$ref": "#/$defs/BatterySlope"
+          },
+          "title": "Slopes",
+          "type": "array"
+        },
+        "source": {
+          "$ref": "#/$defs/RawRef"
+        },
+        "strata": {
+          "items": {
+            "$ref": "#/$defs/BatteryStratum"
+          },
+          "title": "Strata",
+          "type": "array"
+        },
+        "sweeps_total": {
+          "minimum": 0,
+          "title": "Sweeps Total",
+          "type": "integer"
+        },
+        "sweeps_used": {
+          "minimum": 0,
+          "title": "Sweeps Used",
+          "type": "integer"
+        },
+        "thermal": {
+          "items": {
+            "$ref": "#/$defs/BatteryThermal"
+          },
+          "title": "Thermal",
+          "type": "array"
+        },
+        "traces": {
+          "items": {
+            "$ref": "#/$defs/BatteryTrace"
+          },
+          "title": "Traces",
+          "type": "array"
+        },
+        "voltage_coverage": {
+          "$ref": "#/$defs/BatteryCoverage"
+        }
+      },
+      "required": [
+        "source",
+        "configuration",
+        "scope",
+        "block_ids",
+        "voltage_coverage",
+        "sweeps_total",
+        "sweeps_used",
+        "excluded_sweeps",
+        "intervals",
+        "traces",
+        "residuals",
+        "slopes",
+        "thermal",
+        "strata",
+        "limitations"
+      ],
+      "title": "BatteryInvestigation",
+      "type": "object"
+    },
+    "BatteryResidual": {
+      "additionalProperties": false,
+      "properties": {
+        "absence_reason": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Absence Reason"
+        },
+        "block": {
+          "minimum": 1,
+          "title": "Block",
+          "type": "integer"
+        },
+        "coverage": {
+          "$ref": "#/$defs/BatteryCoverage"
+        },
+        "current_band": {
+          "title": "Current Band",
+          "type": "string"
+        },
+        "direction": {
+          "enum": [
+            "charge",
+            "discharge",
+            "rest"
+          ],
+          "title": "Direction",
+          "type": "string"
+        },
+        "max_mv": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Max Mv"
+        },
+        "mean_mv": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Mean Mv"
+        },
+        "min_mv": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Min Mv"
+        }
+      },
+      "required": [
+        "block",
+        "direction",
+        "current_band",
+        "coverage",
+        "mean_mv",
+        "min_mv",
+        "max_mv"
+      ],
+      "title": "BatteryResidual",
+      "type": "object"
+    },
+    "BatteryScope": {
+      "additionalProperties": false,
+      "properties": {
+        "connection_epoch": {
+          "minimum": 1,
+          "title": "Connection Epoch",
+          "type": "integer"
+        },
+        "end_ns": {
+          "minimum": 0,
+          "title": "End Ns",
+          "type": "integer"
+        },
+        "session_id": {
+          "title": "Session Id",
+          "type": "string"
+        },
+        "start_ns": {
+          "minimum": 0,
+          "title": "Start Ns",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "session_id",
+        "connection_epoch",
+        "start_ns",
+        "end_ns"
+      ],
+      "title": "BatteryScope",
+      "type": "object"
+    },
+    "BatterySlope": {
+      "additionalProperties": false,
+      "properties": {
+        "absence_reason": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Absence Reason"
+        },
+        "block": {
+          "minimum": 1,
+          "title": "Block",
+          "type": "integer"
+        },
+        "coverage": {
+          "$ref": "#/$defs/BatteryCoverage"
+        },
+        "current_range_a": {
+          "minimum": 0,
+          "title": "Current Range A",
+          "type": "number"
+        },
+        "direction": {
+          "enum": [
+            "charge",
+            "discharge"
+          ],
+          "title": "Direction",
+          "type": "string"
+        },
+        "fit_rmse_mv": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Fit Rmse Mv"
+        },
+        "interpretation": {
+          "default": "Derived relative load response; not internal resistance or a health estimate.",
+          "title": "Interpretation",
+          "type": "string"
+        },
+        "slope_mv_per_a": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Slope Mv Per A"
+        },
+        "soc_band": {
+          "title": "Soc Band",
+          "type": "string"
+        },
+        "temperature_band": {
+          "title": "Temperature Band",
+          "type": "string"
+        }
+      },
+      "required": [
+        "block",
+        "direction",
+        "soc_band",
+        "temperature_band",
+        "coverage",
+        "current_range_a",
+        "slope_mv_per_a",
+        "fit_rmse_mv"
+      ],
+      "title": "BatterySlope",
+      "type": "object"
+    },
+    "BatteryStratum": {
+      "additionalProperties": false,
+      "properties": {
+        "current_band": {
+          "title": "Current Band",
+          "type": "string"
+        },
+        "direction": {
+          "enum": [
+            "charge",
+            "discharge",
+            "rest"
+          ],
+          "title": "Direction",
+          "type": "string"
+        },
+        "eligible_s": {
+          "exclusiveMinimum": 0,
+          "title": "Eligible S",
+          "type": "number"
+        },
+        "residual_mean_mv": {
+          "items": {
+            "type": "number"
+          },
+          "title": "Residual Mean Mv",
+          "type": "array"
+        },
+        "soc_band": {
+          "title": "Soc Band",
+          "type": "string"
+        },
+        "temperature_band": {
+          "title": "Temperature Band",
+          "type": "string"
+        }
+      },
+      "required": [
+        "direction",
+        "current_band",
+        "soc_band",
+        "temperature_band",
+        "eligible_s",
+        "residual_mean_mv"
+      ],
+      "title": "BatteryStratum",
+      "type": "object"
+    },
+    "BatteryThermal": {
+      "additionalProperties": false,
+      "properties": {
+        "absence_reason": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Absence Reason"
+        },
+        "coverage": {
+          "$ref": "#/$defs/BatteryCoverage"
+        },
+        "maximum": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Maximum"
+        },
+        "mean": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Mean"
+        },
+        "metric": {
+          "enum": [
+            "temperature_spread",
+            "battery_minus_intake"
+          ],
+          "title": "Metric",
+          "type": "string"
+        },
+        "minimum": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Minimum"
+        },
+        "unit": {
+          "const": "degC",
+          "default": "degC",
+          "title": "Unit",
+          "type": "string"
+        }
+      },
+      "required": [
+        "metric",
+        "coverage",
+        "mean",
+        "minimum",
+        "maximum"
+      ],
+      "title": "BatteryThermal",
+      "type": "object"
+    },
+    "BatteryTrace": {
+      "additionalProperties": false,
+      "properties": {
+        "display_truncated": {
+          "default": false,
+          "title": "Display Truncated",
+          "type": "boolean"
+        },
+        "intervals": {
+          "items": {
+            "$ref": "#/$defs/BatteryTraceInterval"
+          },
+          "title": "Intervals",
+          "type": "array"
+        },
+        "signal_id": {
+          "title": "Signal Id",
+          "type": "string"
+        },
+        "unit": {
+          "title": "Unit",
+          "type": "string"
+        }
+      },
+      "required": [
+        "signal_id",
+        "unit",
+        "intervals"
+      ],
+      "title": "BatteryTrace",
+      "type": "object"
+    },
+    "BatteryTraceInterval": {
+      "additionalProperties": false,
+      "properties": {
+        "end_ns": {
+          "minimum": 0,
+          "title": "End Ns",
+          "type": "integer"
+        },
+        "start_ns": {
+          "minimum": 0,
+          "title": "Start Ns",
+          "type": "integer"
+        },
+        "value": {
+          "title": "Value",
+          "type": "number"
+        }
+      },
+      "required": [
+        "start_ns",
+        "end_ns",
+        "value"
+      ],
+      "title": "BatteryTraceInterval",
+      "type": "object"
+    },
+    "ConfigurationEpoch": {
+      "additionalProperties": false,
+      "description": "One vehicle configuration a baseline may be reused within.\n\nA change of profile, decoder or reported calibration starts a new epoch, so\nhistory from before a change is never silently compared with after it.",
+      "properties": {
+        "calibrations": {
+          "default": [],
+          "description": "Sorted 'ECU=calibration id' pairs that were observed",
+          "items": {
+            "type": "string"
+          },
+          "title": "Calibrations",
+          "type": "array"
+        },
+        "decoder_version": {
+          "title": "Decoder Version",
+          "type": "string"
+        },
+        "epoch_id": {
+          "title": "Epoch Id",
+          "type": "string"
+        },
+        "profile_hash": {
+          "title": "Profile Hash",
+          "type": "string"
+        },
+        "profile_id": {
+          "title": "Profile Id",
+          "type": "string"
+        },
+        "source": {
+          "default": "session_header",
+          "enum": [
+            "session_header",
+            "manual"
+          ],
+          "title": "Source",
+          "type": "string"
+        },
+        "synthetic": {
+          "title": "Synthetic",
+          "type": "boolean"
+        },
+        "vehicle_ref": {
+          "description": "Pseudonymous local vehicle identity; never VIN text",
+          "title": "Vehicle Ref",
+          "type": "string"
+        }
+      },
+      "required": [
+        "epoch_id",
+        "vehicle_ref",
+        "synthetic",
+        "profile_id",
+        "profile_hash",
+        "decoder_version"
+      ],
+      "title": "ConfigurationEpoch",
+      "type": "object"
+    },
+    "HistoryCell": {
+      "additionalProperties": false,
+      "properties": {
+        "current_band": {
+          "title": "Current Band",
+          "type": "string"
+        },
+        "direction": {
+          "enum": [
+            "charge",
+            "discharge",
+            "rest"
+          ],
+          "title": "Direction",
+          "type": "string"
+        },
+        "soc_band": {
+          "title": "Soc Band",
+          "type": "string"
+        },
+        "temperature_band": {
+          "title": "Temperature Band",
+          "type": "string"
+        },
+        "weight": {
+          "exclusiveMinimum": 0,
+          "maximum": 1,
+          "title": "Weight",
+          "type": "number"
+        }
+      },
+      "required": [
+        "direction",
+        "current_band",
+        "soc_band",
+        "temperature_band",
+        "weight"
+      ],
+      "title": "HistoryCell",
+      "type": "object"
+    },
+    "HistoryPartition": {
+      "additionalProperties": false,
+      "properties": {
+        "configuration": {
+          "$ref": "#/$defs/ConfigurationEpoch"
+        },
+        "created_utc": {
+          "title": "Created Utc",
+          "type": "string"
+        },
+        "declared_by": {
+          "maxLength": 120,
+          "minLength": 1,
+          "title": "Declared By",
+          "type": "string"
+        },
+        "format": {
+          "const": "toyotascan.history-partition",
+          "default": "toyotascan.history-partition",
+          "title": "Format",
+          "type": "string"
+        },
+        "format_version": {
+          "const": 1,
+          "default": 1,
+          "title": "Format Version",
+          "type": "integer"
+        },
+        "interpretation": {
+          "const": "Operator-declared unchanged vehicle/pack configuration; not independently verified.",
+          "default": "Operator-declared unchanged vehicle/pack configuration; not independently verified.",
+          "title": "Interpretation",
+          "type": "string"
+        },
+        "label": {
+          "maxLength": 120,
+          "minLength": 1,
+          "title": "Label",
+          "type": "string"
+        },
+        "maintenance_transition_required": {
+          "anyOf": [
+            {
+              "const": true,
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Present only on AR11 transition groups; a matching immutable reservation is mandatory.",
+          "title": "Maintenance Transition Required"
+        },
+        "partition_id": {
+          "default": "",
+          "title": "Partition Id",
+          "type": "string"
+        },
+        "rationale": {
+          "maxLength": 2000,
+          "minLength": 1,
+          "title": "Rationale",
+          "type": "string"
+        }
+      },
+      "required": [
+        "configuration",
+        "label",
+        "declared_by",
+        "rationale",
+        "created_utc"
+      ],
+      "title": "HistoryPartition",
+      "type": "object"
+    },
+    "HistoryPolicy": {
+      "additionalProperties": false,
+      "properties": {
+        "center": {
+          "const": "equal-recording-mean",
+          "default": "equal-recording-mean",
+          "title": "Center",
+          "type": "string"
+        },
+        "maximum_windows": {
+          "const": 12,
+          "default": 12,
+          "title": "Maximum Windows",
+          "type": "integer"
+        },
+        "method_version": {
+          "const": "longitudinal-residual-1",
+          "default": "longitudinal-residual-1",
+          "title": "Method Version",
+          "type": "string"
+        },
+        "minimum_cell_s": {
+          "const": 1.0,
+          "default": 1.0,
+          "title": "Minimum Cell S",
+          "type": "number"
+        },
+        "minimum_matched_s": {
+          "const": 5.0,
+          "default": 5.0,
+          "title": "Minimum Matched S",
+          "type": "number"
+        },
+        "minimum_references": {
+          "const": 3,
+          "default": 3,
+          "title": "Minimum References",
+          "type": "integer"
+        },
+        "minimum_scope_fraction": {
+          "const": 0.1,
+          "default": 0.1,
+          "title": "Minimum Scope Fraction",
+          "type": "number"
+        },
+        "quantiles": {
+          "const": "linear-type-7",
+          "default": "linear-type-7",
+          "title": "Quantiles",
+          "type": "string"
+        },
+        "variability": {
+          "const": "sample-sd-of-complete-recording-scores",
+          "default": "sample-sd-of-complete-recording-scores",
+          "title": "Variability",
+          "type": "string"
+        },
+        "weights": {
+          "const": "equal-reference-common-cells",
+          "default": "equal-reference-common-cells",
+          "title": "Weights",
+          "type": "string"
+        }
+      },
+      "title": "HistoryPolicy",
+      "type": "object"
+    },
+    "HistoryReferenceBlock": {
+      "additionalProperties": false,
+      "properties": {
+        "block": {
+          "minimum": 1,
+          "title": "Block",
+          "type": "integer"
+        },
+        "center_mv": {
+          "title": "Center Mv",
+          "type": "number"
+        },
+        "maximum_mv": {
+          "title": "Maximum Mv",
+          "type": "number"
+        },
+        "median_mv": {
+          "title": "Median Mv",
+          "type": "number"
+        },
+        "minimum_mv": {
+          "title": "Minimum Mv",
+          "type": "number"
+        },
+        "q25_mv": {
+          "title": "Q25 Mv",
+          "type": "number"
+        },
+        "q75_mv": {
+          "title": "Q75 Mv",
+          "type": "number"
+        },
+        "recording_scores_mv": {
+          "items": {
+            "type": "number"
+          },
+          "title": "Recording Scores Mv",
+          "type": "array"
+        },
+        "sample_sd_mv": {
+          "minimum": 0,
+          "title": "Sample Sd Mv",
+          "type": "number"
+        },
+        "unmatched_center_mv": {
+          "title": "Unmatched Center Mv",
+          "type": "number"
+        }
+      },
+      "required": [
+        "block",
+        "recording_scores_mv",
+        "center_mv",
+        "minimum_mv",
+        "q25_mv",
+        "median_mv",
+        "q75_mv",
+        "maximum_mv",
+        "sample_sd_mv",
+        "unmatched_center_mv"
+      ],
+      "title": "HistoryReferenceBlock",
+      "type": "object"
+    },
+    "HistorySupport": {
+      "additionalProperties": false,
+      "properties": {
+        "fraction": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Fraction",
+          "type": "number"
+        },
+        "matched_s": {
+          "minimum": 0,
+          "title": "Matched S",
+          "type": "number"
+        },
+        "missing_cells": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Missing Cells",
+          "type": "array"
+        },
+        "scope_s": {
+          "exclusiveMinimum": 0,
+          "title": "Scope S",
+          "type": "number"
+        },
+        "window_id": {
+          "title": "Window Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "window_id",
+        "scope_s",
+        "matched_s",
+        "fraction"
+      ],
+      "title": "HistorySupport",
+      "type": "object"
+    },
+    "HistoryTarget": {
+      "additionalProperties": false,
+      "properties": {
+        "absence_reasons": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Absence Reasons",
+          "type": "array"
+        },
+        "blocks": {
+          "items": {
+            "$ref": "#/$defs/HistoryTargetBlock"
+          },
+          "title": "Blocks",
+          "type": "array"
+        },
+        "support": {
+          "$ref": "#/$defs/HistorySupport"
+        },
+        "window": {
+          "$ref": "#/$defs/HistoryWindow"
+        }
+      },
+      "required": [
+        "window",
+        "support",
+        "blocks",
+        "absence_reasons"
+      ],
+      "title": "HistoryTarget",
+      "type": "object"
+    },
+    "HistoryTargetBlock": {
+      "additionalProperties": false,
+      "properties": {
+        "block": {
+          "minimum": 1,
+          "title": "Block",
+          "type": "integer"
+        },
+        "matched_delta_mv": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Matched Delta Mv"
+        },
+        "matched_mean_mv": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Matched Mean Mv"
+        },
+        "unmatched_delta_mv": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Unmatched Delta Mv"
+        },
+        "unmatched_mean_mv": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Unmatched Mean Mv"
+        }
+      },
+      "required": [
+        "block",
+        "matched_mean_mv",
+        "matched_delta_mv",
+        "unmatched_mean_mv",
+        "unmatched_delta_mv"
+      ],
+      "title": "HistoryTargetBlock",
+      "type": "object"
+    },
+    "HistoryWindow": {
+      "additionalProperties": false,
+      "properties": {
+        "acquisition_fingerprint": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Acquisition Fingerprint",
+          "type": "string"
+        },
+        "partition_id": {
+          "pattern": "^hp-[0-9a-f]{64}$",
+          "title": "Partition Id",
+          "type": "string"
+        },
+        "recording_end_utc_ns": {
+          "pattern": "^(0|[1-9][0-9]{0,20})$",
+          "title": "Recording End Utc Ns",
+          "type": "string"
+        },
+        "recording_start_utc_ns": {
+          "pattern": "^(0|[1-9][0-9]{0,20})$",
+          "title": "Recording Start Utc Ns",
+          "type": "string"
+        },
+        "report": {
+          "$ref": "#/$defs/BatteryInvestigation"
+        },
+        "scope_end_utc_ns": {
+          "pattern": "^(0|[1-9][0-9]{0,20})$",
+          "title": "Scope End Utc Ns",
+          "type": "string"
+        },
+        "scope_start_utc_ns": {
+          "pattern": "^(0|[1-9][0-9]{0,20})$",
+          "title": "Scope Start Utc Ns",
+          "type": "string"
+        },
+        "window_id": {
+          "default": "",
+          "title": "Window Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "partition_id",
+        "acquisition_fingerprint",
+        "recording_start_utc_ns",
+        "recording_end_utc_ns",
+        "scope_start_utc_ns",
+        "scope_end_utc_ns",
+        "report"
+      ],
+      "title": "HistoryWindow",
+      "type": "object"
+    },
+    "RawRef": {
+      "additionalProperties": false,
+      "description": "A raw session file this derivation read.",
+      "properties": {
+        "decoder_version": {
+          "title": "Decoder Version",
+          "type": "string"
+        },
+        "integrity": {
+          "enum": [
+            "verified",
+            "unterminated",
+            "hash_mismatch",
+            "corrupt"
+          ],
+          "title": "Integrity",
+          "type": "string"
+        },
+        "profile_hash": {
+          "title": "Profile Hash",
+          "type": "string"
+        },
+        "session_id": {
+          "title": "Session Id",
+          "type": "string"
+        },
+        "sha256": {
+          "description": "SHA-256 of the file bytes as stored",
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Sha256",
+          "type": "string"
+        },
+        "source_mode": {
+          "title": "Source Mode",
+          "type": "string"
+        }
+      },
+      "required": [
+        "session_id",
+        "sha256",
+        "integrity",
+        "source_mode",
+        "profile_hash",
+        "decoder_version"
+      ],
+      "title": "RawRef",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "baseline": {
+      "$ref": "#/$defs/AcceptedBaseline"
+    },
+    "comparison_id": {
+      "default": "",
+      "title": "Comparison Id",
+      "type": "string"
+    },
+    "created_by": {
+      "maxLength": 120,
+      "minLength": 1,
+      "title": "Created By",
+      "type": "string"
+    },
+    "created_utc": {
+      "title": "Created Utc",
+      "type": "string"
+    },
+    "format": {
+      "const": "toyotascan.history-comparison",
+      "default": "toyotascan.history-comparison",
+      "title": "Format",
+      "type": "string"
+    },
+    "format_version": {
+      "const": 1,
+      "default": 1,
+      "title": "Format Version",
+      "type": "integer"
+    },
+    "health_claim_allowed": {
+      "const": false,
+      "default": false,
+      "title": "Health Claim Allowed",
+      "type": "boolean"
+    },
+    "limitations": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Limitations",
+      "type": "array"
+    },
+    "targets": {
+      "items": {
+        "$ref": "#/$defs/HistoryTarget"
+      },
+      "maxItems": 12,
+      "minItems": 1,
+      "title": "Targets",
+      "type": "array"
+    },
+    "title": {
+      "maxLength": 160,
+      "minLength": 1,
+      "title": "Title",
+      "type": "string"
+    }
+  },
+  "required": [
+    "title",
+    "created_by",
+    "created_utc",
+    "baseline",
+    "targets",
+    "limitations"
+  ],
+  "title": "HistoryComparison",
+  "type": "object"
+}

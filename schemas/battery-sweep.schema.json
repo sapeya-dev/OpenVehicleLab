@@ -1,0 +1,269 @@
+{
+  "$defs": {
+    "HealthAssessment": {
+      "enum": [
+        "unknown",
+        "within_reference",
+        "warming",
+        "advisory",
+        "critical"
+      ],
+      "title": "HealthAssessment",
+      "type": "string"
+    },
+    "Provenance": {
+      "additionalProperties": false,
+      "description": "Where a value came from and which definitions produced it.",
+      "properties": {
+        "adapter": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Adapter"
+        },
+        "decoder_version": {
+          "title": "Decoder Version",
+          "type": "string"
+        },
+        "epoch": {
+          "description": "Connection epoch; a reconnect starts a new one",
+          "minimum": 1,
+          "title": "Epoch",
+          "type": "integer"
+        },
+        "origin_mode": {
+          "$ref": "#/$defs/SourceMode",
+          "description": "Mode that acquired the raw exchanges; differs from source_mode only in replay"
+        },
+        "profile_hash": {
+          "title": "Profile Hash",
+          "type": "string"
+        },
+        "profile_id": {
+          "title": "Profile Id",
+          "type": "string"
+        },
+        "session_id": {
+          "title": "Session Id",
+          "type": "string"
+        },
+        "source_mode": {
+          "$ref": "#/$defs/SourceMode"
+        }
+      },
+      "required": [
+        "session_id",
+        "source_mode",
+        "origin_mode",
+        "epoch",
+        "profile_id",
+        "profile_hash",
+        "decoder_version"
+      ],
+      "title": "Provenance",
+      "type": "object"
+    },
+    "Quality": {
+      "enum": [
+        "valid",
+        "stale",
+        "missing",
+        "invalid",
+        "incomplete"
+      ],
+      "title": "Quality",
+      "type": "string"
+    },
+    "SourceMode": {
+      "description": "Exactly one acquisition mode per session.",
+      "enum": [
+        "simulation",
+        "replay",
+        "host_polling",
+        "wican_telemetry"
+      ],
+      "title": "SourceMode",
+      "type": "string"
+    },
+    "TimestampQuality": {
+      "enum": [
+        "synthetic_virtual_clock",
+        "host_receive",
+        "source_supplied"
+      ],
+      "title": "TimestampQuality",
+      "type": "string"
+    },
+    "Timestamps": {
+      "additionalProperties": false,
+      "properties": {
+        "quality": {
+          "$ref": "#/$defs/TimestampQuality"
+        },
+        "received_utc": {
+          "title": "Received Utc",
+          "type": "string"
+        },
+        "request_started_monotonic_ns": {
+          "minimum": 0,
+          "title": "Request Started Monotonic Ns",
+          "type": "integer"
+        },
+        "response_completed_monotonic_ns": {
+          "minimum": 0,
+          "title": "Response Completed Monotonic Ns",
+          "type": "integer"
+        },
+        "source_sample_time": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Source Sample Time"
+        },
+        "uncertainty_ms": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Uncertainty Ms"
+        }
+      },
+      "required": [
+        "request_started_monotonic_ns",
+        "response_completed_monotonic_ns",
+        "received_utc",
+        "quality"
+      ],
+      "title": "Timestamps",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "One battery block-voltage sweep and its completeness verdict.\n\nA sweep is ``complete`` only when every expected block position was\nreceived with a valid value; anything else must not be presented as a\ncomplete-pack reading.",
+  "properties": {
+    "complete": {
+      "title": "Complete",
+      "type": "boolean"
+    },
+    "declared_blocks": {
+      "anyOf": [
+        {
+          "minimum": 0,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Declared Blocks"
+    },
+    "exchange_seq": {
+      "anyOf": [
+        {
+          "minimum": 0,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Exchange Seq"
+    },
+    "expected_blocks": {
+      "exclusiveMinimum": 0,
+      "title": "Expected Blocks",
+      "type": "integer"
+    },
+    "health": {
+      "$ref": "#/$defs/HealthAssessment",
+      "default": "unknown"
+    },
+    "missing_positions": {
+      "default": [],
+      "items": {
+        "type": "integer"
+      },
+      "title": "Missing Positions",
+      "type": "array"
+    },
+    "provenance": {
+      "$ref": "#/$defs/Provenance"
+    },
+    "quality": {
+      "$ref": "#/$defs/Quality"
+    },
+    "quality_reasons": {
+      "default": [],
+      "items": {
+        "type": "string"
+      },
+      "title": "Quality Reasons",
+      "type": "array"
+    },
+    "received_blocks": {
+      "minimum": 0,
+      "title": "Received Blocks",
+      "type": "integer"
+    },
+    "record": {
+      "const": "battery_sweep",
+      "default": "battery_sweep",
+      "title": "Record",
+      "type": "string"
+    },
+    "source_atomicity": {
+      "enum": [
+        "single_response",
+        "multi_response",
+        "synthetic_scenario"
+      ],
+      "title": "Source Atomicity",
+      "type": "string"
+    },
+    "span_ms": {
+      "minimum": 0,
+      "title": "Span Ms",
+      "type": "number"
+    },
+    "sweep_id": {
+      "title": "Sweep Id",
+      "type": "string"
+    },
+    "timestamps": {
+      "$ref": "#/$defs/Timestamps"
+    }
+  },
+  "required": [
+    "sweep_id",
+    "expected_blocks",
+    "received_blocks",
+    "complete",
+    "span_ms",
+    "source_atomicity",
+    "quality",
+    "timestamps",
+    "provenance"
+  ],
+  "title": "BatterySweep",
+  "type": "object"
+}

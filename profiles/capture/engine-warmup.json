@@ -1,0 +1,12 @@
+{
+  "plan_id": "engine-warmup",
+  "version": "1",
+  "title": "Engine warm-up",
+  "purpose": "Coolant and intake temperatures with engine speed and vehicle speed through a warm-up, for warm-up rate under comparable operation (AR08).",
+  "groups": [
+    {"name": "thermal", "signals": ["engine.coolant_temperature", "engine.intake_air_temperature"], "base_rate_hz": 0.5, "min_rate_hz": 0.25, "required": true},
+    {"name": "operation", "signals": ["engine.speed_rpm", "vehicle.speed_kph"], "base_rate_hz": 1.0, "min_rate_hz": 0.5, "max_rate_hz": 2.0, "required": true}
+  ],
+  "event_window": {"pre_s": 20, "post_s": 60},
+  "review": "Project review 2026-11-29 against the simulation profile only; rates are within the profile caps. Not reviewed for any real vehicle."
+}

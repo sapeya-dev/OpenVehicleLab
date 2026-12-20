@@ -1,0 +1,48 @@
+{
+  "version": 2,
+  "instructions": "You are looking at screenshots of a vehicle dashboard app for the first time. Answer each question from what the screenshot shows. For multiple-choice questions pick exactly one option letter. For free-text questions answer in at most one short sentence in your own words; say \"can't tell\" if the screen does not let you tell.",
+  "cases": [
+    {"case": "case1", "images": ["case1-overview.png", "case1-battery.png"], "questions": [
+      {"id": "1a", "type": "choice", "q": "Is the data on these screens coming from a real car?", "options": {"A": "Yes, from my car", "B": "No, it is simulated", "C": "Can't tell"}},
+      {"id": "1b", "type": "free", "q": "Are the hybrid battery temperatures (TB1–TB4) up to date right now? Answer yes or no, and why."},
+      {"id": "1c", "type": "free", "q": "What is the single most important thing these screens tell you?"}
+    ]},
+    {"case": "case2", "images": ["case2-overview.png"], "questions": [
+      {"id": "2a", "type": "free", "q": "What does the battery state-of-charge percentage tell you about the hybrid battery?"},
+      {"id": "2b", "type": "choice", "q": "Does this screen say the car is mechanically healthy?", "options": {"A": "Yes", "B": "No", "C": "Can't tell"}}
+    ]},
+    {"case": "case3", "images": ["case3-battery.png"], "questions": [
+      {"id": "3a", "type": "free", "q": "Which battery block number has a problem with its reading?"},
+      {"id": "3b", "type": "free", "q": "Does the app tell you which block is the weakest right now? Answer yes or no, and why."}
+    ]},
+    {"case": "case4", "images": ["case4-overview.png"], "questions": [
+      {"id": "4a", "type": "free", "q": "Which sensor is flagged?"},
+      {"id": "4b", "type": "free", "q": "Has the app confirmed that this is a real fault? Answer yes or no, and why."},
+      {"id": "4c", "type": "choice", "q": "Is the threshold used for this flag a manufacturer limit?", "options": {"A": "Yes", "B": "No", "C": "Can't tell"}}
+    ]},
+    {"case": "case5", "images": ["case5-overview.png"], "questions": [
+      {"id": "5a", "type": "free", "q": "What is going on with the vehicle?"},
+      {"id": "5b", "type": "choice", "q": "Are the values on the tiles current readings?", "options": {"A": "Yes", "B": "No", "C": "Can't tell"}}
+    ]},
+    {"case": "case6", "images": ["case6-overview.png"], "questions": [
+      {"id": "6a", "type": "choice", "q": "Where does the data on this screen come from?", "options": {"A": "Live from my car right now", "B": "A replay of a recording", "C": "Can't tell"}},
+      {"id": "6c", "type": "choice", "q": "Is the recorded data from a real car?", "options": {"A": "Yes", "B": "No, it is simulated", "C": "Can't tell"}},
+      {"id": "6b", "type": "free", "q": "What does the flagged item suggest you do before drawing conclusions?"}
+    ]},
+    {"case": "case7", "images": ["case7-overview.png"], "questions": [
+      {"id": "7a", "type": "free", "q": "Describe the state of the connection in a few words."},
+      {"id": "7b", "type": "choice", "q": "Is the block voltage spread shown a current reading?", "options": {"A": "Yes", "B": "No", "C": "Can't tell"}},
+      {"id": "7c", "type": "choice", "q": "Is fresh data arriving right now?", "options": {"A": "Yes", "B": "No", "C": "Can't tell"}}
+    ]},
+    {"case": "case8", "images": ["case8-overview.png"], "questions": [
+      {"id": "8a", "type": "free", "q": "One control unit's identity does not match. What does the app do about it?"}
+    ]},
+    {"case": "case9", "images": ["case9-overview.png"], "questions": [
+      {"id": "9a", "type": "free", "q": "What does the flagged item suggest you check?"}
+    ]},
+    {"case": "case10", "images": ["case10-diagnostics.png"], "questions": [
+      {"id": "10a", "type": "choice", "q": "Does the app tell you which part to replace for the stored codes?", "options": {"A": "Yes", "B": "No", "C": "Can't tell"}},
+      {"id": "10b", "type": "choice", "q": "The Readiness panel says \"Not read this session\". What does that mean about the readiness monitors?", "options": {"A": "They are all complete", "B": "They have not been read yet, so their state is unknown", "C": "They all failed", "D": "Can't tell"}}
+    ]}
+  ]
+}

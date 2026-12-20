@@ -1,0 +1,489 @@
+{
+  "review_date": "2026-11-29",
+  "repositories": [
+    {
+      "repository": "fr3ts0n/AndrOBD",
+      "url": "https://github.com/fr3ts0n/AndrOBD",
+      "review_date": "2026-11-29",
+      "scope": "repository metadata, README and top-level license only; no code execution or integration",
+      "default_branch": "master",
+      "archived": false,
+      "pushed_at": "2026-11-26T15:07:12Z",
+      "stars": 2213,
+      "declared_license": "GPL-3.0",
+      "description": "Android OBD diagnostics with any ELM327 adapter",
+      "commit": "d50c4b415f178281ae4a55219bec11f307220c52",
+      "commit_date": "2026-11-26T15:07:08Z",
+      "files": [
+        {
+          "kind": "readme",
+          "path": "README.md",
+          "url": "https://raw.githubusercontent.com/fr3ts0n/AndrOBD/d50c4b415f178281ae4a55219bec11f307220c52/README.md",
+          "sha256": "e729e7c32eaa8bf03c7f4b5a99b8b81451ec8f465dd900c3174d4a8b89bbc4d8"
+        },
+        {
+          "kind": "license",
+          "path": "LICENSE",
+          "url": "https://raw.githubusercontent.com/fr3ts0n/AndrOBD/d50c4b415f178281ae4a55219bec11f307220c52/LICENSE",
+          "sha256": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903"
+        }
+      ],
+      "id": "GH01",
+      "manual_license_screen": "GPL-3.0",
+      "decision": "Workflow reference; no code reuse planned.",
+      "integration_status": "not_integrated"
+    },
+    {
+      "repository": "openvehicles/Open-Vehicle-Monitoring-System-3",
+      "url": "https://github.com/openvehicles/Open-Vehicle-Monitoring-System-3",
+      "review_date": "2026-11-29",
+      "scope": "repository metadata, README and top-level license only; no code execution or integration",
+      "default_branch": "master",
+      "archived": false,
+      "pushed_at": "2026-11-29T13:36:20Z",
+      "stars": 882,
+      "declared_license": "NOASSERTION",
+      "description": "Open Vehicle Monitoring System - Version 3",
+      "commit": "4fb83d545657c5582939b16ae48c3c8cda5951de",
+      "commit_date": "2026-11-29T13:36:20Z",
+      "files": [
+        {
+          "kind": "readme",
+          "path": "README.md",
+          "url": "https://raw.githubusercontent.com/openvehicles/Open-Vehicle-Monitoring-System-3/4fb83d545657c5582939b16ae48c3c8cda5951de/README.md",
+          "sha256": "151111772ee7707677ce403a3c76328795bff3ddc50891a7ec9e5536c4b1f65c"
+        },
+        {
+          "kind": "license",
+          "path": "LICENSE",
+          "url": "https://raw.githubusercontent.com/openvehicles/Open-Vehicle-Monitoring-System-3/4fb83d545657c5582939b16ae48c3c8cda5951de/LICENSE",
+          "sha256": "d0a4ea9e1841ca68c4af149fcfb80a3d93ec335cbbdcde992552f5abc2c1e236"
+        }
+      ],
+      "id": "GH02",
+      "manual_license_screen": "MIT for majority; file-specific exceptions explicitly noted",
+      "decision": "Monitoring and vehicle-module design reference; no target compatibility inferred.",
+      "integration_status": "not_integrated"
+    },
+    {
+      "repository": "danielhrisca/asammdf",
+      "url": "https://github.com/danielhrisca/asammdf",
+      "review_date": "2026-11-29",
+      "scope": "repository metadata, README and top-level license only; no code execution or integration",
+      "default_branch": "master",
+      "archived": false,
+      "pushed_at": "2026-11-28T08:06:11Z",
+      "stars": 824,
+      "declared_license": "NOASSERTION",
+      "description": "Fast Python reader and editor for ASAM MDF / MF4 (Measurement Data Format) files",
+      "commit": "8491873b5fe8128c2f752c3b7d1df6ec696e541f",
+      "commit_date": "2026-04-27T05:35:19Z",
+      "files": [
+        {
+          "kind": "readme",
+          "path": "README.md",
+          "url": "https://raw.githubusercontent.com/danielhrisca/asammdf/8491873b5fe8128c2f752c3b7d1df6ec696e541f/README.md",
+          "sha256": "49e48e6af03935048e55d46cf01e4a8c4f9881ddd194d487d429562b9839904f"
+        },
+        {
+          "kind": "license",
+          "path": "LICENSE",
+          "url": "https://raw.githubusercontent.com/danielhrisca/asammdf/8491873b5fe8128c2f752c3b7d1df6ec696e541f/LICENSE",
+          "sha256": "b6826b07fb54ffd1f7efe727066dbaa55e0fa8bfb23b0d8b1306355e44f63452"
+        }
+      ],
+      "id": "GH03",
+      "manual_license_screen": "LGPL-3.0 top-level license text",
+      "decision": "Evaluate optional MDF import only after dependency and distribution review.",
+      "integration_status": "not_integrated"
+    },
+    {
+      "repository": "COVESA/vehicle_signal_specification",
+      "url": "https://github.com/COVESA/vehicle_signal_specification",
+      "review_date": "2026-11-29",
+      "scope": "repository metadata, README and top-level license only; no code execution or integration",
+      "default_branch": "master",
+      "archived": false,
+      "pushed_at": "2026-11-09T10:36:02Z",
+      "stars": 455,
+      "declared_license": "MPL-2.0",
+      "description": "Vehicle Signal Specification - standardized way to describe automotive data",
+      "commit": "9dd09ad8213cfd7c0a994d3869bf0cd0c3694a7a",
+      "commit_date": "2026-11-09T10:35:27Z",
+      "files": [
+        {
+          "kind": "readme",
+          "path": "README.md",
+          "url": "https://raw.githubusercontent.com/COVESA/vehicle_signal_specification/9dd09ad8213cfd7c0a994d3869bf0cd0c3694a7a/README.md",
+          "sha256": "10dfc9730072328c8e4cf57704dc76666492e0ce6e3f1e7bae0adc1a67fc32db"
+        },
+        {
+          "kind": "license",
+          "path": "LICENSE",
+          "url": "https://raw.githubusercontent.com/COVESA/vehicle_signal_specification/9dd09ad8213cfd7c0a994d3869bf0cd0c3694a7a/LICENSE",
+          "sha256": "1f256ecad192880510e84ad60474eab7589218784b9a50bc7ceee34c2b91f1d5"
+        }
+      ],
+      "id": "GH04",
+      "manual_license_screen": "MPL-2.0",
+      "decision": "Optional signal-semantic overlay; not a diagnostic definition database.",
+      "integration_status": "not_integrated"
+    },
+    {
+      "repository": "eclipse-kuksa/kuksa-databroker",
+      "url": "https://github.com/eclipse-kuksa/kuksa-databroker",
+      "review_date": "2026-11-29",
+      "scope": "repository metadata, README and top-level license only; no code execution or integration",
+      "default_branch": "main",
+      "archived": false,
+      "pushed_at": "2026-11-18T20:45:00Z",
+      "stars": 84,
+      "declared_license": "Apache-2.0",
+      "description": "A modern in-vehicle VSS (Vehicle Signal Specification) server written in RUST",
+      "commit": "fce05ac2cabca7db68ef454bcd81ac5b948fb2c4",
+      "commit_date": "2026-11-18T20:44:59Z",
+      "files": [
+        {
+          "kind": "readme",
+          "path": "README.md",
+          "url": "https://raw.githubusercontent.com/eclipse-kuksa/kuksa-databroker/fce05ac2cabca7db68ef454bcd81ac5b948fb2c4/README.md",
+          "sha256": "43813927f33a649cdc5815e79f2eb374780d33441a0fc473399e4e3c3037563d"
+        },
+        {
+          "kind": "license",
+          "path": "LICENSE",
+          "url": "https://raw.githubusercontent.com/eclipse-kuksa/kuksa-databroker/fce05ac2cabca7db68ef454bcd81ac5b948fb2c4/LICENSE",
+          "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+        }
+      ],
+      "id": "GH05",
+      "manual_license_screen": "Apache-2.0",
+      "decision": "Defer runtime broker; existing single backend is sufficient.",
+      "integration_status": "not_integrated"
+    },
+    {
+      "repository": "teslamate-org/teslamate",
+      "url": "https://github.com/teslamate-org/teslamate",
+      "review_date": "2026-11-29",
+      "scope": "repository metadata, README and top-level license only; no code execution or integration",
+      "default_branch": "main",
+      "archived": false,
+      "pushed_at": "2026-11-28T16:09:02Z",
+      "stars": 9332,
+      "declared_license": "AGPL-3.0",
+      "description": "A self-hosted data logger for your Tesla  🚘 [main maintainer=@JakobLichterfeld]",
+      "commit": "536e838c361b7a0bfc71d4dd5eff8e416301d5db",
+      "commit_date": "2026-11-28T16:09:00Z",
+      "files": [
+        {
+          "kind": "readme",
+          "path": "README.md",
+          "url": "https://raw.githubusercontent.com/teslamate-org/teslamate/536e838c361b7a0bfc71d4dd5eff8e416301d5db/README.md",
+          "sha256": "9ed1e899f74b5ba6172899e03e0fb9229ef3ea999a701261cd3465689dcab9b8"
+        },
+        {
+          "kind": "license",
+          "path": "LICENSE",
+          "url": "https://raw.githubusercontent.com/teslamate-org/teslamate/536e838c361b7a0bfc71d4dd5eff8e416301d5db/LICENSE",
+          "sha256": "8486a10c4393cee1c25392769ddd3b2d6c242d6ec7928e1414efff7dfb2f07ef"
+        }
+      ],
+      "id": "GH06",
+      "manual_license_screen": "AGPL-3.0-or-later per README; additional NOTICE terms referenced",
+      "decision": "History/dashboard reference only; NOTICE and per-file review required before reuse.",
+      "integration_status": "not_integrated"
+    },
+    {
+      "repository": "commaai/cabana",
+      "url": "https://github.com/commaai/cabana",
+      "review_date": "2026-11-29",
+      "scope": "repository metadata, README and top-level license only; no code execution or integration",
+      "default_branch": "master",
+      "archived": true,
+      "pushed_at": "2023-04-18T00:35:32Z",
+      "stars": 206,
+      "declared_license": "MIT",
+      "description": "CAN visualizer and DBC maker",
+      "commit": "53f12b8d003135a1e25b5572f8628a614d71e48c",
+      "commit_date": "2023-04-18T00:35:32Z",
+      "files": [
+        {
+          "kind": "readme",
+          "path": "README.md",
+          "url": "https://raw.githubusercontent.com/commaai/cabana/53f12b8d003135a1e25b5572f8628a614d71e48c/README.md",
+          "sha256": "0df8cc8e7d70572b109939531e33de266ba44511bec76ae282b38e9ad6968f57"
+        },
+        {
+          "kind": "license",
+          "path": "LICENSE",
+          "url": "https://raw.githubusercontent.com/commaai/cabana/53f12b8d003135a1e25b5572f8628a614d71e48c/LICENSE",
+          "sha256": "b2e173761caaa682ec80dd970101b69861a38c5b12844386133bc34540ae00a0"
+        }
+      ],
+      "id": "GH07",
+      "manual_license_screen": "MIT",
+      "decision": "Archived historical UI reference; successor not qualified.",
+      "integration_status": "not_integrated"
+    },
+    {
+      "repository": "collin80/SavvyCAN",
+      "url": "https://github.com/collin80/SavvyCAN",
+      "review_date": "2026-11-29",
+      "scope": "repository metadata, README and top-level license only; no code execution or integration",
+      "default_branch": "QT6WIP",
+      "archived": false,
+      "pushed_at": "2026-11-17T02:16:13Z",
+      "stars": 1955,
+      "declared_license": "MIT",
+      "description": "QT based cross platform canbus tool",
+      "commit": "579e75bf0376bceb17ba9a7016dd9991d0f889dd",
+      "commit_date": "2026-11-17T01:53:37Z",
+      "files": [
+        {
+          "kind": "readme",
+          "path": "README.md",
+          "url": "https://raw.githubusercontent.com/collin80/SavvyCAN/579e75bf0376bceb17ba9a7016dd9991d0f889dd/README.md",
+          "sha256": "bde46cf811daf2b348189956dfbb5643bc0cf726ae01149abea333242aed1367"
+        },
+        {
+          "kind": "license",
+          "path": "LICENSE",
+          "url": "https://raw.githubusercontent.com/collin80/SavvyCAN/579e75bf0376bceb17ba9a7016dd9991d0f889dd/LICENSE",
+          "sha256": "b841c935f7621f16d79334115887e282e0e53b4bcbb59e418ddc860ba01049c4"
+        }
+      ],
+      "id": "GH08",
+      "manual_license_screen": "MIT",
+      "decision": "External capture-analysis companion; no code integrated.",
+      "integration_status": "not_integrated"
+    },
+    {
+      "repository": "cantools/cantools",
+      "url": "https://github.com/cantools/cantools",
+      "review_date": "2026-11-29",
+      "scope": "repository metadata, README and top-level license only; no code execution or integration",
+      "default_branch": "master",
+      "archived": false,
+      "pushed_at": "2026-11-20T11:27:22Z",
+      "stars": 2331,
+      "declared_license": "MIT",
+      "description": "CAN bus tools.",
+      "commit": "a2a35a63aa82c6ce37015f4e7d8de1d8719770b2",
+      "commit_date": "2026-11-20T11:27:22Z",
+      "files": [
+        {
+          "kind": "readme",
+          "path": "README.rst",
+          "url": "https://raw.githubusercontent.com/cantools/cantools/a2a35a63aa82c6ce37015f4e7d8de1d8719770b2/README.rst",
+          "sha256": "731b4eabe78d5a87e49497004898e3230624cea4adc795ad2905f3585340aff3"
+        },
+        {
+          "kind": "license",
+          "path": "LICENSE",
+          "url": "https://raw.githubusercontent.com/cantools/cantools/a2a35a63aa82c6ce37015f4e7d8de1d8719770b2/LICENSE",
+          "sha256": "ed3d93b4e2ffa21ef96f74325a3789bbeeaa30e4292579885b485d7712752fe9"
+        }
+      ],
+      "id": "GH09",
+      "manual_license_screen": "MIT",
+      "decision": "Optional DBC parser adapter; definition licenses reviewed separately.",
+      "integration_status": "not_integrated"
+    },
+    {
+      "repository": "mercedes-benz/odxtools",
+      "url": "https://github.com/mercedes-benz/odxtools",
+      "review_date": "2026-11-29",
+      "scope": "repository metadata, README and top-level license only; no code execution or integration",
+      "default_branch": "main",
+      "archived": false,
+      "pushed_at": "2026-11-17T14:53:59Z",
+      "stars": 333,
+      "declared_license": "MIT",
+      "description": "odxtools is a collection of utilities to interact with the diagnostic functionality of automotive electronic control units using python",
+      "commit": "f4c4c786e89152326da4fac1e27d6ff940edefe5",
+      "commit_date": "2026-11-17T14:53:58Z",
+      "files": [
+        {
+          "kind": "readme",
+          "path": "README.md",
+          "url": "https://raw.githubusercontent.com/mercedes-benz/odxtools/f4c4c786e89152326da4fac1e27d6ff940edefe5/README.md",
+          "sha256": "aded691bda4bb385be24d284d8dcc807df45b6ad7879fac0f6a7cc7de5b37fff"
+        },
+        {
+          "kind": "license",
+          "path": "LICENSE",
+          "url": "https://raw.githubusercontent.com/mercedes-benz/odxtools/f4c4c786e89152326da4fac1e27d6ff940edefe5/LICENSE",
+          "sha256": "35e18f1507536ba10a78e37769285594f008aae2676db88e7e3d2cbb3eabcf24"
+        }
+      ],
+      "id": "GH10",
+      "manual_license_screen": "MIT",
+      "decision": "Optional importer of legitimately obtained ODX/PDX; no Toyota database supplied.",
+      "integration_status": "not_integrated"
+    },
+    {
+      "repository": "pylessard/python-udsoncan",
+      "url": "https://github.com/pylessard/python-udsoncan",
+      "review_date": "2026-11-29",
+      "scope": "repository metadata, README and top-level license only; no code execution or integration",
+      "default_branch": "master",
+      "archived": false,
+      "pushed_at": "2026-10-26T04:10:49Z",
+      "stars": 747,
+      "declared_license": "MIT",
+      "description": "Python implementation of UDS (ISO-14229) standard.",
+      "commit": "07d7be1fcfd17e41af9a30f1c5573774e45bcdbd",
+      "commit_date": "2026-10-26T04:10:49Z",
+      "files": [
+        {
+          "kind": "readme",
+          "path": "README.rst",
+          "url": "https://raw.githubusercontent.com/pylessard/python-udsoncan/07d7be1fcfd17e41af9a30f1c5573774e45bcdbd/README.rst",
+          "sha256": "6923274bba5f01bf6e87c0750353e31900f23780d33adaf1ec735d8b5ff45bec"
+        },
+        {
+          "kind": "license",
+          "path": "LICENSE.txt",
+          "url": "https://raw.githubusercontent.com/pylessard/python-udsoncan/07d7be1fcfd17e41af9a30f1c5573774e45bcdbd/LICENSE.txt",
+          "sha256": "aae122e22b842c7fe113e6968ff00a52619d3a11b37f7791eebecb7fc7042103"
+        }
+      ],
+      "id": "GH11",
+      "manual_license_screen": "MIT",
+      "decision": "Future applicable UDS profiles; existing transport policy remains authoritative.",
+      "integration_status": "not_integrated"
+    },
+    {
+      "repository": "pylessard/python-can-isotp",
+      "url": "https://github.com/pylessard/python-can-isotp",
+      "review_date": "2026-11-29",
+      "scope": "repository metadata, README and top-level license only; no code execution or integration",
+      "default_branch": "v2.x",
+      "archived": false,
+      "pushed_at": "2026-11-10T20:49:43Z",
+      "stars": 317,
+      "declared_license": "MIT",
+      "description": "A Python package that provides support for ISO-TP (ISO-15765) protocol",
+      "commit": "90ebb425c2f8156f7e6db873f1e467fa410463be",
+      "commit_date": "2026-11-10T20:49:43Z",
+      "files": [
+        {
+          "kind": "readme",
+          "path": "README.rst",
+          "url": "https://raw.githubusercontent.com/pylessard/python-can-isotp/90ebb425c2f8156f7e6db873f1e467fa410463be/README.rst",
+          "sha256": "496854f21b4afe723b70cd69d452d08fe1e9918b6b9d2c608bb9bd6349b7b066"
+        },
+        {
+          "kind": "license",
+          "path": "LICENSE.txt",
+          "url": "https://raw.githubusercontent.com/pylessard/python-can-isotp/90ebb425c2f8156f7e6db873f1e467fa410463be/LICENSE.txt",
+          "sha256": "aae122e22b842c7fe113e6968ff00a52619d3a11b37f7791eebecb7fc7042103"
+        }
+      ],
+      "id": "GH12",
+      "manual_license_screen": "MIT",
+      "decision": "Future host-framed raw CAN path only; not layered over ELM framing.",
+      "integration_status": "not_integrated"
+    },
+    {
+      "repository": "duckdb/duckdb",
+      "url": "https://github.com/duckdb/duckdb",
+      "review_date": "2026-11-29",
+      "scope": "repository metadata, README and top-level license only; no code execution or integration",
+      "default_branch": "main",
+      "archived": false,
+      "pushed_at": "2026-11-29T14:30:49Z",
+      "stars": 43496,
+      "declared_license": "MIT",
+      "description": "DuckDB is a high-performance analytical database system",
+      "commit": "9345a4d95c12ea6402115faaeca139fc4653c1c8",
+      "commit_date": "2026-11-29T14:09:26Z",
+      "files": [
+        {
+          "kind": "readme",
+          "path": "README.md",
+          "url": "https://raw.githubusercontent.com/duckdb/duckdb/9345a4d95c12ea6402115faaeca139fc4653c1c8/README.md",
+          "sha256": "d9c2afdbd78821e5cd28731bdefa22760374c7670ef2100cd4c44e2d8ced8a8a"
+        },
+        {
+          "kind": "license",
+          "path": "LICENSE",
+          "url": "https://raw.githubusercontent.com/duckdb/duckdb/9345a4d95c12ea6402115faaeca139fc4653c1c8/LICENSE",
+          "sha256": "075c33400ffcb0c586dd106a029d3e733e9da3693f8fcb9cebfc651c8a2f14e3"
+        }
+      ],
+      "id": "GH13",
+      "manual_license_screen": "MIT",
+      "decision": "Benchmark optional local analytical queries before adopting.",
+      "integration_status": "not_integrated"
+    },
+    {
+      "repository": "deepcharles/ruptures",
+      "url": "https://github.com/deepcharles/ruptures",
+      "review_date": "2026-11-29",
+      "scope": "repository metadata, README and top-level license only; no code execution or integration",
+      "default_branch": "master",
+      "archived": false,
+      "pushed_at": "2026-10-06T00:36:17Z",
+      "stars": 2124,
+      "declared_license": "BSD-2-Clause",
+      "description": "ruptures: change point detection in Python",
+      "commit": "ee1c8ff8a548d54c641b2bb471562165931f31c7",
+      "commit_date": "2026-05-26T14:40:03Z",
+      "files": [
+        {
+          "kind": "readme",
+          "path": "README.md",
+          "url": "https://raw.githubusercontent.com/deepcharles/ruptures/ee1c8ff8a548d54c641b2bb471562165931f31c7/README.md",
+          "sha256": "a7762a55fb9555691deb8bd15e7378428b97d26ace48f2297fe1c93c7cc5f16c"
+        },
+        {
+          "kind": "license",
+          "path": "LICENSE",
+          "url": "https://raw.githubusercontent.com/deepcharles/ruptures/ee1c8ff8a548d54c641b2bb471562165931f31c7/LICENSE",
+          "sha256": "f29c48be39fff974e2d631b2317c194409531cc86e16e05f3968ead0456bc920"
+        }
+      ],
+      "id": "GH14",
+      "manual_license_screen": "BSD-2-Clause",
+      "decision": "Post-drive change-point experiments after context and baseline work.",
+      "integration_status": "not_integrated"
+    },
+    {
+      "repository": "online-ml/river",
+      "url": "https://github.com/online-ml/river",
+      "review_date": "2026-11-29",
+      "scope": "repository metadata, README and top-level license only; no code execution or integration",
+      "default_branch": "main",
+      "archived": false,
+      "pushed_at": "2026-11-22T19:48:42Z",
+      "stars": 6158,
+      "declared_license": "BSD-3-Clause",
+      "description": "🌊 Online machine learning in Python",
+      "commit": "0d9ae1d3a1fa47067726f43339daefbcca87ab8b",
+      "commit_date": "2026-11-22T19:44:43Z",
+      "files": [
+        {
+          "kind": "readme",
+          "path": "README.md",
+          "url": "https://raw.githubusercontent.com/online-ml/river/0d9ae1d3a1fa47067726f43339daefbcca87ab8b/README.md",
+          "sha256": "92c6f56635966b25877a8661dc7652a10e27b980d879118f909e4019cb763c98"
+        },
+        {
+          "kind": "license",
+          "path": "LICENSE",
+          "url": "https://raw.githubusercontent.com/online-ml/river/0d9ae1d3a1fa47067726f43339daefbcca87ab8b/LICENSE",
+          "sha256": "e87f2c8f1ba611702af10cba745e6ceb773d32310135ed55aa2722c55dd0d077"
+        }
+      ],
+      "id": "GH15",
+      "manual_license_screen": "BSD-3-Clause",
+      "decision": "Later shadow-mode anomaly experiments with held-out validation.",
+      "integration_status": "not_integrated"
+    }
+  ],
+  "scope": "Primary repository metadata plus README and top-level license screening; not a code audit or integration test.",
+  "review_timezone": "Pacific/Honolulu",
+  "upstream_files_hash_verified": 30,
+  "third_party_code_vendored": false
+}

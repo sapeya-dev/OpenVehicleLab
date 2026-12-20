@@ -1,0 +1,507 @@
+{
+  "schema_version": "1",
+  "profile_id": "simulation.camry-hybrid-2010-topology",
+  "profile_version": "0.4.0",
+  "kind": "simulation",
+  "runtime_eligible": false,
+  "live_enabled": false,
+  "identity": {
+    "make": "Synthetic",
+    "model": "Hybrid sedan simulator (2010 Camry Hybrid target topology)",
+    "model_year": 2010,
+    "market": "US",
+    "synthetic": true
+  },
+  "topology": {
+    "battery": {
+      "chemistry": "NiMH",
+      "block_count": 17,
+      "modules_per_block": 2,
+      "thermal_targets": [
+        "TB1",
+        "TB2",
+        "TB3",
+        "TB4"
+      ],
+      "intake_temperature": true
+    }
+  },
+  "adapter_initializers": [
+    "ATE0",
+    "ATL0",
+    "ATS0",
+    "ATH1"
+  ],
+  "ecus": [
+    {
+      "id": "SIM-ENGINE",
+      "description": "Synthetic engine ECU answering generic SAE J1979 reads at the standard ISO 15765-4 engine address",
+      "request_id": "7E0",
+      "response_id": "7E8"
+    },
+    {
+      "id": "SIM-HV",
+      "description": "Synthetic hybrid battery ECU; its addresses and identifiers are invented",
+      "request_id": "7E6",
+      "response_id": "7EE"
+    }
+  ],
+  "queries": [
+    {
+      "id": "engine.coolant",
+      "ecu": "SIM-ENGINE",
+      "request_payload": "0105",
+      "response_prefix": "4105",
+      "min_response_length": 3,
+      "rate_hz": 1.0,
+      "signals": [
+        {
+          "id": "engine.coolant_temperature",
+          "name": "Engine coolant temperature",
+          "system": "engine",
+          "unit": "degC",
+          "evidence": "synthetic",
+          "freshness_ms": 3000,
+          "decoder": {
+            "op": "scalar",
+            "offset": 2,
+            "length": 1,
+            "add": -40,
+            "plausible_min": -40,
+            "plausible_max": 215
+          }
+        }
+      ],
+      "priority": "normal"
+    },
+    {
+      "id": "engine.rpm",
+      "ecu": "SIM-ENGINE",
+      "request_payload": "010C",
+      "response_prefix": "410C",
+      "min_response_length": 4,
+      "rate_hz": 2.0,
+      "signals": [
+        {
+          "id": "engine.speed_rpm",
+          "name": "Engine speed",
+          "system": "engine",
+          "unit": "rpm",
+          "evidence": "synthetic",
+          "freshness_ms": 2000,
+          "decoder": {
+            "op": "scalar",
+            "offset": 2,
+            "length": 2,
+            "scale": 0.25,
+            "plausible_min": 0,
+            "plausible_max": 8000
+          }
+        }
+      ],
+      "priority": "high"
+    },
+    {
+      "id": "vehicle.speed",
+      "ecu": "SIM-ENGINE",
+      "request_payload": "010D",
+      "response_prefix": "410D",
+      "min_response_length": 3,
+      "rate_hz": 2.0,
+      "signals": [
+        {
+          "id": "vehicle.speed_kph",
+          "name": "Vehicle speed",
+          "system": "vehicle",
+          "unit": "km/h",
+          "evidence": "synthetic",
+          "freshness_ms": 2000,
+          "decoder": {
+            "op": "scalar",
+            "offset": 2,
+            "length": 1,
+            "plausible_min": 0,
+            "plausible_max": 255
+          }
+        }
+      ],
+      "priority": "normal"
+    },
+    {
+      "id": "engine.intake_air",
+      "ecu": "SIM-ENGINE",
+      "request_payload": "010F",
+      "response_prefix": "410F",
+      "min_response_length": 3,
+      "rate_hz": 0.5,
+      "priority": "low",
+      "signals": [
+        {
+          "id": "engine.intake_air_temperature",
+          "name": "Intake air temperature",
+          "system": "engine",
+          "unit": "degC",
+          "evidence": "synthetic",
+          "freshness_ms": 5000,
+          "decoder": {
+            "op": "scalar",
+            "offset": 2,
+            "length": 1,
+            "add": -40,
+            "plausible_min": -40,
+            "plausible_max": 215
+          }
+        }
+      ]
+    },
+    {
+      "id": "hv_battery.blocks",
+      "ecu": "SIM-HV",
+      "request_payload": "22FD01",
+      "response_prefix": "62FD01",
+      "min_response_length": 4,
+      "rate_hz": 1.0,
+      "signals": [
+        {
+          "id": "hv_battery.block_voltage",
+          "name": "Battery block voltage",
+          "system": "hv_battery",
+          "unit": "V",
+          "evidence": "synthetic",
+          "freshness_ms": 3000,
+          "decoder": {
+            "op": "block_array",
+            "count_offset": 3,
+            "first_item_offset": 4,
+            "item_length": 2,
+            "scale": 0.001,
+            "sentinels": [
+              65535
+            ],
+            "plausible_min": 0,
+            "plausible_max": 25,
+            "signal_id_template": "hv_battery.block_voltage.{n:02d}"
+          }
+        }
+      ],
+      "priority": "high"
+    },
+    {
+      "id": "hv_battery.thermal",
+      "ecu": "SIM-HV",
+      "request_payload": "22FD02",
+      "response_prefix": "62FD02",
+      "min_response_length": 8,
+      "rate_hz": 0.5,
+      "signals": [
+        {
+          "id": "hv_battery.temperature.TB1",
+          "name": "Battery temperature TB1",
+          "system": "hv_battery",
+          "unit": "degC",
+          "evidence": "synthetic",
+          "freshness_ms": 5000,
+          "decoder": {
+            "op": "scalar",
+            "offset": 3,
+            "length": 1,
+            "add": -40,
+            "sentinels": [
+              255
+            ],
+            "plausible_min": -40,
+            "plausible_max": 90
+          }
+        },
+        {
+          "id": "hv_battery.temperature.TB2",
+          "name": "Battery temperature TB2",
+          "system": "hv_battery",
+          "unit": "degC",
+          "evidence": "synthetic",
+          "freshness_ms": 5000,
+          "decoder": {
+            "op": "scalar",
+            "offset": 4,
+            "length": 1,
+            "add": -40,
+            "sentinels": [
+              255
+            ],
+            "plausible_min": -40,
+            "plausible_max": 90
+          }
+        },
+        {
+          "id": "hv_battery.temperature.TB3",
+          "name": "Battery temperature TB3",
+          "system": "hv_battery",
+          "unit": "degC",
+          "evidence": "synthetic",
+          "freshness_ms": 5000,
+          "decoder": {
+            "op": "scalar",
+            "offset": 5,
+            "length": 1,
+            "add": -40,
+            "sentinels": [
+              255
+            ],
+            "plausible_min": -40,
+            "plausible_max": 90
+          }
+        },
+        {
+          "id": "hv_battery.temperature.TB4",
+          "name": "Battery temperature TB4",
+          "system": "hv_battery",
+          "unit": "degC",
+          "evidence": "synthetic",
+          "freshness_ms": 5000,
+          "decoder": {
+            "op": "scalar",
+            "offset": 6,
+            "length": 1,
+            "add": -40,
+            "sentinels": [
+              255
+            ],
+            "plausible_min": -40,
+            "plausible_max": 90
+          }
+        },
+        {
+          "id": "hv_battery.intake_temperature",
+          "name": "Battery intake air temperature",
+          "system": "hv_battery",
+          "unit": "degC",
+          "evidence": "synthetic",
+          "freshness_ms": 5000,
+          "decoder": {
+            "op": "scalar",
+            "offset": 7,
+            "length": 1,
+            "add": -40,
+            "sentinels": [
+              255
+            ],
+            "plausible_min": -40,
+            "plausible_max": 90
+          }
+        }
+      ],
+      "priority": "low"
+    },
+    {
+      "id": "hv_battery.electrical",
+      "ecu": "SIM-HV",
+      "request_payload": "22FD03",
+      "response_prefix": "62FD03",
+      "min_response_length": 6,
+      "rate_hz": 1.0,
+      "signals": [
+        {
+          "id": "hv_battery.current",
+          "name": "Battery current (positive = discharge)",
+          "system": "hv_battery",
+          "unit": "A",
+          "evidence": "synthetic",
+          "freshness_ms": 3000,
+          "decoder": {
+            "op": "scalar",
+            "offset": 3,
+            "length": 2,
+            "signed": true,
+            "scale": 0.1,
+            "sentinels": [
+              -32768
+            ],
+            "plausible_min": -200,
+            "plausible_max": 200
+          }
+        },
+        {
+          "id": "hv_battery.soc",
+          "name": "Battery state of charge (ECU estimate)",
+          "system": "hv_battery",
+          "unit": "%",
+          "evidence": "synthetic",
+          "freshness_ms": 3000,
+          "decoder": {
+            "op": "scalar",
+            "offset": 5,
+            "length": 1,
+            "scale": 0.5,
+            "sentinels": [
+              255
+            ],
+            "plausible_min": 0,
+            "plausible_max": 100
+          }
+        }
+      ],
+      "priority": "high"
+    },
+    {
+      "id": "hybrid.ready",
+      "ecu": "SIM-HV",
+      "request_payload": "22FD04",
+      "response_prefix": "62FD04",
+      "min_response_length": 4,
+      "rate_hz": 1.0,
+      "priority": "normal",
+      "signals": [
+        {
+          "id": "hybrid.ready",
+          "name": "READY (invented simulator observation)",
+          "system": "hybrid",
+          "unit": "flag",
+          "evidence": "synthetic",
+          "freshness_ms": 2500,
+          "decoder": {
+            "op": "scalar",
+            "offset": 3,
+            "length": 1,
+            "sentinels": [255],
+            "plausible_min": 0,
+            "plausible_max": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "obd.supported_pids_01_20",
+      "ecu": "FUNCTIONAL",
+      "request_payload": "0100",
+      "response_prefix": "4100",
+      "min_response_length": 6,
+      "schedule": "on_demand",
+      "priority": "high",
+      "codec": "obd_supported_pids"
+    },
+    {
+      "id": "obd.supported_pids_21_40",
+      "ecu": "FUNCTIONAL",
+      "request_payload": "0120",
+      "response_prefix": "4120",
+      "min_response_length": 6,
+      "schedule": "on_demand",
+      "priority": "high",
+      "codec": "obd_supported_pids"
+    },
+    {
+      "id": "obd.supported_pids_41_60",
+      "ecu": "FUNCTIONAL",
+      "request_payload": "0140",
+      "response_prefix": "4140",
+      "min_response_length": 6,
+      "schedule": "on_demand",
+      "priority": "high",
+      "codec": "obd_supported_pids"
+    },
+    {
+      "id": "obd.dtc_stored",
+      "ecu": "FUNCTIONAL",
+      "request_payload": "03",
+      "response_prefix": "43",
+      "min_response_length": 2,
+      "schedule": "on_demand",
+      "priority": "high",
+      "codec": "obd_dtcs"
+    },
+    {
+      "id": "obd.dtc_pending",
+      "ecu": "FUNCTIONAL",
+      "request_payload": "07",
+      "response_prefix": "47",
+      "min_response_length": 2,
+      "schedule": "on_demand",
+      "priority": "high",
+      "codec": "obd_dtcs"
+    },
+    {
+      "id": "obd.dtc_permanent",
+      "ecu": "FUNCTIONAL",
+      "request_payload": "0A",
+      "response_prefix": "4A",
+      "min_response_length": 2,
+      "schedule": "on_demand",
+      "priority": "high",
+      "codec": "obd_dtcs"
+    },
+    {
+      "id": "obd.monitor_status",
+      "ecu": "SIM-ENGINE",
+      "request_payload": "0101",
+      "response_prefix": "4101",
+      "min_response_length": 6,
+      "schedule": "on_demand",
+      "priority": "high",
+      "codec": "obd_monitor_status"
+    },
+    {
+      "id": "ident.calibration_engine",
+      "ecu": "SIM-ENGINE",
+      "request_payload": "0904",
+      "response_prefix": "4904",
+      "min_response_length": 3,
+      "schedule": "on_demand",
+      "priority": "high",
+      "codec": "obd_calibration_ids"
+    },
+    {
+      "id": "ident.calibration_hv",
+      "ecu": "SIM-HV",
+      "request_payload": "0904",
+      "response_prefix": "4904",
+      "min_response_length": 3,
+      "schedule": "on_demand",
+      "priority": "high",
+      "codec": "obd_calibration_ids"
+    },
+    {
+      "id": "ident.vin",
+      "ecu": "SIM-ENGINE",
+      "request_payload": "0902",
+      "response_prefix": "4902",
+      "min_response_length": 20,
+      "schedule": "on_demand",
+      "priority": "high",
+      "codec": "obd_vin"
+    }
+  ],
+  "sources": [
+    {
+      "id": "SAE-J1979-generic",
+      "description": "Generic mode 01 PIDs 05, 0C and 0D use the public standard scaling"
+    },
+    {
+      "id": "ORIGINAL-SIM",
+      "description": "Battery ECU addresses 7E6/7EE, identifiers 22 FD01-FD04 (including READY) and their layouts are invented for this simulator. They are not Toyota addresses and must never be sent to a vehicle.",
+      "license": "project-original"
+    },
+    {
+      "id": "SIM-IDENTITY",
+      "description": "Calibration ids SIMCAL-* and VIN SYNTHVN0000000001 are invented simulator identities.",
+      "license": "project-original"
+    }
+  ],
+  "notes": "Simulation-only profile. Topology mirrors the documented stock target (17 blocks, TB1-TB4, intake) so the pipeline exercises the real completeness checks; it is not evidence about any vehicle.",
+  "functional_request_id": "7DF",
+  "identity_checks": [
+    {
+      "query_id": "ident.calibration_engine",
+      "ecu": "SIM-ENGINE",
+      "expected": [
+        "SIMCAL-ENG-0001"
+      ]
+    },
+    {
+      "query_id": "ident.calibration_hv",
+      "ecu": "SIM-HV",
+      "expected": [
+        "SIMCAL-HV-0001"
+      ]
+    }
+  ]
+}

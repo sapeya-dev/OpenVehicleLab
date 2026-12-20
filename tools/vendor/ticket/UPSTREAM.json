@@ -1,0 +1,18 @@
+{
+  "repository": "https://github.com/wedow/ticket",
+  "tag": "v0.3.2",
+  "revision": "266b9d38d5090f1af4e5184afd21b183b3bbe878",
+  "license": "MIT",
+  "files": {
+    "ticket": {
+      "source": "https://raw.githubusercontent.com/wedow/ticket/266b9d38d5090f1af4e5184afd21b183b3bbe878/ticket",
+      "sha256": "408f2c113ecc3bc071507593a78386f1b4cc743be6491c9e9f2627efd4d9902b"
+    },
+    "LICENSE": {
+      "source": "https://raw.githubusercontent.com/wedow/ticket/266b9d38d5090f1af4e5184afd21b183b3bbe878/LICENSE",
+      "sha256": "06dcddbb6908a0c6dd4a9e8ec822eea41d5a460a53089fecccc8a68049e99241"
+    }
+  },
+  "local_modifications": "none",
+  "review_record": "REVIEW.md"
+}

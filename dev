@@ -1,0 +1,40 @@
+#!/usr/bin/env python3
+"""Repository-local development entry point; each command runs in this checkout."""
+from pathlib import Path
+import os
+import subprocess
+import sys
+import tempfile
+
+root = Path(__file__).resolve().parent
+commands = {
+    "tickets": ("tickets.py", []),
+    "board": ("tickets.py", ["board"]),
+    "team": ("team.py", []),
+    "claim": ("tickets.py", ["claim"]),
+    "release": ("tickets.py", ["release"]),
+    "recover": ("tickets.py", ["recover"]),
+    "worktree": ("tickets.py", ["worktree"]),
+    "check": ("qa.py", ["--fast"]),
+    "qa": ("qa.py", []),
+    "bootstrap": ("bootstrap.py", []),
+    "doctor": ("bootstrap.py", ["--doctor"]),
+}
+if len(sys.argv) < 2 or sys.argv[1] not in commands:
+    print("Usage: ./dev {" + "|".join(commands) + "} [arguments]", file=sys.stderr)
+    raise SystemExit(2)
+name, prefix = commands[sys.argv[1]]
+script = root / "tools" / "dev" / name
+if not script.is_file():
+    print(f"Command is not installed in this checkout yet: {name}", file=sys.stderr)
+    raise SystemExit(2)
+cache_parent = root / "output/qa"
+for path in (cache_parent, *cache_parent.parents):
+    if path.is_symlink():
+        raise SystemExit(f"Refusing symlinked Python cache parent: {path}")
+cache_parent.mkdir(parents=True, exist_ok=True)
+with tempfile.TemporaryDirectory(prefix=".python-startup-", dir=cache_parent) as cache:
+    env = {key: value for key, value in os.environ.items() if not key.startswith("PYTHON")}
+    env.update(PYTHONPYCACHEPREFIX=cache, PYTHONNOUSERSITE="1")
+    raise SystemExit(subprocess.call([sys.executable, "-X", f"pycache_prefix={cache}", str(script),
+                                     *prefix, *sys.argv[2:]], cwd=root, env=env))

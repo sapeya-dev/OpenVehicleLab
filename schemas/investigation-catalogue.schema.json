@@ -1,0 +1,1776 @@
+{
+  "$defs": {
+    "ArtifactSelection": {
+      "additionalProperties": false,
+      "properties": {
+        "expected_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Expected Sha256",
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "recording",
+            "case",
+            "battery_case",
+            "baseline",
+            "comparison",
+            "maintenance_entry"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "ref_id": {
+          "maxLength": 200,
+          "minLength": 1,
+          "title": "Ref Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "ref_id",
+        "expected_sha256"
+      ],
+      "title": "ArtifactSelection",
+      "type": "object"
+    },
+    "ArtifactSnapshot": {
+      "additionalProperties": false,
+      "properties": {
+        "configuration": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ConfigurationEpoch"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "dependencies": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/ArtifactSelection"
+          },
+          "maxItems": 50,
+          "title": "Dependencies",
+          "type": "array"
+        },
+        "kind": {
+          "enum": [
+            "recording",
+            "case",
+            "battery_case",
+            "baseline",
+            "comparison",
+            "maintenance_entry"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "label": {
+          "maxLength": 200,
+          "minLength": 1,
+          "title": "Label",
+          "type": "string"
+        },
+        "maintenance_entry": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/MaintenanceEntry"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "partition": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/HistoryPartition"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "ref_id": {
+          "maxLength": 200,
+          "minLength": 1,
+          "title": "Ref Id",
+          "type": "string"
+        },
+        "scope_basis": {
+          "default": "recorded_configuration",
+          "enum": [
+            "recorded_configuration",
+            "vehicle_reported_context"
+          ],
+          "title": "Scope Basis",
+          "type": "string"
+        },
+        "sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Sha256",
+          "type": "string"
+        },
+        "source_kind": {
+          "const": "synthetic",
+          "default": "synthetic",
+          "title": "Source Kind",
+          "type": "string"
+        },
+        "spans": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/EvidenceSpan"
+          },
+          "maxItems": 50,
+          "title": "Spans",
+          "type": "array"
+        },
+        "vehicle_ref": {
+          "maxLength": 160,
+          "minLength": 1,
+          "title": "Vehicle Ref",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "ref_id",
+        "sha256",
+        "label",
+        "vehicle_ref"
+      ],
+      "title": "ArtifactSnapshot",
+      "type": "object"
+    },
+    "BatteryScope": {
+      "additionalProperties": false,
+      "properties": {
+        "connection_epoch": {
+          "minimum": 1,
+          "title": "Connection Epoch",
+          "type": "integer"
+        },
+        "end_ns": {
+          "minimum": 0,
+          "title": "End Ns",
+          "type": "integer"
+        },
+        "session_id": {
+          "title": "Session Id",
+          "type": "string"
+        },
+        "start_ns": {
+          "minimum": 0,
+          "title": "Start Ns",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "session_id",
+        "connection_epoch",
+        "start_ns",
+        "end_ns"
+      ],
+      "title": "BatteryScope",
+      "type": "object"
+    },
+    "Comparison": {
+      "additionalProperties": false,
+      "properties": {
+        "absence_reason": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Absence Reason"
+        },
+        "common_bands": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Common Bands",
+          "type": "array"
+        },
+        "comparison_common_fraction": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Comparison Common Fraction",
+          "type": "number"
+        },
+        "comparison_window_id": {
+          "title": "Comparison Window Id",
+          "type": "string"
+        },
+        "limitation": {
+          "default": "Current bands only: temperature and SOC are not matched. This is descriptive evidence, not a cause or health assessment.",
+          "title": "Limitation",
+          "type": "string"
+        },
+        "matched_delta_v": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Matched Delta V"
+        },
+        "method": {
+          "default": "Equal weight per shared signed-current band; duration-weighted mean inside each band",
+          "title": "Method",
+          "type": "string"
+        },
+        "symptom_common_fraction": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Symptom Common Fraction",
+          "type": "number"
+        },
+        "symptom_window_id": {
+          "title": "Symptom Window Id",
+          "type": "string"
+        },
+        "unmatched_delta_v": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Unmatched Delta V"
+        }
+      },
+      "required": [
+        "symptom_window_id",
+        "comparison_window_id",
+        "unmatched_delta_v",
+        "matched_delta_v",
+        "common_bands",
+        "symptom_common_fraction",
+        "comparison_common_fraction",
+        "absence_reason"
+      ],
+      "title": "Comparison",
+      "type": "object"
+    },
+    "ConfigurationEpoch": {
+      "additionalProperties": false,
+      "description": "One vehicle configuration a baseline may be reused within.\n\nA change of profile, decoder or reported calibration starts a new epoch, so\nhistory from before a change is never silently compared with after it.",
+      "properties": {
+        "calibrations": {
+          "default": [],
+          "description": "Sorted 'ECU=calibration id' pairs that were observed",
+          "items": {
+            "type": "string"
+          },
+          "title": "Calibrations",
+          "type": "array"
+        },
+        "decoder_version": {
+          "title": "Decoder Version",
+          "type": "string"
+        },
+        "epoch_id": {
+          "title": "Epoch Id",
+          "type": "string"
+        },
+        "profile_hash": {
+          "title": "Profile Hash",
+          "type": "string"
+        },
+        "profile_id": {
+          "title": "Profile Id",
+          "type": "string"
+        },
+        "source": {
+          "default": "session_header",
+          "enum": [
+            "session_header",
+            "manual"
+          ],
+          "title": "Source",
+          "type": "string"
+        },
+        "synthetic": {
+          "title": "Synthetic",
+          "type": "boolean"
+        },
+        "vehicle_ref": {
+          "description": "Pseudonymous local vehicle identity; never VIN text",
+          "title": "Vehicle Ref",
+          "type": "string"
+        }
+      },
+      "required": [
+        "epoch_id",
+        "vehicle_ref",
+        "synthetic",
+        "profile_id",
+        "profile_hash",
+        "decoder_version"
+      ],
+      "title": "ConfigurationEpoch",
+      "type": "object"
+    },
+    "CurrentStratum": {
+      "additionalProperties": false,
+      "properties": {
+        "band": {
+          "title": "Band",
+          "type": "string"
+        },
+        "eligible_s": {
+          "exclusiveMinimum": 0,
+          "title": "Eligible S",
+          "type": "number"
+        },
+        "spread_mean_v": {
+          "title": "Spread Mean V",
+          "type": "number"
+        }
+      },
+      "required": [
+        "band",
+        "eligible_s",
+        "spread_mean_v"
+      ],
+      "title": "CurrentStratum",
+      "type": "object"
+    },
+    "DiagnosticCase": {
+      "additionalProperties": false,
+      "properties": {
+        "case_id": {
+          "title": "Case Id",
+          "type": "string"
+        },
+        "comparison": {
+          "$ref": "#/$defs/Comparison"
+        },
+        "complaint": {
+          "maxLength": 2000,
+          "minLength": 1,
+          "title": "Complaint",
+          "type": "string"
+        },
+        "configuration_epoch_id": {
+          "title": "Configuration Epoch Id",
+          "type": "string"
+        },
+        "format": {
+          "const": "toyotascan.case",
+          "default": "toyotascan.case",
+          "title": "Format",
+          "type": "string"
+        },
+        "format_version": {
+          "const": 1,
+          "default": 1,
+          "title": "Format Version",
+          "type": "integer"
+        },
+        "health_claim_allowed": {
+          "const": false,
+          "default": false,
+          "title": "Health Claim Allowed",
+          "type": "boolean"
+        },
+        "hypothesis": {
+          "default": "",
+          "maxLength": 2000,
+          "title": "Hypothesis",
+          "type": "string"
+        },
+        "next_test": {
+          "default": "",
+          "maxLength": 2000,
+          "title": "Next Test",
+          "type": "string"
+        },
+        "outcome": {
+          "default": "Unresolved; no repair or diagnosis established.",
+          "maxLength": 2000,
+          "title": "Outcome",
+          "type": "string"
+        },
+        "source_kind": {
+          "enum": [
+            "synthetic",
+            "vehicle"
+          ],
+          "title": "Source Kind",
+          "type": "string"
+        },
+        "status": {
+          "const": "investigating",
+          "default": "investigating",
+          "title": "Status",
+          "type": "string"
+        },
+        "title": {
+          "maxLength": 160,
+          "minLength": 1,
+          "title": "Title",
+          "type": "string"
+        },
+        "vehicle_ref": {
+          "title": "Vehicle Ref",
+          "type": "string"
+        },
+        "windows": {
+          "items": {
+            "$ref": "#/$defs/WindowEvidence"
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "title": "Windows",
+          "type": "array"
+        }
+      },
+      "required": [
+        "case_id",
+        "title",
+        "complaint",
+        "vehicle_ref",
+        "configuration_epoch_id",
+        "source_kind",
+        "windows",
+        "comparison"
+      ],
+      "title": "DiagnosticCase",
+      "type": "object"
+    },
+    "EvidenceSpan": {
+      "additionalProperties": false,
+      "properties": {
+        "connection_epoch": {
+          "minimum": 1,
+          "title": "Connection Epoch",
+          "type": "integer"
+        },
+        "end_ns": {
+          "exclusiveMinimum": 0,
+          "title": "End Ns",
+          "type": "integer"
+        },
+        "raw_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Raw Sha256",
+          "type": "string"
+        },
+        "recording_end_utc_ns": {
+          "pattern": "^(0|[1-9][0-9]{0,20})$",
+          "title": "Recording End Utc Ns",
+          "type": "string"
+        },
+        "recording_start_utc_ns": {
+          "pattern": "^(0|[1-9][0-9]{0,20})$",
+          "title": "Recording Start Utc Ns",
+          "type": "string"
+        },
+        "session_id": {
+          "pattern": "^[A-Za-z0-9_-]{1,160}$",
+          "title": "Session Id",
+          "type": "string"
+        },
+        "start_ns": {
+          "minimum": 0,
+          "title": "Start Ns",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "session_id",
+        "raw_sha256",
+        "connection_epoch",
+        "start_ns",
+        "end_ns",
+        "recording_start_utc_ns",
+        "recording_end_utc_ns"
+      ],
+      "title": "EvidenceSpan",
+      "type": "object"
+    },
+    "Exclusion": {
+      "additionalProperties": false,
+      "properties": {
+        "reason": {
+          "title": "Reason",
+          "type": "string"
+        },
+        "seconds": {
+          "minimum": 0,
+          "title": "Seconds",
+          "type": "number"
+        }
+      },
+      "required": [
+        "reason",
+        "seconds"
+      ],
+      "title": "Exclusion",
+      "type": "object"
+    },
+    "FeatureResult": {
+      "additionalProperties": false,
+      "description": "A reproducible number (or a reasoned absence) over a declared scope.",
+      "properties": {
+        "absence_reason": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Absence Reason"
+        },
+        "alignment": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Join rule when the method combines signals",
+          "title": "Alignment"
+        },
+        "coverage": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Coverage",
+          "type": "number"
+        },
+        "eligible_s": {
+          "description": "Time the inputs were valid and fresh enough to use",
+          "minimum": 0,
+          "title": "Eligible S",
+          "type": "number"
+        },
+        "events": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Independent episodes, where the method counts them",
+          "title": "Events"
+        },
+        "exclusions": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/Exclusion"
+          },
+          "title": "Exclusions",
+          "type": "array"
+        },
+        "feature_id": {
+          "title": "Feature Id",
+          "type": "string"
+        },
+        "health_claim": {
+          "const": false,
+          "default": false,
+          "title": "Health Claim",
+          "type": "boolean"
+        },
+        "inputs": {
+          "items": {
+            "$ref": "#/$defs/InputRef"
+          },
+          "minItems": 1,
+          "title": "Inputs",
+          "type": "array"
+        },
+        "interpolation": {
+          "enum": [
+            "hold_until_deadline",
+            "none"
+          ],
+          "title": "Interpolation",
+          "type": "string"
+        },
+        "method": {
+          "title": "Method",
+          "type": "string"
+        },
+        "method_version": {
+          "title": "Method Version",
+          "type": "string"
+        },
+        "samples": {
+          "minimum": 0,
+          "title": "Samples",
+          "type": "integer"
+        },
+        "scope": {
+          "description": "What the number covers, e.g. 'trip', 'segment <id>/<epoch>', or a context filter",
+          "title": "Scope",
+          "type": "string"
+        },
+        "scope_s": {
+          "description": "Recorded time in scope",
+          "minimum": 0,
+          "title": "Scope S",
+          "type": "number"
+        },
+        "uncertainty": {
+          "title": "Uncertainty",
+          "type": "string"
+        },
+        "unit": {
+          "title": "Unit",
+          "type": "string"
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Value"
+        }
+      },
+      "required": [
+        "feature_id",
+        "method",
+        "method_version",
+        "unit",
+        "value",
+        "scope",
+        "inputs",
+        "scope_s",
+        "eligible_s",
+        "coverage",
+        "samples",
+        "interpolation",
+        "uncertainty"
+      ],
+      "title": "FeatureResult",
+      "type": "object"
+    },
+    "HistoryCandidate": {
+      "additionalProperties": false,
+      "properties": {
+        "acquisition_fingerprint": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Acquisition Fingerprint",
+          "type": "string"
+        },
+        "assigned_partition_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Assigned Partition Id"
+        },
+        "configuration": {
+          "$ref": "#/$defs/ConfigurationEpoch"
+        },
+        "recording_end_utc_ns": {
+          "pattern": "^(0|[1-9][0-9]{0,20})$",
+          "title": "Recording End Utc Ns",
+          "type": "string"
+        },
+        "recording_start_utc_ns": {
+          "pattern": "^(0|[1-9][0-9]{0,20})$",
+          "title": "Recording Start Utc Ns",
+          "type": "string"
+        },
+        "scope": {
+          "$ref": "#/$defs/BatteryScope"
+        },
+        "scope_end_utc_ns": {
+          "pattern": "^(0|[1-9][0-9]{0,20})$",
+          "title": "Scope End Utc Ns",
+          "type": "string"
+        },
+        "scope_start_utc_ns": {
+          "pattern": "^(0|[1-9][0-9]{0,20})$",
+          "title": "Scope Start Utc Ns",
+          "type": "string"
+        },
+        "source": {
+          "$ref": "#/$defs/RawRef"
+        }
+      },
+      "required": [
+        "source",
+        "configuration",
+        "acquisition_fingerprint",
+        "recording_start_utc_ns",
+        "recording_end_utc_ns",
+        "scope_start_utc_ns",
+        "scope_end_utc_ns",
+        "scope"
+      ],
+      "title": "HistoryCandidate",
+      "type": "object"
+    },
+    "HistoryPartition": {
+      "additionalProperties": false,
+      "properties": {
+        "configuration": {
+          "$ref": "#/$defs/ConfigurationEpoch"
+        },
+        "created_utc": {
+          "title": "Created Utc",
+          "type": "string"
+        },
+        "declared_by": {
+          "maxLength": 120,
+          "minLength": 1,
+          "title": "Declared By",
+          "type": "string"
+        },
+        "format": {
+          "const": "toyotascan.history-partition",
+          "default": "toyotascan.history-partition",
+          "title": "Format",
+          "type": "string"
+        },
+        "format_version": {
+          "const": 1,
+          "default": 1,
+          "title": "Format Version",
+          "type": "integer"
+        },
+        "interpretation": {
+          "const": "Operator-declared unchanged vehicle/pack configuration; not independently verified.",
+          "default": "Operator-declared unchanged vehicle/pack configuration; not independently verified.",
+          "title": "Interpretation",
+          "type": "string"
+        },
+        "label": {
+          "maxLength": 120,
+          "minLength": 1,
+          "title": "Label",
+          "type": "string"
+        },
+        "maintenance_transition_required": {
+          "anyOf": [
+            {
+              "const": true,
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Present only on AR11 transition groups; a matching immutable reservation is mandatory.",
+          "title": "Maintenance Transition Required"
+        },
+        "partition_id": {
+          "default": "",
+          "title": "Partition Id",
+          "type": "string"
+        },
+        "rationale": {
+          "maxLength": 2000,
+          "minLength": 1,
+          "title": "Rationale",
+          "type": "string"
+        }
+      },
+      "required": [
+        "configuration",
+        "label",
+        "declared_by",
+        "rationale",
+        "created_utc"
+      ],
+      "title": "HistoryPartition",
+      "type": "object"
+    },
+    "HistorySelection": {
+      "additionalProperties": false,
+      "properties": {
+        "expected_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Expected Sha256",
+          "type": "string"
+        },
+        "scope": {
+          "$ref": "#/$defs/BatteryScope"
+        }
+      },
+      "required": [
+        "scope",
+        "expected_sha256"
+      ],
+      "title": "HistorySelection",
+      "type": "object"
+    },
+    "InputRef": {
+      "additionalProperties": false,
+      "properties": {
+        "session_id": {
+          "title": "Session Id",
+          "type": "string"
+        },
+        "sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Sha256",
+          "type": "string"
+        },
+        "signal_id": {
+          "title": "Signal Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "session_id",
+        "sha256",
+        "signal_id"
+      ],
+      "title": "InputRef",
+      "type": "object"
+    },
+    "InvestigationOrigin": {
+      "additionalProperties": false,
+      "properties": {
+        "artifact": {
+          "$ref": "#/$defs/ArtifactSnapshot"
+        },
+        "legacy_case": {
+          "$ref": "#/$defs/DiagnosticCase"
+        }
+      },
+      "required": [
+        "artifact",
+        "legacy_case"
+      ],
+      "title": "InvestigationOrigin",
+      "type": "object"
+    },
+    "MaintenanceEntry": {
+      "additionalProperties": false,
+      "properties": {
+        "actor": {
+          "maxLength": 120,
+          "minLength": 1,
+          "title": "Actor",
+          "type": "string"
+        },
+        "entry_id": {
+          "default": "",
+          "title": "Entry Id",
+          "type": "string"
+        },
+        "format": {
+          "const": "toyotascan.maintenance-entry",
+          "default": "toyotascan.maintenance-entry",
+          "title": "Format",
+          "type": "string"
+        },
+        "format_version": {
+          "const": 1,
+          "default": 1,
+          "title": "Format Version",
+          "type": "integer"
+        },
+        "observation": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/MaintenanceObservation"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "operation": {
+          "enum": [
+            "create",
+            "correct",
+            "retract",
+            "transition"
+          ],
+          "title": "Operation",
+          "type": "string"
+        },
+        "preserve_historical_results_acknowledged": {
+          "anyOf": [
+            {
+              "const": true,
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Preserve Historical Results Acknowledged"
+        },
+        "previous_entry_id": {
+          "anyOf": [
+            {
+              "pattern": "^me-[0-9a-f]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Previous Entry Id"
+        },
+        "previous_head_id": {
+          "pattern": "^mh-[0-9a-f]{64}$",
+          "title": "Previous Head Id",
+          "type": "string"
+        },
+        "reason": {
+          "anyOf": [
+            {
+              "maxLength": 2000,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Reason"
+        },
+        "recorded_utc": {
+          "title": "Recorded Utc",
+          "type": "string"
+        },
+        "sequence": {
+          "maximum": 2000,
+          "minimum": 1,
+          "title": "Sequence",
+          "type": "integer"
+        },
+        "target_entry_id": {
+          "anyOf": [
+            {
+              "pattern": "^me-[0-9a-f]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Target Entry Id"
+        },
+        "transition": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/TransitionPreview"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "vehicle_ref": {
+          "maxLength": 160,
+          "minLength": 1,
+          "title": "Vehicle Ref",
+          "type": "string"
+        }
+      },
+      "required": [
+        "vehicle_ref",
+        "sequence",
+        "previous_entry_id",
+        "previous_head_id",
+        "recorded_utc",
+        "actor",
+        "operation"
+      ],
+      "title": "MaintenanceEntry",
+      "type": "object"
+    },
+    "MaintenanceEntryRef": {
+      "additionalProperties": false,
+      "properties": {
+        "entry_id": {
+          "pattern": "^me-[0-9a-f]{64}$",
+          "title": "Entry Id",
+          "type": "string"
+        },
+        "sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Sha256",
+          "type": "string"
+        }
+      },
+      "required": [
+        "entry_id",
+        "sha256"
+      ],
+      "title": "MaintenanceEntryRef",
+      "type": "object"
+    },
+    "MaintenanceEvidence": {
+      "additionalProperties": false,
+      "properties": {
+        "configuration_epoch_id": {
+          "title": "Configuration Epoch Id",
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "recording",
+            "case",
+            "baseline",
+            "comparison"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "label": {
+          "maxLength": 200,
+          "minLength": 1,
+          "title": "Label",
+          "type": "string"
+        },
+        "ref_id": {
+          "maxLength": 160,
+          "minLength": 1,
+          "pattern": "^[a-zA-Z0-9_-]+$",
+          "title": "Ref Id",
+          "type": "string"
+        },
+        "sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Sha256",
+          "type": "string"
+        },
+        "source_kind": {
+          "const": "synthetic",
+          "default": "synthetic",
+          "title": "Source Kind",
+          "type": "string"
+        },
+        "vehicle_ref": {
+          "maxLength": 160,
+          "minLength": 1,
+          "title": "Vehicle Ref",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "ref_id",
+        "sha256",
+        "vehicle_ref",
+        "configuration_epoch_id",
+        "label"
+      ],
+      "title": "MaintenanceEvidence",
+      "type": "object"
+    },
+    "MaintenanceHead": {
+      "additionalProperties": false,
+      "properties": {
+        "count": {
+          "maximum": 2000,
+          "minimum": 0,
+          "title": "Count",
+          "type": "integer"
+        },
+        "entries": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/MaintenanceEntryRef"
+          },
+          "maxItems": 2000,
+          "title": "Entries",
+          "type": "array"
+        },
+        "format": {
+          "const": "toyotascan.maintenance-head",
+          "default": "toyotascan.maintenance-head",
+          "title": "Format",
+          "type": "string"
+        },
+        "format_version": {
+          "const": 1,
+          "default": 1,
+          "title": "Format Version",
+          "type": "integer"
+        },
+        "head_id": {
+          "default": "",
+          "title": "Head Id",
+          "type": "string"
+        },
+        "tail_entry_id": {
+          "anyOf": [
+            {
+              "pattern": "^me-[0-9a-f]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Tail Entry Id"
+        },
+        "vehicle_ref": {
+          "maxLength": 160,
+          "minLength": 1,
+          "title": "Vehicle Ref",
+          "type": "string"
+        }
+      },
+      "required": [
+        "vehicle_ref",
+        "count",
+        "tail_entry_id"
+      ],
+      "title": "MaintenanceHead",
+      "type": "object"
+    },
+    "MaintenanceObservation": {
+      "additionalProperties": false,
+      "properties": {
+        "components": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 20,
+          "title": "Components",
+          "type": "array"
+        },
+        "configuration_effect": {
+          "default": "not_assessed",
+          "enum": [
+            "not_assessed",
+            "reported_change",
+            "no_change_reported"
+          ],
+          "title": "Configuration Effect",
+          "type": "string"
+        },
+        "description": {
+          "maxLength": 2000,
+          "minLength": 1,
+          "title": "Description",
+          "type": "string"
+        },
+        "evidence": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/MaintenanceEvidence"
+          },
+          "maxItems": 20,
+          "title": "Evidence",
+          "type": "array"
+        },
+        "expected_change": {
+          "anyOf": [
+            {
+              "maxLength": 500,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Expected Change"
+        },
+        "kind": {
+          "enum": [
+            "observation",
+            "maintenance",
+            "repair",
+            "replacement",
+            "software_update",
+            "recalibration",
+            "inspection"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "occurred": {
+          "$ref": "#/$defs/Occurrence"
+        },
+        "odometer": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/MaintenanceQuantity"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "quantities": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/NamedQuantity"
+          },
+          "maxItems": 12,
+          "title": "Quantities",
+          "type": "array"
+        },
+        "source": {
+          "enum": [
+            "owner",
+            "mechanic",
+            "invoice",
+            "import"
+          ],
+          "title": "Source",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "occurred",
+        "description",
+        "source"
+      ],
+      "title": "MaintenanceObservation",
+      "type": "object"
+    },
+    "MaintenanceQuantity": {
+      "additionalProperties": false,
+      "properties": {
+        "basis": {
+          "enum": [
+            "measured",
+            "estimated",
+            "unknown"
+          ],
+          "title": "Basis",
+          "type": "string"
+        },
+        "unit": {
+          "maxLength": 24,
+          "minLength": 1,
+          "title": "Unit",
+          "type": "string"
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Value"
+        }
+      },
+      "required": [
+        "basis",
+        "value",
+        "unit"
+      ],
+      "title": "MaintenanceQuantity",
+      "type": "object"
+    },
+    "NamedQuantity": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "maxLength": 80,
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "quantity": {
+          "$ref": "#/$defs/MaintenanceQuantity"
+        }
+      },
+      "required": [
+        "name",
+        "quantity"
+      ],
+      "title": "NamedQuantity",
+      "type": "object"
+    },
+    "Occurrence": {
+      "additionalProperties": false,
+      "properties": {
+        "date": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Date"
+        },
+        "instant_utc": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Instant Utc"
+        },
+        "precision": {
+          "enum": [
+            "unknown",
+            "date",
+            "instant"
+          ],
+          "title": "Precision",
+          "type": "string"
+        }
+      },
+      "required": [
+        "precision"
+      ],
+      "title": "Occurrence",
+      "type": "object"
+    },
+    "RawRef": {
+      "additionalProperties": false,
+      "description": "A raw session file this derivation read.",
+      "properties": {
+        "decoder_version": {
+          "title": "Decoder Version",
+          "type": "string"
+        },
+        "integrity": {
+          "enum": [
+            "verified",
+            "unterminated",
+            "hash_mismatch",
+            "corrupt"
+          ],
+          "title": "Integrity",
+          "type": "string"
+        },
+        "profile_hash": {
+          "title": "Profile Hash",
+          "type": "string"
+        },
+        "session_id": {
+          "title": "Session Id",
+          "type": "string"
+        },
+        "sha256": {
+          "description": "SHA-256 of the file bytes as stored",
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Sha256",
+          "type": "string"
+        },
+        "source_mode": {
+          "title": "Source Mode",
+          "type": "string"
+        }
+      },
+      "required": [
+        "session_id",
+        "sha256",
+        "integrity",
+        "source_mode",
+        "profile_hash",
+        "decoder_version"
+      ],
+      "title": "RawRef",
+      "type": "object"
+    },
+    "TransitionImpact": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "enum": [
+            "baseline",
+            "comparison",
+            "recording",
+            "assignment"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "reason": {
+          "maxLength": 2000,
+          "minLength": 1,
+          "title": "Reason",
+          "type": "string"
+        },
+        "ref_id": {
+          "title": "Ref Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "ref_id",
+        "reason"
+      ],
+      "title": "TransitionImpact",
+      "type": "object"
+    },
+    "TransitionPreview": {
+      "additionalProperties": false,
+      "properties": {
+        "anchor": {
+          "$ref": "#/$defs/HistoryCandidate"
+        },
+        "created_utc": {
+          "title": "Created Utc",
+          "type": "string"
+        },
+        "format": {
+          "const": "toyotascan.maintenance-transition",
+          "default": "toyotascan.maintenance-transition",
+          "title": "Format",
+          "type": "string"
+        },
+        "format_version": {
+          "const": 1,
+          "default": 1,
+          "title": "Format Version",
+          "type": "integer"
+        },
+        "from_partition": {
+          "$ref": "#/$defs/HistoryPartition"
+        },
+        "impacts": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/TransitionImpact"
+          },
+          "title": "Impacts",
+          "type": "array"
+        },
+        "new_partition": {
+          "$ref": "#/$defs/HistoryPartition"
+        },
+        "preview_id": {
+          "default": "",
+          "title": "Preview Id",
+          "type": "string"
+        },
+        "request": {
+          "$ref": "#/$defs/TransitionRequest"
+        },
+        "vehicle_ref": {
+          "maxLength": 160,
+          "minLength": 1,
+          "title": "Vehicle Ref",
+          "type": "string"
+        },
+        "warnings": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Warnings",
+          "type": "array"
+        }
+      },
+      "required": [
+        "vehicle_ref",
+        "request",
+        "from_partition",
+        "new_partition",
+        "anchor",
+        "created_utc"
+      ],
+      "title": "TransitionPreview",
+      "type": "object"
+    },
+    "TransitionRequest": {
+      "additionalProperties": false,
+      "properties": {
+        "actor": {
+          "maxLength": 120,
+          "minLength": 1,
+          "title": "Actor",
+          "type": "string"
+        },
+        "after_anchor": {
+          "$ref": "#/$defs/HistorySelection"
+        },
+        "effective_at_utc": {
+          "title": "Effective At Utc",
+          "type": "string"
+        },
+        "expected_head_id": {
+          "pattern": "^mh-[0-9a-f]{64}$",
+          "title": "Expected Head Id",
+          "type": "string"
+        },
+        "from_partition_id": {
+          "pattern": "^hp-[0-9a-f]{64}$",
+          "title": "From Partition Id",
+          "type": "string"
+        },
+        "label": {
+          "maxLength": 120,
+          "minLength": 1,
+          "title": "Label",
+          "type": "string"
+        },
+        "rationale": {
+          "maxLength": 2000,
+          "minLength": 1,
+          "title": "Rationale",
+          "type": "string"
+        },
+        "trigger_entry_id": {
+          "pattern": "^me-[0-9a-f]{64}$",
+          "title": "Trigger Entry Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "expected_head_id",
+        "trigger_entry_id",
+        "from_partition_id",
+        "after_anchor",
+        "effective_at_utc",
+        "label",
+        "rationale",
+        "actor"
+      ],
+      "title": "TransitionRequest",
+      "type": "object"
+    },
+    "WindowEvidence": {
+      "additionalProperties": false,
+      "properties": {
+        "configuration_epoch_id": {
+          "title": "Configuration Epoch Id",
+          "type": "string"
+        },
+        "derivation_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Derivation Sha256",
+          "type": "string"
+        },
+        "exchange_seqs": {
+          "items": {
+            "type": "integer"
+          },
+          "title": "Exchange Seqs",
+          "type": "array"
+        },
+        "features": {
+          "items": {
+            "$ref": "#/$defs/FeatureResult"
+          },
+          "title": "Features",
+          "type": "array"
+        },
+        "health_claim_allowed": {
+          "const": false,
+          "default": false,
+          "title": "Health Claim Allowed",
+          "type": "boolean"
+        },
+        "method_version": {
+          "const": "window-1",
+          "default": "window-1",
+          "title": "Method Version",
+          "type": "string"
+        },
+        "raw_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Raw Sha256",
+          "type": "string"
+        },
+        "source_kind": {
+          "enum": [
+            "synthetic",
+            "vehicle"
+          ],
+          "title": "Source Kind",
+          "type": "string"
+        },
+        "spec": {
+          "$ref": "#/$defs/WindowSpec"
+        },
+        "strata": {
+          "items": {
+            "$ref": "#/$defs/CurrentStratum"
+          },
+          "title": "Strata",
+          "type": "array"
+        },
+        "vehicle_ref": {
+          "title": "Vehicle Ref",
+          "type": "string"
+        },
+        "window_id": {
+          "title": "Window Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "window_id",
+        "spec",
+        "raw_sha256",
+        "derivation_sha256",
+        "vehicle_ref",
+        "configuration_epoch_id",
+        "source_kind",
+        "features",
+        "strata",
+        "exchange_seqs"
+      ],
+      "title": "WindowEvidence",
+      "type": "object"
+    },
+    "WindowSpec": {
+      "additionalProperties": false,
+      "properties": {
+        "connection_epoch": {
+          "minimum": 1,
+          "title": "Connection Epoch",
+          "type": "integer"
+        },
+        "end_ns": {
+          "exclusiveMinimum": 0,
+          "title": "End Ns",
+          "type": "integer"
+        },
+        "label": {
+          "maxLength": 120,
+          "minLength": 1,
+          "title": "Label",
+          "type": "string"
+        },
+        "role": {
+          "enum": [
+            "symptom",
+            "comparison"
+          ],
+          "title": "Role",
+          "type": "string"
+        },
+        "session_id": {
+          "maxLength": 200,
+          "minLength": 1,
+          "title": "Session Id",
+          "type": "string"
+        },
+        "start_ns": {
+          "minimum": 0,
+          "title": "Start Ns",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "session_id",
+        "connection_epoch",
+        "start_ns",
+        "end_ns",
+        "role",
+        "label"
+      ],
+      "title": "WindowSpec",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "evidence": {
+      "items": {
+        "$ref": "#/$defs/ArtifactSnapshot"
+      },
+      "title": "Evidence",
+      "type": "array"
+    },
+    "excluded": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "title": "Excluded",
+      "type": "object"
+    },
+    "limitations": {
+      "default": [
+        "Synthetic recorded evidence only; all hypotheses, interpretations and outcomes are operator-reported.",
+        "Planned tests are records and cannot execute vehicle, agent or shell actions.",
+        "Vehicle-level maintenance observations do not establish an observed configuration or a repair effect."
+      ],
+      "items": {
+        "type": "string"
+      },
+      "title": "Limitations",
+      "type": "array"
+    },
+    "maintenance_heads": {
+      "items": {
+        "$ref": "#/$defs/MaintenanceHead"
+      },
+      "title": "Maintenance Heads",
+      "type": "array"
+    },
+    "origins": {
+      "items": {
+        "$ref": "#/$defs/InvestigationOrigin"
+      },
+      "title": "Origins",
+      "type": "array"
+    },
+    "partitions": {
+      "items": {
+        "$ref": "#/$defs/HistoryPartition"
+      },
+      "title": "Partitions",
+      "type": "array"
+    }
+  },
+  "required": [
+    "origins",
+    "evidence",
+    "partitions",
+    "maintenance_heads"
+  ],
+  "title": "InvestigationCatalogue",
+  "type": "object"
+}

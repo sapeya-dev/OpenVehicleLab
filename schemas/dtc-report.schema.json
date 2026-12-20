@@ -1,0 +1,247 @@
+{
+  "$defs": {
+    "Provenance": {
+      "additionalProperties": false,
+      "description": "Where a value came from and which definitions produced it.",
+      "properties": {
+        "adapter": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Adapter"
+        },
+        "decoder_version": {
+          "title": "Decoder Version",
+          "type": "string"
+        },
+        "epoch": {
+          "description": "Connection epoch; a reconnect starts a new one",
+          "minimum": 1,
+          "title": "Epoch",
+          "type": "integer"
+        },
+        "origin_mode": {
+          "$ref": "#/$defs/SourceMode",
+          "description": "Mode that acquired the raw exchanges; differs from source_mode only in replay"
+        },
+        "profile_hash": {
+          "title": "Profile Hash",
+          "type": "string"
+        },
+        "profile_id": {
+          "title": "Profile Id",
+          "type": "string"
+        },
+        "session_id": {
+          "title": "Session Id",
+          "type": "string"
+        },
+        "source_mode": {
+          "$ref": "#/$defs/SourceMode"
+        }
+      },
+      "required": [
+        "session_id",
+        "source_mode",
+        "origin_mode",
+        "epoch",
+        "profile_id",
+        "profile_hash",
+        "decoder_version"
+      ],
+      "title": "Provenance",
+      "type": "object"
+    },
+    "Quality": {
+      "enum": [
+        "valid",
+        "stale",
+        "missing",
+        "invalid",
+        "incomplete"
+      ],
+      "title": "Quality",
+      "type": "string"
+    },
+    "SourceMode": {
+      "description": "Exactly one acquisition mode per session.",
+      "enum": [
+        "simulation",
+        "replay",
+        "host_polling",
+        "wican_telemetry"
+      ],
+      "title": "SourceMode",
+      "type": "string"
+    },
+    "TimestampQuality": {
+      "enum": [
+        "synthetic_virtual_clock",
+        "host_receive",
+        "source_supplied"
+      ],
+      "title": "TimestampQuality",
+      "type": "string"
+    },
+    "Timestamps": {
+      "additionalProperties": false,
+      "properties": {
+        "quality": {
+          "$ref": "#/$defs/TimestampQuality"
+        },
+        "received_utc": {
+          "title": "Received Utc",
+          "type": "string"
+        },
+        "request_started_monotonic_ns": {
+          "minimum": 0,
+          "title": "Request Started Monotonic Ns",
+          "type": "integer"
+        },
+        "response_completed_monotonic_ns": {
+          "minimum": 0,
+          "title": "Response Completed Monotonic Ns",
+          "type": "integer"
+        },
+        "source_sample_time": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Source Sample Time"
+        },
+        "uncertainty_ms": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Uncertainty Ms"
+        }
+      },
+      "required": [
+        "request_started_monotonic_ns",
+        "response_completed_monotonic_ns",
+        "received_utc",
+        "quality"
+      ],
+      "title": "Timestamps",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "One responder's answer to a DTC read (mode 03/07/0A).\n\nNo reply is not the same as \"no codes\": a missing reply is reported with\nquality ``missing`` and no codes; an explicit zero-count reply is valid.",
+  "properties": {
+    "codes": {
+      "default": [],
+      "items": {
+        "type": "string"
+      },
+      "title": "Codes",
+      "type": "array"
+    },
+    "declared_count": {
+      "anyOf": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Declared Count"
+    },
+    "ecu_id": {
+      "title": "Ecu Id",
+      "type": "string"
+    },
+    "exchange_seq": {
+      "anyOf": [
+        {
+          "minimum": 0,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Exchange Seq"
+    },
+    "provenance": {
+      "$ref": "#/$defs/Provenance"
+    },
+    "quality": {
+      "$ref": "#/$defs/Quality"
+    },
+    "quality_reasons": {
+      "default": [],
+      "items": {
+        "type": "string"
+      },
+      "title": "Quality Reasons",
+      "type": "array"
+    },
+    "query_id": {
+      "title": "Query Id",
+      "type": "string"
+    },
+    "record": {
+      "const": "dtc_report",
+      "default": "dtc_report",
+      "title": "Record",
+      "type": "string"
+    },
+    "responder_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Responder Id"
+    },
+    "service": {
+      "enum": [
+        "stored",
+        "pending",
+        "permanent"
+      ],
+      "title": "Service",
+      "type": "string"
+    },
+    "timestamps": {
+      "$ref": "#/$defs/Timestamps"
+    }
+  },
+  "required": [
+    "query_id",
+    "service",
+    "ecu_id",
+    "quality",
+    "timestamps",
+    "provenance"
+  ],
+  "title": "DtcReport",
+  "type": "object"
+}

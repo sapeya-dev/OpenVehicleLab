@@ -1,0 +1,415 @@
+{
+  "$defs": {
+    "MaintenanceEvidence": {
+      "additionalProperties": false,
+      "properties": {
+        "configuration_epoch_id": {
+          "title": "Configuration Epoch Id",
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "recording",
+            "case",
+            "baseline",
+            "comparison"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "label": {
+          "maxLength": 200,
+          "minLength": 1,
+          "title": "Label",
+          "type": "string"
+        },
+        "ref_id": {
+          "maxLength": 160,
+          "minLength": 1,
+          "pattern": "^[a-zA-Z0-9_-]+$",
+          "title": "Ref Id",
+          "type": "string"
+        },
+        "sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Sha256",
+          "type": "string"
+        },
+        "source_kind": {
+          "const": "synthetic",
+          "default": "synthetic",
+          "title": "Source Kind",
+          "type": "string"
+        },
+        "vehicle_ref": {
+          "maxLength": 160,
+          "minLength": 1,
+          "title": "Vehicle Ref",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "ref_id",
+        "sha256",
+        "vehicle_ref",
+        "configuration_epoch_id",
+        "label"
+      ],
+      "title": "MaintenanceEvidence",
+      "type": "object"
+    },
+    "MaintenanceItem": {
+      "additionalProperties": false,
+      "properties": {
+        "current_entry_id": {
+          "pattern": "^me-[0-9a-f]{64}$",
+          "title": "Current Entry Id",
+          "type": "string"
+        },
+        "last_actor": {
+          "maxLength": 120,
+          "minLength": 1,
+          "title": "Last Actor",
+          "type": "string"
+        },
+        "latest_recorded_utc": {
+          "title": "Latest Recorded Utc",
+          "type": "string"
+        },
+        "observation": {
+          "$ref": "#/$defs/MaintenanceObservation"
+        },
+        "revision_ids": {
+          "items": {
+            "pattern": "^me-[0-9a-f]{64}$",
+            "type": "string"
+          },
+          "title": "Revision Ids",
+          "type": "array"
+        },
+        "root_entry_id": {
+          "pattern": "^me-[0-9a-f]{64}$",
+          "title": "Root Entry Id",
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "active",
+            "retracted"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "transition_entry_ids": {
+          "default": [],
+          "items": {
+            "pattern": "^me-[0-9a-f]{64}$",
+            "type": "string"
+          },
+          "title": "Transition Entry Ids",
+          "type": "array"
+        }
+      },
+      "required": [
+        "root_entry_id",
+        "current_entry_id",
+        "observation",
+        "status",
+        "revision_ids",
+        "latest_recorded_utc",
+        "last_actor"
+      ],
+      "title": "MaintenanceItem",
+      "type": "object"
+    },
+    "MaintenanceObservation": {
+      "additionalProperties": false,
+      "properties": {
+        "components": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 20,
+          "title": "Components",
+          "type": "array"
+        },
+        "configuration_effect": {
+          "default": "not_assessed",
+          "enum": [
+            "not_assessed",
+            "reported_change",
+            "no_change_reported"
+          ],
+          "title": "Configuration Effect",
+          "type": "string"
+        },
+        "description": {
+          "maxLength": 2000,
+          "minLength": 1,
+          "title": "Description",
+          "type": "string"
+        },
+        "evidence": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/MaintenanceEvidence"
+          },
+          "maxItems": 20,
+          "title": "Evidence",
+          "type": "array"
+        },
+        "expected_change": {
+          "anyOf": [
+            {
+              "maxLength": 500,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Expected Change"
+        },
+        "kind": {
+          "enum": [
+            "observation",
+            "maintenance",
+            "repair",
+            "replacement",
+            "software_update",
+            "recalibration",
+            "inspection"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "occurred": {
+          "$ref": "#/$defs/Occurrence"
+        },
+        "odometer": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/MaintenanceQuantity"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "quantities": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/NamedQuantity"
+          },
+          "maxItems": 12,
+          "title": "Quantities",
+          "type": "array"
+        },
+        "source": {
+          "enum": [
+            "owner",
+            "mechanic",
+            "invoice",
+            "import"
+          ],
+          "title": "Source",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "occurred",
+        "description",
+        "source"
+      ],
+      "title": "MaintenanceObservation",
+      "type": "object"
+    },
+    "MaintenanceQuantity": {
+      "additionalProperties": false,
+      "properties": {
+        "basis": {
+          "enum": [
+            "measured",
+            "estimated",
+            "unknown"
+          ],
+          "title": "Basis",
+          "type": "string"
+        },
+        "unit": {
+          "maxLength": 24,
+          "minLength": 1,
+          "title": "Unit",
+          "type": "string"
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Value"
+        }
+      },
+      "required": [
+        "basis",
+        "value",
+        "unit"
+      ],
+      "title": "MaintenanceQuantity",
+      "type": "object"
+    },
+    "NamedQuantity": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "maxLength": 80,
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "quantity": {
+          "$ref": "#/$defs/MaintenanceQuantity"
+        }
+      },
+      "required": [
+        "name",
+        "quantity"
+      ],
+      "title": "NamedQuantity",
+      "type": "object"
+    },
+    "Occurrence": {
+      "additionalProperties": false,
+      "properties": {
+        "date": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Date"
+        },
+        "instant_utc": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Instant Utc"
+        },
+        "precision": {
+          "enum": [
+            "unknown",
+            "date",
+            "instant"
+          ],
+          "title": "Precision",
+          "type": "string"
+        }
+      },
+      "required": [
+        "precision"
+      ],
+      "title": "Occurrence",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "current_head_id": {
+      "pattern": "^mh-[0-9a-f]{64}$",
+      "title": "Current Head Id",
+      "type": "string"
+    },
+    "historical_result_preserved": {
+      "const": true,
+      "default": true,
+      "title": "Historical Result Preserved",
+      "type": "boolean"
+    },
+    "limitations": {
+      "default": [
+        "Synthetic evidence only; owner/mechanic assertions are not independently verified.",
+        "Occurrence time and entry time differ. Date-only and unknown occurrence do not establish an instant.",
+        "A configuration transition is an explicit operator declaration, not proof of repair success or causation.",
+        "Saved results retain their original evidence and numbers. Current history context is a separate view.",
+        "A complete coherent rollback requires an independently retained head/checkpoint to detect."
+      ],
+      "items": {
+        "type": "string"
+      },
+      "title": "Limitations",
+      "type": "array"
+    },
+    "observations": {
+      "items": {
+        "$ref": "#/$defs/MaintenanceItem"
+      },
+      "title": "Observations",
+      "type": "array"
+    },
+    "result_id": {
+      "title": "Result Id",
+      "type": "string"
+    },
+    "status": {
+      "enum": [
+        "no_history",
+        "context_available",
+        "review_required"
+      ],
+      "title": "Status",
+      "type": "string"
+    },
+    "transition_ids": {
+      "items": {
+        "pattern": "^me-[0-9a-f]{64}$",
+        "type": "string"
+      },
+      "title": "Transition Ids",
+      "type": "array"
+    },
+    "vehicle_ref": {
+      "maxLength": 160,
+      "minLength": 1,
+      "title": "Vehicle Ref",
+      "type": "string"
+    },
+    "warnings": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Warnings",
+      "type": "array"
+    }
+  },
+  "required": [
+    "vehicle_ref",
+    "result_id",
+    "current_head_id",
+    "status",
+    "observations",
+    "transition_ids",
+    "warnings"
+  ],
+  "title": "MaintenanceContext",
+  "type": "object"
+}

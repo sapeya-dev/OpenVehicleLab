@@ -1,0 +1,114 @@
+{
+  "$defs": {
+    "VehicleReading": {
+      "additionalProperties": false,
+      "properties": {
+        "by_responder": {
+          "additionalProperties": {
+            "type": "number"
+          },
+          "title": "By Responder",
+          "type": "object"
+        },
+        "pid": {
+          "enum": [
+            "0D",
+            "0C",
+            "05",
+            "0F"
+          ],
+          "title": "Pid",
+          "type": "string"
+        },
+        "received_at": {
+          "title": "Received At",
+          "type": "string"
+        },
+        "unit": {
+          "enum": [
+            "km/h",
+            "rpm",
+            "degC"
+          ],
+          "title": "Unit",
+          "type": "string"
+        }
+      },
+      "required": [
+        "pid",
+        "received_at",
+        "unit",
+        "by_responder"
+      ],
+      "title": "VehicleReading",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "captured_at": {
+      "title": "Captured At",
+      "type": "string"
+    },
+    "elm": {
+      "title": "Elm",
+      "type": "string"
+    },
+    "live": {
+      "const": false,
+      "title": "Live",
+      "type": "boolean"
+    },
+    "protocol": {
+      "const": "ISO 15765-4 CAN 11-bit 500 kbit/s",
+      "title": "Protocol",
+      "type": "string"
+    },
+    "raw_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Raw Sha256",
+      "type": "string"
+    },
+    "readings": {
+      "items": {
+        "$ref": "#/$defs/VehicleReading"
+      },
+      "maxItems": 4,
+      "minItems": 4,
+      "title": "Readings",
+      "type": "array"
+    },
+    "source": {
+      "const": "recorded_vehicle",
+      "title": "Source",
+      "type": "string"
+    },
+    "supported_pids": {
+      "additionalProperties": {
+        "items": {
+          "type": "string"
+        },
+        "type": "array"
+      },
+      "title": "Supported Pids",
+      "type": "object"
+    },
+    "voltage_v": {
+      "title": "Voltage V",
+      "type": "number"
+    }
+  },
+  "required": [
+    "source",
+    "live",
+    "raw_sha256",
+    "captured_at",
+    "elm",
+    "protocol",
+    "voltage_v",
+    "supported_pids",
+    "readings"
+  ],
+  "title": "RecordedVehicleSnapshot",
+  "type": "object"
+}

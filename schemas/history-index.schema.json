@@ -1,0 +1,108 @@
+{
+  "$defs": {
+    "HistoryBaselineSummary": {
+      "additionalProperties": false,
+      "properties": {
+        "accepted_utc": {
+          "title": "Accepted Utc",
+          "type": "string"
+        },
+        "baseline_id": {
+          "pattern": "^hb-[0-9a-f]{64}$",
+          "title": "Baseline Id",
+          "type": "string"
+        },
+        "partition_id": {
+          "pattern": "^hp-[0-9a-f]{64}$",
+          "title": "Partition Id",
+          "type": "string"
+        },
+        "reference_count": {
+          "title": "Reference Count",
+          "type": "integer"
+        },
+        "title": {
+          "title": "Title",
+          "type": "string"
+        },
+        "vehicle_ref": {
+          "title": "Vehicle Ref",
+          "type": "string"
+        }
+      },
+      "required": [
+        "baseline_id",
+        "title",
+        "partition_id",
+        "vehicle_ref",
+        "accepted_utc",
+        "reference_count"
+      ],
+      "title": "HistoryBaselineSummary",
+      "type": "object"
+    },
+    "HistoryComparisonSummary": {
+      "additionalProperties": false,
+      "properties": {
+        "abstaining_count": {
+          "title": "Abstaining Count",
+          "type": "integer"
+        },
+        "baseline_id": {
+          "pattern": "^hb-[0-9a-f]{64}$",
+          "title": "Baseline Id",
+          "type": "string"
+        },
+        "comparison_id": {
+          "title": "Comparison Id",
+          "type": "string"
+        },
+        "created_utc": {
+          "title": "Created Utc",
+          "type": "string"
+        },
+        "target_count": {
+          "title": "Target Count",
+          "type": "integer"
+        },
+        "title": {
+          "title": "Title",
+          "type": "string"
+        }
+      },
+      "required": [
+        "comparison_id",
+        "baseline_id",
+        "title",
+        "created_utc",
+        "target_count",
+        "abstaining_count"
+      ],
+      "title": "HistoryComparisonSummary",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "baselines": {
+      "items": {
+        "$ref": "#/$defs/HistoryBaselineSummary"
+      },
+      "title": "Baselines",
+      "type": "array"
+    },
+    "comparisons": {
+      "items": {
+        "$ref": "#/$defs/HistoryComparisonSummary"
+      },
+      "title": "Comparisons",
+      "type": "array"
+    }
+  },
+  "required": [
+    "baselines",
+    "comparisons"
+  ],
+  "title": "HistoryIndex",
+  "type": "object"
+}

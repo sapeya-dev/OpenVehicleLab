@@ -1,0 +1,15 @@
+{
+  "plan_id": "battery-thermal-investigation",
+  "version": "2",
+  "title": "Battery block and thermal investigation",
+  "purpose": "Keep the battery current, state of charge, full block sweep and thermal channels together at known rates, so block residuals and thermal spread can be computed from coherent inputs (AR07).",
+  "groups": [
+    {"name": "battery_flow", "signals": ["hv_battery.current", "hv_battery.soc"], "base_rate_hz": 1.0, "min_rate_hz": 0.8, "required": true},
+    {"name": "blocks", "signals": ["hv_battery.block_voltage.01", "hv_battery.block_voltage.02", "hv_battery.block_voltage.03", "hv_battery.block_voltage.04", "hv_battery.block_voltage.05", "hv_battery.block_voltage.06", "hv_battery.block_voltage.07", "hv_battery.block_voltage.08", "hv_battery.block_voltage.09", "hv_battery.block_voltage.10", "hv_battery.block_voltage.11", "hv_battery.block_voltage.12", "hv_battery.block_voltage.13", "hv_battery.block_voltage.14", "hv_battery.block_voltage.15", "hv_battery.block_voltage.16", "hv_battery.block_voltage.17"], "base_rate_hz": 0.5, "min_rate_hz": 0.4, "max_rate_hz": 1.0, "required": true},
+    {"name": "thermal", "signals": ["hv_battery.temperature.TB1", "hv_battery.temperature.TB2", "hv_battery.temperature.TB3", "hv_battery.temperature.TB4", "hv_battery.intake_temperature"], "base_rate_hz": 0.5, "min_rate_hz": 0.2, "required": true},
+    {"name": "motion", "signals": ["vehicle.speed_kph", "engine.speed_rpm"], "base_rate_hz": 1.0, "min_rate_hz": 0.5, "max_rate_hz": 2.0, "required": false}
+  ],
+  "event_window": {"pre_s": 30, "post_s": 30},
+  "battery_spread_trigger": {"rule_id": "synthetic-spread-step", "above_v": 0.15, "reset_below_v": 0.08, "dwell_s": 1, "cooldown_s": 60, "synthetic_only": true},
+  "review": "Synthetic-only event trigger parameters added for software validation; not battery-health limits. Project review 2026-11-29 against the simulation profile only; rates are within the profile caps. Not reviewed for any real vehicle."
+}

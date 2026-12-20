@@ -1,0 +1,498 @@
+{
+  "$defs": {
+    "ArtifactSelection": {
+      "additionalProperties": false,
+      "properties": {
+        "expected_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Expected Sha256",
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "recording",
+            "case",
+            "battery_case",
+            "baseline",
+            "comparison",
+            "maintenance_entry"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "ref_id": {
+          "maxLength": 200,
+          "minLength": 1,
+          "title": "Ref Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "ref_id",
+        "expected_sha256"
+      ],
+      "title": "ArtifactSelection",
+      "type": "object"
+    },
+    "EvidenceChoice": {
+      "additionalProperties": false,
+      "properties": {
+        "evidence_id": {
+          "pattern": "^[a-z][a-z0-9_-]{0,47}$",
+          "title": "Evidence Id",
+          "type": "string"
+        },
+        "expected_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Expected Sha256",
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "recording",
+            "case",
+            "battery_case",
+            "baseline",
+            "comparison",
+            "maintenance_entry"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "ref_id": {
+          "maxLength": 200,
+          "minLength": 1,
+          "title": "Ref Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "ref_id",
+        "expected_sha256",
+        "evidence_id"
+      ],
+      "title": "EvidenceChoice",
+      "type": "object"
+    },
+    "EvidenceInterpretation": {
+      "additionalProperties": false,
+      "properties": {
+        "evidence_id": {
+          "pattern": "^[a-z][a-z0-9_-]{0,47}$",
+          "title": "Evidence Id",
+          "type": "string"
+        },
+        "interpretation": {
+          "maxLength": 1500,
+          "minLength": 1,
+          "title": "Interpretation",
+          "type": "string"
+        },
+        "stance": {
+          "enum": [
+            "supporting",
+            "contradicting",
+            "neutral"
+          ],
+          "title": "Stance",
+          "type": "string"
+        }
+      },
+      "required": [
+        "evidence_id",
+        "stance",
+        "interpretation"
+      ],
+      "title": "EvidenceInterpretation",
+      "type": "object"
+    },
+    "InvestigationDraft": {
+      "additionalProperties": false,
+      "properties": {
+        "evidence": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/EvidenceChoice"
+          },
+          "maxItems": 24,
+          "title": "Evidence",
+          "type": "array"
+        },
+        "hypotheses": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/InvestigationHypothesis"
+          },
+          "maxItems": 12,
+          "title": "Hypotheses",
+          "type": "array"
+        },
+        "outcome": {
+          "$ref": "#/$defs/InvestigationOutcome"
+        },
+        "question": {
+          "maxLength": 3000,
+          "minLength": 1,
+          "title": "Question",
+          "type": "string"
+        },
+        "status": {
+          "default": "open",
+          "enum": [
+            "open",
+            "closed"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "tests": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/InvestigationTest"
+          },
+          "maxItems": 12,
+          "title": "Tests",
+          "type": "array"
+        },
+        "title": {
+          "maxLength": 160,
+          "minLength": 1,
+          "title": "Title",
+          "type": "string"
+        },
+        "unresolved_questions": {
+          "default": [],
+          "items": {
+            "maxLength": 1000,
+            "minLength": 1,
+            "type": "string"
+          },
+          "maxItems": 12,
+          "title": "Unresolved Questions",
+          "type": "array"
+        }
+      },
+      "required": [
+        "title",
+        "question"
+      ],
+      "title": "InvestigationDraft",
+      "type": "object"
+    },
+    "InvestigationHypothesis": {
+      "additionalProperties": false,
+      "properties": {
+        "disposition": {
+          "default": "open",
+          "enum": [
+            "open",
+            "supported",
+            "contradicted",
+            "inconclusive",
+            "withdrawn"
+          ],
+          "title": "Disposition",
+          "type": "string"
+        },
+        "evidence": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/EvidenceInterpretation"
+          },
+          "maxItems": 24,
+          "title": "Evidence",
+          "type": "array"
+        },
+        "hypothesis_id": {
+          "pattern": "^[a-z][a-z0-9_-]{0,47}$",
+          "title": "Hypothesis Id",
+          "type": "string"
+        },
+        "statement": {
+          "maxLength": 2000,
+          "minLength": 1,
+          "title": "Statement",
+          "type": "string"
+        }
+      },
+      "required": [
+        "hypothesis_id",
+        "statement"
+      ],
+      "title": "InvestigationHypothesis",
+      "type": "object"
+    },
+    "InvestigationOutcome": {
+      "additionalProperties": false,
+      "properties": {
+        "disposition": {
+          "default": "unresolved",
+          "enum": [
+            "unresolved",
+            "inconclusive",
+            "reported_conclusion"
+          ],
+          "title": "Disposition",
+          "type": "string"
+        },
+        "evidence_ids": {
+          "default": [],
+          "items": {
+            "pattern": "^[a-z][a-z0-9_-]{0,47}$",
+            "type": "string"
+          },
+          "maxItems": 24,
+          "title": "Evidence Ids",
+          "type": "array"
+        },
+        "summary": {
+          "default": "Unresolved; no diagnosis or repair success established.",
+          "maxLength": 3000,
+          "minLength": 1,
+          "title": "Summary",
+          "type": "string"
+        }
+      },
+      "title": "InvestigationOutcome",
+      "type": "object"
+    },
+    "InvestigationPlan": {
+      "additionalProperties": false,
+      "properties": {
+        "description": {
+          "maxLength": 2500,
+          "minLength": 1,
+          "title": "Description",
+          "type": "string"
+        },
+        "execution_allowed": {
+          "const": false,
+          "default": false,
+          "title": "Execution Allowed",
+          "type": "boolean"
+        },
+        "expected_observations": {
+          "maxLength": 2000,
+          "minLength": 1,
+          "title": "Expected Observations",
+          "type": "string"
+        },
+        "hypothesis_ids": {
+          "items": {
+            "pattern": "^[a-z][a-z0-9_-]{0,47}$",
+            "type": "string"
+          },
+          "maxItems": 12,
+          "minItems": 1,
+          "title": "Hypothesis Ids",
+          "type": "array"
+        },
+        "plan_id": {
+          "default": "",
+          "title": "Plan Id",
+          "type": "string"
+        },
+        "title": {
+          "maxLength": 160,
+          "minLength": 1,
+          "title": "Title",
+          "type": "string"
+        }
+      },
+      "required": [
+        "title",
+        "description",
+        "expected_observations",
+        "hypothesis_ids"
+      ],
+      "title": "InvestigationPlan",
+      "type": "object"
+    },
+    "InvestigationTest": {
+      "additionalProperties": false,
+      "properties": {
+        "plan": {
+          "$ref": "#/$defs/InvestigationPlan"
+        },
+        "result": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/InvestigationTestResult"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "status": {
+          "default": "planned",
+          "enum": [
+            "planned",
+            "reported",
+            "cancelled"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "test_id": {
+          "pattern": "^[a-z][a-z0-9_-]{0,47}$",
+          "title": "Test Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "test_id",
+        "plan"
+      ],
+      "title": "InvestigationTest",
+      "type": "object"
+    },
+    "InvestigationTestResult": {
+      "additionalProperties": false,
+      "properties": {
+        "evidence_ids": {
+          "default": [],
+          "items": {
+            "pattern": "^[a-z][a-z0-9_-]{0,47}$",
+            "type": "string"
+          },
+          "maxItems": 24,
+          "title": "Evidence Ids",
+          "type": "array"
+        },
+        "occurred": {
+          "$ref": "#/$defs/Occurrence"
+        },
+        "plan_id": {
+          "pattern": "^ip-[0-9a-f]{64}$",
+          "title": "Plan Id",
+          "type": "string"
+        },
+        "reported_by": {
+          "maxLength": 120,
+          "minLength": 1,
+          "title": "Reported By",
+          "type": "string"
+        },
+        "result": {
+          "enum": [
+            "reported_observation",
+            "inconclusive",
+            "not_performed"
+          ],
+          "title": "Result",
+          "type": "string"
+        },
+        "summary": {
+          "maxLength": 2500,
+          "minLength": 1,
+          "title": "Summary",
+          "type": "string"
+        }
+      },
+      "required": [
+        "plan_id",
+        "result",
+        "summary",
+        "reported_by",
+        "occurred"
+      ],
+      "title": "InvestigationTestResult",
+      "type": "object"
+    },
+    "Occurrence": {
+      "additionalProperties": false,
+      "properties": {
+        "date": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Date"
+        },
+        "instant_utc": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Instant Utc"
+        },
+        "precision": {
+          "enum": [
+            "unknown",
+            "date",
+            "instant"
+          ],
+          "title": "Precision",
+          "type": "string"
+        }
+      },
+      "required": [
+        "precision"
+      ],
+      "title": "Occurrence",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "actor": {
+      "maxLength": 120,
+      "minLength": 1,
+      "title": "Actor",
+      "type": "string"
+    },
+    "draft": {
+      "$ref": "#/$defs/InvestigationDraft"
+    },
+    "expected_maintenance_head_id": {
+      "pattern": "^mh-[0-9a-f]{64}$",
+      "title": "Expected Maintenance Head Id",
+      "type": "string"
+    },
+    "origin": {
+      "$ref": "#/$defs/ArtifactSelection"
+    },
+    "partition_id": {
+      "anyOf": [
+        {
+          "pattern": "^hp-[0-9a-f]{64}$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Partition Id"
+    },
+    "reason": {
+      "maxLength": 2000,
+      "minLength": 1,
+      "title": "Reason",
+      "type": "string"
+    }
+  },
+  "required": [
+    "origin",
+    "expected_maintenance_head_id",
+    "actor",
+    "reason",
+    "draft"
+  ],
+  "title": "InvestigationCreate",
+  "type": "object"
+}

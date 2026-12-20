@@ -1,0 +1,35 @@
+{
+  "name": "toyotascan-web",
+  "private": true,
+  "version": "0.3.0",
+  "type": "module",
+  "scripts": {
+    "gen:types": "node scripts/gen-types.mjs",
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "test": "vitest run",
+    "e2e": "playwright test",
+    "rubric": "node scripts/rubric-score.mjs --run",
+    "rubric:grade": "node scripts/comprehension-grade.mjs ../../output/rubric/comprehension/agent*.json > ../../output/rubric/comprehension/comprehension.json",
+    "rubric:shots": "RUBRIC_SHOTS=1 playwright test e2e/rubric/shots.spec.ts && cp e2e/rubric/comprehension-questions.json ../../output/rubric/shots/questions.json"
+  },
+  "dependencies": {
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "uplot": "^1.6.32"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.65.1",
+    "@testing-library/dom": "^10.4.2",
+    "@testing-library/react": "^16.3.3",
+    "@types/react": "^18.3.32",
+    "@types/react-dom": "^18.3.7",
+    "@vitejs/plugin-react": "^6.3.0",
+    "jsdom": "^31.0.1",
+    "json-schema-to-typescript": "^16.0.0",
+    "typescript": "^5.9.3",
+    "vite": "^8.4.0",
+    "vitest": "^5.1.2"
+  }
+}

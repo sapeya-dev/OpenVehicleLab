@@ -1,0 +1,243 @@
+<div id="toyota-health-concept" aria-label="ToyotaScan vehicle health interface concept">
+  <style>
+    #toyota-health-concept{color-scheme:light dark;--ts-bg:light-dark(#f3f6fa,#0b121d);--ts-surface:light-dark(#fff,#121d2b);--ts-raised:light-dark(#eaf0f7,#1b2a3b);--ts-text:light-dark(#172638,#e9f0f8);--ts-muted:light-dark(#526477,#a5b5c8);--ts-border:light-dark(#dce5ef,#2b3a4d);--ts-blue:light-dark(#1263bb,#76b7ff);--ts-green:light-dark(#197047,#69d7a1);--ts-amber:light-dark(#925d0c,#efbe64);--ts-red:light-dark(#b4353e,#ff8b94);--ts-nav:light-dark(#172b43,#e3edf9);--ts-nav-text:light-dark(#fff,#172638);font:400 14px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ts-text);max-width:100%;}
+    #toyota-health-concept *{box-sizing:border-box}
+    #toyota-health-concept .ts-app{background:var(--ts-bg);border:1px solid var(--ts-border);border-radius:16px;overflow:clip}
+    #toyota-health-concept .ts-header{padding:22px 24px 18px;display:flex;gap:18px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding-right:104px;background:var(--ts-surface)}
+    #toyota-health-concept .ts-brand{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--ts-muted)}
+    #toyota-health-concept h2{font-size:22px;font-weight:500;line-height:1.25;margin:4px 0 0;letter-spacing:-.025em}
+    #toyota-health-concept h3{font-size:15px;font-weight:500;margin:0;line-height:1.4}
+    #toyota-health-concept p{margin:0}
+    #toyota-health-concept .ts-meta{font-size:12px;color:var(--ts-muted);margin-top:5px}
+    #toyota-health-concept .ts-badge{display:inline-flex;align-items:center;gap:6px;border-radius:6px;padding:5px 9px;font-size:11px;letter-spacing:.04em;background:var(--ts-raised);color:var(--ts-text);font-weight:500;white-space:nowrap}
+    #toyota-health-concept .ts-dot{height:7px;width:7px;border-radius:50%;background:var(--ts-blue);display:inline-block;flex:0 0 auto}
+    #toyota-health-concept .ts-nav{display:flex;gap:4px;padding:10px 20px;border-top:1px solid var(--ts-border);border-bottom:1px solid var(--ts-border);background:var(--ts-surface);flex-wrap:wrap}
+    #toyota-health-concept button,#toyota-health-concept select{font:inherit}
+    #toyota-health-concept .ts-tab{border:0;background:transparent;color:var(--ts-muted);padding:9px 13px;border-radius:7px;display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:500;min-height:40px}
+    #toyota-health-concept .ts-tab[aria-selected="true"]{background:var(--ts-nav);color:var(--ts-nav-text)}
+    #toyota-health-concept button:focus-visible,#toyota-health-concept select:focus-visible{outline:2px solid var(--ts-blue);outline-offset:3px}
+    #toyota-health-concept .ts-content{padding:20px 24px 22px;display:grid;gap:16px}
+    #toyota-health-concept .ts-toolbar{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
+    #toyota-health-concept .ts-page-title{font-size:18px;font-weight:500;letter-spacing:-.015em}
+    #toyota-health-concept .ts-controls{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+    #toyota-health-concept .ts-controls label{font-size:12px;color:var(--ts-muted);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+    #toyota-health-concept select{background:var(--ts-surface);color:var(--ts-text);border:1px solid var(--ts-border);border-radius:6px;padding:7px 25px 7px 9px;font-size:12px;max-width:100%;min-height:36px}
+    #toyota-health-concept .ts-alert{display:flex;gap:11px;align-items:flex-start;padding:13px 15px;border-radius:8px;background:color-mix(in srgb,var(--ts-green) 10%,var(--ts-surface));border-left:3px solid var(--ts-green)}
+    #toyota-health-concept .ts-alert[data-tone="amber"]{background:color-mix(in srgb,var(--ts-amber) 10%,var(--ts-surface));border-color:var(--ts-amber)}
+    #toyota-health-concept .ts-alert[data-tone="blue"]{background:color-mix(in srgb,var(--ts-blue) 10%,var(--ts-surface));border-color:var(--ts-blue)}
+    #toyota-health-concept .ts-alert[data-tone="muted"]{background:var(--ts-raised);border-color:var(--ts-muted)}
+    #toyota-health-concept .ts-alert-title{font-weight:500;font-size:13px}
+    #toyota-health-concept .ts-alert-detail{font-size:12px;color:var(--ts-muted);margin-top:2px}
+    #toyota-health-concept .ts-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+    #toyota-health-concept .ts-kpi{background:var(--ts-surface);border:1px solid var(--ts-border);border-radius:10px;padding:14px 16px;min-width:0}
+    #toyota-health-concept .ts-kpi-label{font-size:12px;color:var(--ts-muted)}
+    #toyota-health-concept .ts-kpi-number{font-size:28px;line-height:1.25;letter-spacing:-.035em;margin:6px 0 7px;font-variant-numeric:tabular-nums;font-weight:500;white-space:nowrap}
+    #toyota-health-concept .ts-kpi-unit{font-size:13px;color:var(--ts-muted);letter-spacing:0;font-weight:400}
+    #toyota-health-concept .ts-kpi-state{font-size:11px;display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+    #toyota-health-concept .ts-main-grid{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:14px;align-items:start}
+    #toyota-health-concept .ts-panel{background:var(--ts-surface);border:1px solid var(--ts-border);border-radius:11px;padding:16px;min-width:0}
+    #toyota-health-concept .ts-panel-head{display:flex;justify-content:space-between;gap:12px;align-items:start;margin-bottom:10px;flex-wrap:wrap}
+    #toyota-health-concept .ts-panel-sub{font-size:11px;color:var(--ts-muted);margin-top:3px}
+    #toyota-health-concept .ts-live-value{font-size:17px;font-weight:500;font-variant-numeric:tabular-nums;white-space:nowrap}
+    #toyota-health-concept .ts-chart{width:100%;height:204px;display:block;overflow:visible}
+    #toyota-health-concept .ts-chart text{font-family:inherit;font-size:11px;fill:var(--ts-muted)}
+    #toyota-health-concept .ts-chart .ts-grid{stroke:var(--ts-border);stroke-width:1}
+    #toyota-health-concept .ts-chart .ts-curve{stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round;fill:none}
+    #toyota-health-concept .ts-legend{display:flex;gap:12px;flex-wrap:wrap;font-size:11px;color:var(--ts-muted);margin-top:5px}
+    #toyota-health-concept .ts-legend span{display:flex;gap:5px;align-items:center}
+    #toyota-health-concept .ts-key{display:inline-block;width:9px;height:9px;border-radius:2px;background:var(--ts-green)}
+    #toyota-health-concept .ts-footer-note{color:var(--ts-muted);font-size:11px;margin-top:9px}
+    #toyota-health-concept .ts-system-row{display:flex;justify-content:space-between;gap:14px;align-items:center;padding:11px 0;border-bottom:1px solid var(--ts-border);font-size:12px}
+    #toyota-health-concept .ts-system-row:last-child{border-bottom:0}
+    #toyota-health-concept .ts-system-name{display:flex;align-items:center;gap:8px}
+    #toyota-health-concept .ts-system-state{font-size:11px;text-align:right;color:var(--ts-muted)}
+    #toyota-health-concept .ts-system-link{display:block;border:0;background:none;color:var(--ts-text);width:100%;padding:0;text-align:left}
+    #toyota-health-concept .ts-lower-grid{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:14px;align-items:start}
+    #toyota-health-concept .ts-blocks{display:grid;grid-template-columns:repeat(17,minmax(0,1fr));gap:5px;align-items:stretch;padding:12px 0 0;min-height:125px}
+    #toyota-health-concept .ts-block{padding:0;border:0;background:transparent;color:var(--ts-muted);display:flex;align-items:center;flex-direction:column;justify-content:end;gap:6px;min-width:0;font-size:11px}
+    #toyota-health-concept .ts-block-track{height:85px;display:flex;align-items:end;width:100%;background:color-mix(in srgb,var(--ts-muted) 8%,transparent);border-radius:3px;overflow:hidden}
+    #toyota-health-concept .ts-block-fill{display:block;width:100%;background:var(--ts-blue);border-radius:3px;opacity:.7;transition:height .3s ease}
+    #toyota-health-concept .ts-block[aria-pressed="true"] .ts-block-fill{opacity:1;background:var(--ts-nav)}
+    #toyota-health-concept .ts-block.is-deviation .ts-block-fill{background:var(--ts-amber);opacity:1}
+    #toyota-health-concept .ts-block[aria-pressed="true"] .ts-block-label{color:var(--ts-text);font-weight:500;text-decoration:underline;text-underline-offset:3px}
+    #toyota-health-concept .ts-selected{margin-top:13px;font-size:12px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+    #toyota-health-concept .ts-selected strong{font-weight:500}
+    #toyota-health-concept .ts-thermals{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin-top:13px}
+    #toyota-health-concept .ts-thermal-label{display:flex;justify-content:space-between;gap:8px;font-size:12px}
+    #toyota-health-concept .ts-thermal-track{height:5px;background:var(--ts-raised);border-radius:2px;margin-top:7px;overflow:hidden}
+    #toyota-health-concept .ts-thermal-fill{height:100%;background:var(--ts-green);border-radius:2px;transition:width .3s}
+    #toyota-health-concept .ts-bottom{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;font-size:11px;color:var(--ts-muted);border-top:1px solid var(--ts-border);padding-top:12px}
+    #toyota-health-concept .ts-detail{display:none;margin-top:2px;border-top:1px solid var(--ts-border);padding-top:11px;font-size:12px;color:var(--ts-muted)}
+    #toyota-health-concept .ts-detail.is-open{display:block}
+    #toyota-health-concept .ts-text-button{background:none;border:0;padding:0;color:var(--ts-blue);font-size:12px;text-align:left;min-height:26px}
+    #toyota-health-concept .ts-chart-readout{font-size:11px;min-height:18px;color:var(--ts-muted);font-variant-numeric:tabular-nums;margin-top:3px}
+    #toyota-health-concept .ts-hidden{display:none!important}
+    #toyota-health-concept .ts-compact .ts-kpi{padding:10px 12px}
+    #toyota-health-concept .ts-compact .ts-content{gap:11px}
+    #toyota-health-concept .ts-diagnostics{display:grid;gap:10px}
+    #toyota-health-concept .ts-diagnostic-row{display:flex;justify-content:space-between;align-items:start;gap:20px;border-top:1px solid var(--ts-border);padding:11px 0;font-size:12px}
+    #toyota-health-concept .ts-diagnostic-row strong{font-weight:500}
+    #toyota-health-concept .ts-diagnostic-label{color:var(--ts-muted);font-size:11px;margin-top:3px}
+    #toyota-health-concept .ts-wide{grid-column:1/-1}
+    @media(max-width:760px){#toyota-health-concept .ts-header{padding:18px 18px 16px}#toyota-health-concept .ts-content{padding:16px}#toyota-health-concept .ts-nav{padding:8px 12px}#toyota-health-concept .ts-main-grid,#toyota-health-concept .ts-lower-grid{grid-template-columns:1fr}#toyota-health-concept .ts-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}#toyota-health-concept .ts-toolbar{align-items:start}#toyota-health-concept .ts-blocks{gap:6px}#toyota-health-concept .ts-chart{height:190px}}
+    @media(max-width:420px){#toyota-health-concept .ts-content{padding:12px}#toyota-health-concept .ts-header{padding:16px 12px}#toyota-health-concept h2{font-size:19px}#toyota-health-concept .ts-kpis{gap:8px}#toyota-health-concept .ts-kpi{padding:12px}#toyota-health-concept .ts-kpi-number{font-size:25px}#toyota-health-concept .ts-panel{padding:12px}#toyota-health-concept .ts-blocks{grid-template-columns:repeat(9,minmax(0,1fr));gap:12px 6px}#toyota-health-concept .ts-block-track{height:65px}#toyota-health-concept .ts-tab{padding:9px 10px}#toyota-health-concept .ts-controls label{align-items:start;flex-direction:column;gap:4px}}
+    @media(pointer:coarse){#toyota-health-concept .ts-tab,#toyota-health-concept select,#toyota-health-concept .ts-text-button,#toyota-health-concept .ts-system-link{min-height:44px}#toyota-health-concept select{font-size:16px}#toyota-health-concept .ts-blocks{grid-template-columns:repeat(auto-fit,minmax(44px,1fr))}#toyota-health-concept .ts-block{min-height:105px}}
+    @media(prefers-reduced-motion:reduce){#toyota-health-concept *{transition:none!important}}
+  </style>
+  <section class="ts-app" aria-label="Vehicle health dashboard design">
+    <header class="ts-header">
+      <div><div class="ts-brand">ToyotaScan · health workspace</div><h2>2010 Camry Hybrid</h2><div class="ts-meta">US specification · WiCAN Pro concept · laptop / tablet</div></div>
+      <div><span class="ts-badge"><span class="ts-dot"></span> SIMULATED SESSION</span><div class="ts-meta" style="text-align:right">Illustrative readings and reference bands</div></div>
+    </header>
+    <nav class="ts-nav" role="tablist" aria-label="Vehicle systems">
+      <button class="ts-tab" id="ts-tab-overview" type="button" role="tab" aria-selected="true" aria-controls="ts-workspace" data-tab="overview"><i data-lucide="layout-dashboard" aria-hidden="true"></i>Overview</button>
+      <button class="ts-tab" id="ts-tab-engine" type="button" role="tab" aria-selected="false" aria-controls="ts-workspace" data-tab="engine"><i data-lucide="activity" aria-hidden="true"></i>Engine</button>
+      <button class="ts-tab" id="ts-tab-battery" type="button" role="tab" aria-selected="false" aria-controls="ts-workspace" data-tab="battery"><i data-lucide="battery-charging" aria-hidden="true"></i>Hybrid battery</button>
+      <button class="ts-tab" id="ts-tab-brakes" type="button" role="tab" aria-selected="false" aria-controls="ts-workspace" data-tab="brakes"><i data-lucide="circle-gauge" aria-hidden="true"></i>Brakes</button>
+      <button class="ts-tab" id="ts-tab-diagnostics" type="button" role="tab" aria-selected="false" aria-controls="ts-workspace" data-tab="diagnostics"><i data-lucide="scan-line" aria-hidden="true"></i>Diagnostics</button>
+    </nav>
+    <main class="ts-content" id="ts-workspace" role="tabpanel" aria-labelledby="ts-tab-overview">
+      <div class="ts-toolbar">
+        <div><div class="ts-page-title" id="ts-page-title">Vehicle health at a glance</div><div class="ts-meta">5-minute sample session · no vehicle connected</div></div>
+        <div class="ts-controls"><label for="ts-scenario">View scenario<select id="ts-scenario"><option value="normal">Normal operation</option><option value="warmup">Cold start</option><option value="hot">Rising coolant temperature</option><option value="block">Battery block deviation</option><option value="stale">Lost data connection</option></select></label></div>
+      </div>
+      <div class="ts-alert" id="ts-alert" data-tone="green" aria-live="polite">
+        <i data-lucide="info" aria-hidden="true"></i><div><div class="ts-alert-title" id="ts-alert-title">No attention items in this sample</div><div class="ts-alert-detail" id="ts-alert-detail">Five systems represented · body and safety coverage not established.</div></div>
+      </div>
+      <div class="ts-kpis" id="ts-kpis"></div>
+      <div class="ts-main-grid" id="ts-main-grid">
+        <section class="ts-panel" aria-label="Primary health trend">
+          <div class="ts-panel-head"><div><h3 id="ts-chart-title">Engine coolant temperature</h3><div class="ts-panel-sub" id="ts-chart-sub">Context: engine warmed · °C</div></div><div class="ts-live-value" id="ts-chart-value">89 °C</div></div>
+          <svg class="ts-chart" id="ts-primary-chart" role="img" aria-label="Simulated coolant temperature over five minutes"></svg>
+          <div class="ts-chart-readout" id="ts-chart-readout">Select a point to inspect the sample.</div>
+          <div class="ts-legend" id="ts-chart-legend"><span><i class="ts-key" style="background:var(--ts-blue)"></i>Warming up</span><span><i class="ts-key"></i>Reference band</span><span><i class="ts-key" style="background:var(--ts-amber)"></i>Review trend</span></div>
+          <div class="ts-footer-note">Demo bands only · production rules require validated vehicle context</div>
+          <button type="button" class="ts-text-button" id="ts-explain" aria-expanded="false" aria-controls="ts-explanation">Why this status?</button>
+          <div class="ts-detail" id="ts-explanation"></div>
+        </section>
+        <section class="ts-panel" aria-label="System status summary" id="ts-side-panel">
+          <div class="ts-panel-head"><div><h3 id="ts-side-title">System snapshot</h3><div class="ts-panel-sub" id="ts-side-sub">Scenario data · select a system to explore</div></div></div>
+          <div id="ts-systems"></div>
+        </section>
+      </div>
+      <div class="ts-lower-grid" id="ts-lower-grid">
+        <section class="ts-panel" aria-label="Seventeen hybrid battery blocks">
+          <div class="ts-panel-head"><div><h3>Battery block balance</h3><div class="ts-panel-sub" id="ts-block-sub">17 blocks · 34 physical modules · voltage scale 14.5–16.5 V</div></div><div class="ts-live-value" id="ts-spread">Δ 0.06 V</div></div>
+          <div class="ts-blocks" id="ts-blocks"></div>
+          <div class="ts-selected" id="ts-block-selected" aria-live="polite"></div>
+        </section>
+        <section class="ts-panel" aria-label="Four battery temperature channels">
+          <div class="ts-panel-head"><div><h3>Battery thermal view</h3><div class="ts-panel-sub">Four temperature targets + intake</div></div></div>
+          <div class="ts-thermals" id="ts-thermals"></div>
+          <div class="ts-system-row" style="margin-top:10px"><span>Intake air</span><span id="ts-intake">26.0 °C</span></div>
+          <div class="ts-footer-note" id="ts-thermal-note">Illustrative thermal pattern · sensor locations pending validation</div>
+        </section>
+      </div>
+      <div id="ts-diagnostics-view" class="ts-panel ts-hidden" aria-label="Diagnostic snapshot">
+        <div class="ts-panel-head"><div><h3>Diagnostic coverage</h3><div class="ts-panel-sub">Example workflow · no scan has been performed on your vehicle</div></div><span class="ts-badge">READ-ONLY DESIGN</span></div>
+        <div class="ts-diagnostics" id="ts-diagnostics-rows"></div>
+      </div>
+      <footer class="ts-bottom"><span id="ts-source-status">Example source: fresh · synthetic sweep complete</span><span>Design concept · health diagnostics · no tuning or vehicle commands</span></footer>
+    </main>
+  </section>
+  <script>
+    (function(){
+      const root=document.getElementById('toyota-health-concept');
+      const el=id=>root.querySelector('#'+id);
+      const validScenarios=['normal','warmup','hot','block','stale'];
+      const validTabs=['overview','engine','battery','brakes','diagnostics'];
+      const state={scenario:'normal',tab:'overview',block:7,detail:false,compact:false};
+      const baseline=[15.62,15.61,15.63,15.64,15.60,15.62,15.61,15.63,15.64,15.62,15.61,15.63,15.60,15.64,15.62,15.65,15.59];
+      const descriptions={normal:['No attention items in this sample','Five systems represented · body and safety coverage not established.','green'],warmup:['Engine warming up','Blue identifies the cold-start context; it does not label a cold engine faulty.','blue'],hot:['Coolant trend needs review','This scenario crosses an illustrative advisory band. Actual limits and actions require vehicle validation.','amber'],block:['Block 7 shows a repeated voltage deviation','Compare current, SOC and temperature before interpreting the pattern. This is not a module-failure diagnosis.','amber'],stale:['Data connection lost · health assessment unavailable','Last readings are historical. Missing data never becomes a healthy zero.','muted']};
+      function restore(snapshot){
+        const saved=snapshot&&snapshot.modelContent;
+        if(saved&&saved.version===1){if(validScenarios.includes(saved.scenario))state.scenario=saved.scenario;if(validTabs.includes(saved.tab))state.tab=saved.tab;if(Number.isInteger(saved.selectedBlock)&&saved.selectedBlock>=1&&saved.selectedBlock<=17)state.block=saved.selectedBlock;}
+        const privateState=snapshot&&snapshot.privateContent;
+        if(privateState){state.detail=privateState.detail===true;state.compact=privateState.compact===true;}
+      }
+      function save(){if(window.openai&&window.openai.setWidgetState)window.openai.setWidgetState({modelContent:{version:1,scenario:state.scenario,tab:state.tab,selectedBlock:state.block},privateContent:{detail:state.detail,compact:state.compact}}).catch(function(){});}
+      restore(window.openai&&window.openai.widgetState);
+      function color(name){return 'var(--ts-'+name+')';}
+      function values(){const a=baseline.slice();if(state.scenario==='block')a[6]=14.91;return a;}
+      function temperatures(){return state.scenario==='warmup'?[18.2,18.5,18.3,18.1]:[31.2,32.1,31.8,31.4];}
+      function params(){return {coolant:state.scenario==='warmup'?54:state.scenario==='hot'?108:89,soc:61.5,current:state.scenario==='block'?42.8:12.4,voltage:13.9,stale:state.scenario==='stale'};}
+      function setKpis(){
+        const p=params();let cards;
+        if(state.tab==='battery')cards=[['State of charge',p.soc.toFixed(1),'%','ECU estimate in target design','blue'],['Block spread',(Math.max(...values())-Math.min(...values())).toFixed(2),'V',state.scenario==='block'?'Repeated deviation':'Complete simulated sweep',state.scenario==='block'?'amber':'green'],['Pack current',p.current.toFixed(1),'A','Positive = discharge in demo','blue'],['Warmest sensor',Math.max(...temperatures()).toFixed(1),'°C','Four channels represented',state.scenario==='warmup'?'blue':'green']];
+        else if(state.tab==='brakes')cards=[['Front left','42.0','km/h','Simulated wheel speed','blue'],['Front right','42.0','km/h','Simulated wheel speed','blue'],['Rear left','41.9','km/h','Simulated wheel speed','blue'],['Rear right','42.1','km/h','Simulated wheel speed','blue']];
+        else if(state.tab==='engine')cards=[['Coolant temperature',String(p.coolant),'°C',state.scenario==='warmup'?'Warming up':state.scenario==='hot'?'Review trend':'Within demo reference',state.scenario==='warmup'?'blue':state.scenario==='hot'?'amber':'green'],['Engine speed','1,240','rpm','Operating context','blue'],['Short fuel trim','+2.3','%','Closed-loop demo','green'],['Long fuel trim','+1.6','%','Trend comparison','green']];
+        else cards=[['Coolant temperature',String(p.coolant),'°C',state.scenario==='warmup'?'Warming up':state.scenario==='hot'?'Review trend':'Within demo reference',state.scenario==='warmup'?'blue':state.scenario==='hot'?'amber':'green'],['Battery charge',p.soc.toFixed(1),'%','SOC is not battery health','blue'],['Block voltage spread',(Math.max(...values())-Math.min(...values())).toFixed(2),'V',state.scenario==='block'?'Compare block 7':'17 / 17 simulated blocks',state.scenario==='block'?'amber':'green'],['Auxiliary voltage',p.voltage.toFixed(1),'V','READY-state sample','green']];
+        el('ts-kpis').innerHTML=cards.map(c=>'<div class="ts-kpi"><div class="ts-kpi-label">'+c[0]+'</div><div class="ts-kpi-number">'+(p.stale?'—':c[1])+' <span class="ts-kpi-unit">'+c[2]+'</span></div><div class="ts-kpi-state"><span class="ts-dot" style="background:'+color(p.stale?'muted':c[4])+'"></span>'+(p.stale?'Unavailable · last sample 40 s ago':c[3])+'</div></div>').join('');
+      }
+      function svgNode(tag,attrs,text){const n=document.createElementNS('http://www.w3.org/2000/svg',tag);for(const k in attrs)n.setAttribute(k,String(attrs[k]));if(text!==undefined)n.textContent=text;return n;}
+      function drawChart(){
+        // Product mockup needs per-segment severity colors and coordinated selection.
+        const svg=el('ts-primary-chart');const width=Math.max(220,Math.floor(svg.getBoundingClientRect().width));const height=Math.floor(svg.getBoundingClientRect().height)||204;
+        const left=36,right=14,top=16,bottom=30,w=width-left-right,h=height-top-bottom;
+        svg.setAttribute('viewBox','0 0 '+width+' '+height);svg.replaceChildren();
+        let ys,title,sub,unit,min,max,ticks,band;
+        if(state.tab==='battery'){
+          title='Block '+state.block+' voltage trend';sub='Selected block · current and SOC context retained';unit='V';min=14.5;max=16.5;ticks=[14.5,15.5,16.5];band=null;
+          ys=Array.from({length:31},(_,i)=>baseline[state.block-1]+(Math.sin(i*.47)-Math.sin(30*.47))*.07-(state.scenario==='block'&&state.block===7?Math.max(0,i-9)/21*.7:0));
+        }else if(state.tab==='brakes'){
+          title='Wheel speed trend';sub='Front left · km/h · illustrative deceleration';unit='km/h';min=0;max=70;ticks=[0,35,70];band=null;
+          ys=Array.from({length:31},(_,i)=>i<18?60+Math.sin(i*.36)*1.5:60-(i-18)*1.5);
+        }else{
+          title='Engine coolant temperature';sub=state.scenario==='warmup'?'Context: cold start · °C':'Context: engine warmed · °C';unit='°C';min=20;max=120;ticks=[20,60,100,120];band=[80,100];
+          ys=Array.from({length:31},(_,i)=>state.scenario==='warmup'?26+i*.93:state.scenario==='hot'?86+i*.73:87+Math.sin(i*.3)*1.3+i*.06);
+        }
+        if(state.scenario==='stale')ys=ys.map((v,i)=>i>26?null:v);
+        el('ts-chart-title').textContent=title;el('ts-chart-sub').textContent=sub;el('ts-chart-value').textContent=state.scenario==='stale'?'—':ys[ys.length-1].toFixed(unit==='V'?2:0)+' '+unit;
+        svg.setAttribute('aria-label','Simulated '+title.toLowerCase()+' over five minutes. '+(state.scenario==='stale'?'The final readings are missing.':'All values and bands are illustrative.'));
+        svg.appendChild(svgNode('title',{},'Simulated '+title));
+        const x=i=>left+i/30*w;const y=v=>top+(max-v)/(max-min)*h;
+        if(band){svg.appendChild(svgNode('rect',{x:left,y:y(band[1]),width:w,height:y(band[0])-y(band[1]),fill:color('green'),opacity:.09,'pointer-events':'none'}));svg.appendChild(svgNode('rect',{x:left,y:y(120),width:w,height:y(100)-y(120),fill:color('amber'),opacity:.07,'pointer-events':'none'}));}
+        for(const t of ticks){svg.appendChild(svgNode('line',{x1:left,y1:y(t),x2:width-right,y2:y(t),class:'ts-grid'}));svg.appendChild(svgNode('text',{x:left-7,y:y(t)+4,'text-anchor':'end'},String(t)));}
+        const xTicks=width<350?[0,15,30]:[0,6,12,18,24,30];for(const i of xTicks){svg.appendChild(svgNode('text',{x:x(i),y:height-8,'text-anchor':i===0?'start':i===30?'end':'middle'},i===30?'Now':'−'+(5-i/6)+'m'));}
+        const pointColors=ys.map(v=>state.scenario==='stale'?'muted':state.tab==='battery'?(state.scenario==='block'&&state.block===7?'amber':'blue'):state.tab==='brakes'?'blue':v<80?'blue':v>100?'amber':'green');
+        for(let i=1;i<ys.length;i++)if(ys[i]!==null&&ys[i-1]!==null)svg.appendChild(svgNode('line',{x1:x(i-1),y1:y(ys[i-1]),x2:x(i),y2:y(ys[i]),stroke:color(pointColors[i]),'stroke-width':2.5,'stroke-linecap':'round'}));
+        const cursor=svgNode('line',{x1:0,y1:top,x2:0,y2:height-bottom,stroke:color('muted'),'stroke-width':1,visibility:'hidden','pointer-events':'none'});svg.appendChild(cursor);
+        for(let i=0;i<ys.length;i++)if(ys[i]!==null){
+          const dot=svgNode('circle',{cx:x(i),cy:y(ys[i]),r:i===ys.length-1?4:2,fill:color(pointColors[i]),'data-tooltip':(5-i/6).toFixed(1)+' min ago · '+ys[i].toFixed(unit==='V'?2:1)+' '+unit});svg.appendChild(dot);
+        }
+        function inspect(evt){const bounds=svg.getBoundingClientRect();const ix=Math.max(0,Math.min(30,Math.round(((evt.clientX-bounds.left)-left)/w*30)));cursor.setAttribute('x1',x(ix));cursor.setAttribute('x2',x(ix));cursor.setAttribute('visibility','visible');el('ts-chart-readout').textContent=(5-ix/6).toFixed(1)+' min ago · '+(ys[ix]===null?'No sample':ys[ix].toFixed(unit==='V'?2:1)+' '+unit)+' · simulated';}
+        svg.onpointermove=inspect;svg.onclick=inspect;
+        el('ts-chart-readout').textContent='Latest: '+(state.scenario==='stale'?'unavailable':ys[30].toFixed(unit==='V'?2:1)+' '+unit)+' · simulated';
+        el('ts-chart-legend').classList.toggle('ts-hidden',state.tab==='battery'||state.tab==='brakes');
+      }
+      function drawBattery(){
+        const a=values(),stale=state.scenario==='stale';
+        el('ts-spread').textContent=stale?'Δ —':'Δ '+(Math.max(...a)-Math.min(...a)).toFixed(2)+' V';
+        el('ts-blocks').innerHTML=a.map((v,i)=>'<button type="button" class="ts-block'+(state.scenario==='block'&&i===6?' is-deviation':'')+'" data-block="'+(i+1)+'" aria-pressed="'+(state.block===i+1)+'" aria-label="Battery block '+(i+1)+(stale?', no current reading':', '+v.toFixed(2)+' volts, simulated')+'"><span class="ts-block-track"><span class="ts-block-fill" style="height:'+(stale?0:(v-14.5)/2*100)+'%"></span></span><span class="ts-block-label">'+String(i+1).padStart(2,'0')+'</span></button>').join('');
+        el('ts-block-selected').innerHTML='<strong>Block '+String(state.block).padStart(2,'0')+' · '+(stale?'unavailable':a[state.block-1].toFixed(2)+' V')+'</strong><span style="color:var(--ts-muted)">Two modules per measured block</span>';
+        const temps=temperatures();
+        el('ts-thermals').innerHTML=temps.map((t,i)=>'<div><div class="ts-thermal-label"><span>TB'+(i+1)+'</span><span>'+(stale?'—':t.toFixed(1)+' °C')+'</span></div><div class="ts-thermal-track"><div class="ts-thermal-fill" style="width:'+(stale?0:t/50*100)+'%;background:'+color(state.scenario==='warmup'?'blue':'green')+'"></div></div></div>').join('');
+        el('ts-intake').textContent=stale?'—':state.scenario==='warmup'?'17.0 °C':'26.0 °C';
+        el('ts-block-sub').textContent=stale?'17 blocks expected · current sweep unavailable':'17 blocks · 34 physical modules · voltage scale 14.5–16.5 V';
+      }
+      function systems(){
+        let rows=[['engine','Engine',state.scenario==='hot'?'Review coolant':state.scenario==='warmup'?'Warming up':'No sample faults',state.scenario==='hot'?'amber':state.scenario==='warmup'?'blue':'green'],['battery','Hybrid battery',state.scenario==='block'?'Review block 7':'17 blocks represented',state.scenario==='block'?'amber':'green'],['brakes','Brakes & stability','Sample data available','green'],['diagnostics','Electrical / 12 V','READY-state example','green'],['diagnostics','Climate','Sample data available','green'],['diagnostics','Body & safety','Not established','muted']];
+        el('ts-systems').innerHTML=rows.map(r=>'<button class="ts-system-link" type="button" data-go="'+r[0]+'"><span class="ts-system-row"><span class="ts-system-name"><span class="ts-dot" style="background:'+color(state.scenario==='stale'?'muted':r[3])+'"></span>'+r[1]+'</span><span class="ts-system-state">'+(state.scenario==='stale'?'No current data':r[2])+'</span></span></button>').join('');
+        const diagnosticRows=[['Engine / emissions','Example: no stored codes','Readiness and freeze-frame views planned'],['Hybrid control','Example: no stored codes','Battery voltage, current and temperature qualification pending'],['Brake / stability','Read-path research pending','Same-generation captures are research leads'],['Body / SRS / EPS / TPMS','Coverage not established','Not scanned is not equivalent to no faults']];
+        el('ts-diagnostics-rows').innerHTML=diagnosticRows.map(r=>'<div class="ts-diagnostic-row"><div><strong>'+r[0]+'</strong><div class="ts-diagnostic-label">'+r[2]+'</div></div><span>'+r[1]+'</span></div>').join('');
+      }
+      function render(){
+        const d=descriptions[state.scenario];el('ts-scenario').value=state.scenario;el('ts-alert').dataset.tone=d[2];el('ts-alert-title').textContent=d[0];el('ts-alert-detail').textContent=d[1];
+        const names={overview:'Vehicle health at a glance',engine:'Engine health and operating context',battery:'Hybrid battery detail',brakes:'Brakes and stability diagnostics',diagnostics:'Faults, coverage and evidence'};
+        el('ts-page-title').textContent=names[state.tab];
+        root.querySelectorAll('[data-tab]').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.tab===state.tab)));el('ts-workspace').setAttribute('aria-labelledby','ts-tab-'+state.tab);
+        el('ts-main-grid').classList.toggle('ts-hidden',state.tab==='diagnostics');el('ts-lower-grid').classList.toggle('ts-hidden',state.tab==='diagnostics'||state.tab==='brakes');el('ts-diagnostics-view').classList.toggle('ts-hidden',state.tab!=='diagnostics');
+        el('ts-explain').setAttribute('aria-expanded',String(state.detail));el('ts-explanation').classList.toggle('is-open',state.detail);el('ts-explain').textContent=state.detail?'Hide status explanation':'Why this status?';
+        el('ts-explanation').textContent=state.scenario==='stale'?'The source is unavailable. Historical values remain in the recording, but the current health assessment is unknown.':state.scenario==='warmup'?'The demo records a cold start. Temperature increases are expected in this context; low temperature alone is not classified as a fault.':state.scenario==='block'?'The selected scenario introduces a repeatable deviation in block 7. A real assessment must compare current, SOC, temperature, timing and diagnostic evidence.':'These colors demonstrate the interaction design. Production bands will come from validated vehicle-specific rules with operating conditions, persistence and hysteresis.';
+        root.querySelector('.ts-app').classList.toggle('ts-compact',state.compact);el('ts-source-status').textContent=state.scenario==='stale'?'Example source: disconnected · last sample 40 s ago':'Example source: fresh · synthetic sweep complete';
+        setKpis();drawBattery();systems();if(state.tab!=='diagnostics')drawChart();
+      }
+      root.addEventListener('click',function(e){const b=e.target.closest('button');if(!b||!root.contains(b))return;if(b.dataset.tab){state.tab=b.dataset.tab;render();save();}else if(b.dataset.go){state.tab=b.dataset.go;render();save();}else if(b.dataset.block){state.block=Number(b.dataset.block);drawBattery();if(state.tab==='battery')drawChart();save();}else if(b.id==='ts-explain'){state.detail=!state.detail;render();save();}});
+      el('ts-scenario').addEventListener('change',function(){state.scenario=this.value;render();save();});
+      window.addEventListener('openai:set_globals',function(e){if(e.detail&&e.detail.globals&&e.detail.globals.widgetState){restore(e.detail.globals.widgetState);render();}});
+      render();
+      if(globalThis.ResizeObserver){const observer=new ResizeObserver(function(){if(state.tab!=='diagnostics')drawChart();});observer.observe(el('ts-primary-chart'));}
+      if(globalThis.Tweak){const tweak=new Tweak({container:root.querySelector('.ts-app'),onChange:function(){render();save();}});tweak.addToggle(state,'compact',{label:'Compact layout'});}
+    })();
+  </script>
+</div>

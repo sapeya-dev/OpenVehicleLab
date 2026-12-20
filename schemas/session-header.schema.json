@@ -1,0 +1,232 @@
+{
+  "$defs": {
+    "AdapterInfo": {
+      "additionalProperties": false,
+      "properties": {
+        "firmware": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Firmware"
+        },
+        "firmware_hash": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Firmware Hash"
+        },
+        "identity": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Identity"
+        },
+        "kind": {
+          "title": "Kind",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind"
+      ],
+      "title": "AdapterInfo",
+      "type": "object"
+    },
+    "PrivacyInfo": {
+      "additionalProperties": false,
+      "properties": {
+        "contains_location": {
+          "default": false,
+          "title": "Contains Location",
+          "type": "boolean"
+        },
+        "contains_vin": {
+          "title": "Contains Vin",
+          "type": "boolean"
+        },
+        "redacted": {
+          "default": false,
+          "title": "Redacted",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "contains_vin"
+      ],
+      "title": "PrivacyInfo",
+      "type": "object"
+    },
+    "SimulatorInfo": {
+      "additionalProperties": false,
+      "properties": {
+        "scenario": {
+          "title": "Scenario",
+          "type": "string"
+        },
+        "seed": {
+          "title": "Seed",
+          "type": "integer"
+        },
+        "version": {
+          "title": "Version",
+          "type": "string"
+        }
+      },
+      "required": [
+        "scenario",
+        "seed",
+        "version"
+      ],
+      "title": "SimulatorInfo",
+      "type": "object"
+    },
+    "SourceMode": {
+      "description": "Exactly one acquisition mode per session.",
+      "enum": [
+        "simulation",
+        "replay",
+        "host_polling",
+        "wican_telemetry"
+      ],
+      "title": "SourceMode",
+      "type": "string"
+    },
+    "VehicleInfo": {
+      "additionalProperties": false,
+      "properties": {
+        "pseudonym": {
+          "title": "Pseudonym",
+          "type": "string"
+        },
+        "synthetic": {
+          "title": "Synthetic",
+          "type": "boolean"
+        },
+        "vin": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Full VIN; private local records only",
+          "title": "Vin"
+        }
+      },
+      "required": [
+        "pseudonym",
+        "synthetic"
+      ],
+      "title": "VehicleInfo",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "adapter": {
+      "$ref": "#/$defs/AdapterInfo"
+    },
+    "created_utc": {
+      "title": "Created Utc",
+      "type": "string"
+    },
+    "decoder_version": {
+      "title": "Decoder Version",
+      "type": "string"
+    },
+    "format": {
+      "const": "toyotascan.session",
+      "default": "toyotascan.session",
+      "title": "Format",
+      "type": "string"
+    },
+    "format_version": {
+      "const": 1,
+      "default": 1,
+      "title": "Format Version",
+      "type": "integer"
+    },
+    "privacy": {
+      "$ref": "#/$defs/PrivacyInfo"
+    },
+    "profile_hash": {
+      "title": "Profile Hash",
+      "type": "string"
+    },
+    "profile_id": {
+      "title": "Profile Id",
+      "type": "string"
+    },
+    "profile_version": {
+      "title": "Profile Version",
+      "type": "string"
+    },
+    "record": {
+      "const": "header",
+      "default": "header",
+      "title": "Record",
+      "type": "string"
+    },
+    "session_id": {
+      "title": "Session Id",
+      "type": "string"
+    },
+    "simulator": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/SimulatorInfo"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "source_mode": {
+      "$ref": "#/$defs/SourceMode"
+    },
+    "vehicle": {
+      "$ref": "#/$defs/VehicleInfo"
+    },
+    "wall_clock_origin_utc": {
+      "title": "Wall Clock Origin Utc",
+      "type": "string"
+    }
+  },
+  "required": [
+    "session_id",
+    "source_mode",
+    "created_utc",
+    "wall_clock_origin_utc",
+    "profile_id",
+    "profile_version",
+    "profile_hash",
+    "decoder_version",
+    "adapter",
+    "vehicle",
+    "privacy"
+  ],
+  "title": "SessionHeader",
+  "type": "object"
+}

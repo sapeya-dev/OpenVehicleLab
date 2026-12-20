@@ -1,0 +1,140 @@
+{
+  "review_date_local": "2026-11-28",
+  "timezone": "Pacific/Honolulu",
+  "vehicle_testing_performed": false,
+  "repositories": [
+    {
+      "source_id": "S24",
+      "repository": "https://github.com/meatpiHQ/wican-fw",
+      "commit": "b44b3998f4ebf7c4b4eeb8ad12df75738de67c10",
+      "files": [
+        {
+          "path": "README.md",
+          "sha256": "0b5162b2fc5748d8e56d556613d6949c147fe06b3cfaf8f51bb71e3c16e4de27"
+        },
+        {
+          "path": "vehicle_profiles/README.md",
+          "sha256": "f894964cd104e6f2c5024cdde919a51141dd7378fa683b94bac9a4b0ec4fafc3"
+        },
+        {
+          "path": "vehicle_profiles/toyota/corolla.json",
+          "sha256": "68bf47f7273bb00be6984dd01caa7df66b962516be3fb3c2bc71343f694243c7"
+        }
+      ]
+    },
+    {
+      "source_id": "S25",
+      "repository": "https://github.com/meatpiHQ/meatpi-docs",
+      "commit": "de5828dcd501799c4f7ae884f2d18be8f144174d",
+      "files": [
+        {
+          "path": "docs/wican-pro/index.md",
+          "sha256": "23e78f3de6122f5848891a969a64127d1ae7b3f91d70e6a62cfdd09be92d31da"
+        },
+        {
+          "path": "docs/wican-pro/send-data/apps.md",
+          "sha256": "44af3edb1e2301ef68297f481890ead12835d9979fe1a3e6b508bdc1a0cbb660"
+        },
+        {
+          "path": "docs/wican-pro/send-data/j2534.md",
+          "sha256": "0caff06cb4e2cdf5b377638f960f530e33007c7adcbdfc7ac64f32d183bcd620"
+        }
+      ]
+    },
+    {
+      "source_id": "S26",
+      "repository": "https://github.com/OBDb/Toyota-Camry-Hybrid",
+      "commit": "58cbfd444bbf1fe6733c13dbe50e7fc82d19b95d",
+      "files": [
+        {
+          "path": "README.md",
+          "sha256": "5fe7c723790038658b928a20a544412feb91481fb6da54e7ee57e45d51e9da40"
+        },
+        {
+          "path": "LICENSE",
+          "sha256": "8cb7fbf0c30ba8728f4d6d276238b43554f41f8b435e23141a54f58560f5844c"
+        },
+        {
+          "path": "signalsets/v3/default.json",
+          "sha256": "d40d83612d1868eff743b08c4fd6e2897675ac19185f54b70e88292e4dc4d99d"
+        },
+        {
+          "path": "tests/test_cases/2007/command_support.yaml",
+          "sha256": "10a13ca145e7b68c094253c976d947dde0b722c4e96c2f7d5ecf008fa206941e"
+        }
+      ],
+      "test_year_directories": [
+        "2007",
+        "2012",
+        "2013",
+        "2018",
+        "2019",
+        "2021",
+        "2022",
+        "2023",
+        "2025"
+      ]
+    },
+    {
+      "source_id": "S27",
+      "repository": "https://github.com/OBDb/Toyota-Camry",
+      "commit": "f4b2429e66c98f71ce98bf610c7e00a8a1fbb758",
+      "files": [
+        {
+          "path": "LICENSE",
+          "sha256": "8cb7fbf0c30ba8728f4d6d276238b43554f41f8b435e23141a54f58560f5844c"
+        },
+        {
+          "path": "signalsets/v3/default.json",
+          "sha256": "0c45ad629ac1c953e65409ff5edff393c4c9e61cf0327829cc0c3f5e07eed403"
+        },
+        {
+          "path": "tests/test_cases/2010/command_support.yaml",
+          "sha256": "413df225c7042c10765a6894ed59e3c20641617fb7aff15447639a640518a615"
+        }
+      ],
+      "test_year_directories": [
+        "1999",
+        "2001",
+        "2002",
+        "2005",
+        "2006",
+        "2007",
+        "2008",
+        "2009",
+        "2010",
+        "2011",
+        "2012",
+        "2013",
+        "2014",
+        "2015",
+        "2016",
+        "2017",
+        "2018",
+        "2019",
+        "2020",
+        "2021",
+        "2022",
+        "2023",
+        "2024",
+        "2025",
+        "2026"
+      ]
+    },
+    {
+      "source_id": "S28",
+      "repository": "https://github.com/Ircama/ELM327-emulator",
+      "commit": "dd3b1d2b19368875830ea8c86cea070040c26caf",
+      "files": [
+        {
+          "path": "README.md",
+          "sha256": "a6d094f1815f9491a703d062666216642778385bb94c2afab5937bb0fd45243f"
+        },
+        {
+          "path": "LICENSE",
+          "sha256": "1349a4b6148492b44f629e64eed676612e234fe9a839e4f3b277c1482c8849f1"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,298 @@
+{
+  "$defs": {
+    "Evidence": {
+      "description": "Support evidence for a signal on a vehicle configuration.\n\n``synthetic`` is off the evidence ladder: it marks simulator output and can\nnever be promoted to vehicle evidence.",
+      "enum": [
+        "synthetic",
+        "candidate",
+        "documented",
+        "observed",
+        "cross_validated"
+      ],
+      "title": "Evidence",
+      "type": "string"
+    },
+    "HealthAssessment": {
+      "enum": [
+        "unknown",
+        "within_reference",
+        "warming",
+        "advisory",
+        "critical"
+      ],
+      "title": "HealthAssessment",
+      "type": "string"
+    },
+    "MeasurementKind": {
+      "enum": [
+        "ecu_reported",
+        "derived",
+        "user_annotation",
+        "synthetic"
+      ],
+      "title": "MeasurementKind",
+      "type": "string"
+    },
+    "Provenance": {
+      "additionalProperties": false,
+      "description": "Where a value came from and which definitions produced it.",
+      "properties": {
+        "adapter": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Adapter"
+        },
+        "decoder_version": {
+          "title": "Decoder Version",
+          "type": "string"
+        },
+        "epoch": {
+          "description": "Connection epoch; a reconnect starts a new one",
+          "minimum": 1,
+          "title": "Epoch",
+          "type": "integer"
+        },
+        "origin_mode": {
+          "$ref": "#/$defs/SourceMode",
+          "description": "Mode that acquired the raw exchanges; differs from source_mode only in replay"
+        },
+        "profile_hash": {
+          "title": "Profile Hash",
+          "type": "string"
+        },
+        "profile_id": {
+          "title": "Profile Id",
+          "type": "string"
+        },
+        "session_id": {
+          "title": "Session Id",
+          "type": "string"
+        },
+        "source_mode": {
+          "$ref": "#/$defs/SourceMode"
+        }
+      },
+      "required": [
+        "session_id",
+        "source_mode",
+        "origin_mode",
+        "epoch",
+        "profile_id",
+        "profile_hash",
+        "decoder_version"
+      ],
+      "title": "Provenance",
+      "type": "object"
+    },
+    "Quality": {
+      "enum": [
+        "valid",
+        "stale",
+        "missing",
+        "invalid",
+        "incomplete"
+      ],
+      "title": "Quality",
+      "type": "string"
+    },
+    "SourceMode": {
+      "description": "Exactly one acquisition mode per session.",
+      "enum": [
+        "simulation",
+        "replay",
+        "host_polling",
+        "wican_telemetry"
+      ],
+      "title": "SourceMode",
+      "type": "string"
+    },
+    "TimestampQuality": {
+      "enum": [
+        "synthetic_virtual_clock",
+        "host_receive",
+        "source_supplied"
+      ],
+      "title": "TimestampQuality",
+      "type": "string"
+    },
+    "Timestamps": {
+      "additionalProperties": false,
+      "properties": {
+        "quality": {
+          "$ref": "#/$defs/TimestampQuality"
+        },
+        "received_utc": {
+          "title": "Received Utc",
+          "type": "string"
+        },
+        "request_started_monotonic_ns": {
+          "minimum": 0,
+          "title": "Request Started Monotonic Ns",
+          "type": "integer"
+        },
+        "response_completed_monotonic_ns": {
+          "minimum": 0,
+          "title": "Response Completed Monotonic Ns",
+          "type": "integer"
+        },
+        "source_sample_time": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Source Sample Time"
+        },
+        "uncertainty_ms": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Uncertainty Ms"
+        }
+      },
+      "required": [
+        "request_started_monotonic_ns",
+        "response_completed_monotonic_ns",
+        "received_utc",
+        "quality"
+      ],
+      "title": "Timestamps",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "One normalized value, or its explicit absence.",
+  "properties": {
+    "ecu_id": {
+      "title": "Ecu Id",
+      "type": "string"
+    },
+    "evidence": {
+      "$ref": "#/$defs/Evidence"
+    },
+    "exchange_seq": {
+      "anyOf": [
+        {
+          "minimum": 0,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Raw exchange reference",
+      "title": "Exchange Seq"
+    },
+    "freshness_deadline_ms": {
+      "anyOf": [
+        {
+          "exclusiveMinimum": 0,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Freshness Deadline Ms"
+    },
+    "health": {
+      "$ref": "#/$defs/HealthAssessment",
+      "default": "unknown"
+    },
+    "kind": {
+      "$ref": "#/$defs/MeasurementKind"
+    },
+    "provenance": {
+      "$ref": "#/$defs/Provenance"
+    },
+    "quality": {
+      "$ref": "#/$defs/Quality"
+    },
+    "quality_reasons": {
+      "default": [],
+      "items": {
+        "type": "string"
+      },
+      "title": "Quality Reasons",
+      "type": "array"
+    },
+    "query_id": {
+      "title": "Query Id",
+      "type": "string"
+    },
+    "record": {
+      "const": "measurement",
+      "default": "measurement",
+      "title": "Record",
+      "type": "string"
+    },
+    "signal_id": {
+      "title": "Signal Id",
+      "type": "string"
+    },
+    "sweep_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Sweep Id"
+    },
+    "timestamps": {
+      "$ref": "#/$defs/Timestamps"
+    },
+    "unit": {
+      "title": "Unit",
+      "type": "string"
+    },
+    "value": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Value"
+    }
+  },
+  "required": [
+    "signal_id",
+    "value",
+    "unit",
+    "kind",
+    "quality",
+    "evidence",
+    "ecu_id",
+    "query_id",
+    "timestamps",
+    "provenance"
+  ],
+  "title": "Measurement",
+  "type": "object"
+}

@@ -1,0 +1,51 @@
+feature_id,area,capability,priority,evidence_class,implementation_status,owner_vehicle_validated,acceptance_requirement
+F01,Overview,Connection source and sample age,P0,design,planned,false,Mode visible everywhere
+F02,Overview,System coverage and attention items,P0,design,planned,false,Unknown and unscanned never healthy
+F03,Engine,RPM and vehicle speed,P0,generic_candidate,planned,false,Supported PID and exact-car comparison
+F04,Engine,Coolant temperature and warm-up trend,P0,generic_candidate,planned,false,Context and sensor reference checked
+F05,Engine,Intake and ambient temperature,P0,generic_candidate,planned,false,Each supported channel compared
+F06,Engine,Load MAF and throttle context,P0,generic_candidate,planned,false,Units and zero/engine-off behavior checked
+F07,Engine,Short and long fuel trims,P0,generic_candidate,planned,false,Closed-loop and load conditions documented
+F08,Engine,Air fuel and oxygen sensor data,P1,generic_candidate,planned,false,Correct sensor and PID variant verified
+F09,Engine,Misfire counters and history,P1,same_year_camry_candidate,planned,false,Hybrid applicability and reset behavior checked
+F10,Engine,Oil temperature or pressure where exposed,P1,research_required,planned,false,No invented values from unrelated engine profiles
+F11,Battery,All 17 block voltages,P0,documented_S15_S16,planned,false,All positions scales and complete sweeps cross-validated
+F12,Battery,Block voltage spread and extrema,P0,derived_design,planned,false,Only complete time-qualified sweeps
+F13,Battery,ECU state of charge,P0,documented_S16,planned,false,Correct item semantics and precision
+F14,Battery,Pack current and direction,P0,documented_S16,planned,false,Charge/discharge sign independently compared
+F15,Battery,Reported or derived pack voltage,P0,research_required,planned,false,Source and derivation clearly separated
+F16,Battery,Derived battery power,P0,derived_design,planned,false,Time-aligned voltage and current
+F17,Battery,Battery temperatures TB1 TB2 TB3 TB4,P0,documented_S16,planned,false,Resolve and compare all four target channels
+F18,Battery,Intake air temperature,P0,documented_S16,planned,false,Independent sensor identity and scale
+F19,Battery,ECU internal resistance R01 to R17,P1,documented_S16,planned,false,Units precision and estimate semantics checked
+F20,Battery,Fan mode and available feedback,P1,documented_S16,planned,false,Reported state not equated with airflow
+F21,Battery,Charge and discharge control values,P1,documented_S16,planned,false,Meaning sign and units verified
+F22,Battery,Condition-filtered block comparison,P1,derived_design,planned,false,Load SOC temperature and quality gates
+F23,Battery,Energy throughput and coverage,P1,derived_design,planned,false,No integration over unqualified gaps
+F24,Hybrid,MG1 and MG2 thermal and speed data,P1,service_research,planned,false,Exact ECU payload and labels verified
+F25,Hybrid,Inverter and converter temperatures,P1,service_research,planned,false,Correct sensor identity and context
+F26,Hybrid,Coolant pump and converter state,P1,documented_S16,planned,false,Read status independently validated
+F27,Brakes,Wheel speeds,P1,2007_hybrid_candidate,planned,false,Four channel order and exact-car mapping
+F28,Brakes,Pedal and stop-light status,P1,2007_hybrid_candidate,planned,false,Switch polarity and operating state
+F29,Brakes,Regeneration request and operation,P1,2007_hybrid_candidate,planned,false,Units and semantics verified
+F30,Brakes,ABS VSC ECB fault reporting,P1,research_required,planned,false,ECU scope and detail codes preserved
+F31,Electrical,Adapter supply voltage,P0,adapter_documented,planned,false,Comparison to independent low-voltage reading
+F32,Electrical,ECU auxiliary voltage and DC/DC context,P0,documented_S16,planned,false,Measurement sources kept distinct
+F33,Climate,HVAC temperatures and states,P1,2007_hybrid_candidate,planned,false,Correct sensor and channel definitions
+F34,Body,TPMS readings and sensor identity,P1,research_required,planned,false,Do not assign wheel location without evidence
+F35,Body,EPS body and SRS diagnostic reads,P1,research_required,planned,false,Read-only per-system reachability and codes
+F36,Diagnostics,Stored pending and supported permanent DTCs,P0,generic_candidate,planned,false,Unsupported categories shown explicitly
+F37,Diagnostics,Toyota INF and enhanced status,P0,research_required,planned,false,Compare exact ECU details to reference
+F38,Diagnostics,Generic and enhanced freeze frames,P0,research_required,planned,false,Snapshot source and time retained
+F39,Diagnostics,Readiness monitors,P0,generic_candidate,planned,false,Unsupported versus incomplete distinguished
+F40,Diagnostics,Mode 06 test results,P1,research_required,planned,false,Scaling interpretation and applicability verified
+F41,Diagnostics,ECU inventory and calibration IDs,P0,research_required,planned,false,No response not treated as absent
+F42,Sessions,Record bookmark and deterministic replay,P0,design,planned,false,Round-trip evidence and hardware isolation
+F43,Sessions,Multi-session comparison and reports,P1,design,planned,false,Comparable conditions and redaction
+F44,Charts,Linked cursor and peak-preserving display,P0,design,planned,false,Gaps peaks axes and units verified
+F45,Charts,Contextual color bands and explanations,P0,design,planned,false,Documented thresholds context persistence hysteresis
+F46,Platform,Responsive tablet UI through local backend,P1,design,planned,false,Touch auth and reconnect checks
+F47,Controls,DTC clear,P2,deferred_service,planned,false,Independent procedure and state-change validation
+F48,Controls,Documented fan or pump service test,P2,deferred_service,planned,false,Bounded execution and verified disconnect recovery
+F49,Expansion,Second vehicle profile,P1,design,planned,false,Different topology without Camry code branches
+F50,Excluded,Tuning flashing immobilizer and driving actuation,excluded,scope_decision,excluded,false,No implementation planned
