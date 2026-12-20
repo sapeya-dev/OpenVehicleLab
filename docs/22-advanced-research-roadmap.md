@@ -2,6 +2,10 @@
 
 This expansion follows the owner's 2026-11-29 direction. It adds work beyond the implemented B01–B17 offline foundation. Existing hardware gates G4a/G4b/G5/G6 and the outstanding G3 owner walkthrough remain valid. The earlier P1–P6 estimate is historical baseline planning, not a fresh estimate of remaining work.
 
+## Broader diagnostic capability research
+
+The [offline study](39-diagnostic-capability-research.md) checks 30 DTC reports across five simulated recordings and tests one case over local MCP. AR27 should resolve reference applicability and withdrawals before code guidance ships. AR15 needs case-scoped reads and negative controls before AR16 evaluation. The [ranked proposals](39-diagnostic-capability-research.md#delivery-order) also cover performance logs and AR22–AR30 service research.
+
 ## Research completed in this phase
 
 - Reviewed current analysis, recording and planning boundaries; verified that advanced diagnosis is not already implemented.

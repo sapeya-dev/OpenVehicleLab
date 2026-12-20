@@ -1,4 +1,10 @@
-# Contributing to ToyotaScan
+# Contributing to OpenVehicleLab
+
+## Vehicle observations and technical references
+
+You can help without a development setup. [Report a vehicle observation](docs/40-community-validation.md) using an existing result or review a source for one feature. Share a de-identified text summary and keep raw files private. Maintainers use these reports to propose scoped review and implementation tickets.
+
+## Code and contracts
 
 Read [AGENTS.md](AGENTS.md), the assigned [ticket](.tickets/), and the relevant evidence contract before editing. The project serves owners and independent mechanics, initially with synthetic evidence for a US-market 2010 Camry Hybrid. No vehicle profile currently enables acquisition.
 

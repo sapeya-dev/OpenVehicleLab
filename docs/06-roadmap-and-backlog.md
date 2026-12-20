@@ -1,5 +1,9 @@
 # Development roadmap and backlog
 
+## Research phase for broader coverage
+
+The [first coverage study](39-diagnostic-capability-research.md) compares two 2010 Camry powertrains and a 2025 Explorer test group. It recommends a read-only code detail view first. Review the [five code examples](39-diagnostic-capability-research.md#trouble-code-pilot) and [acceptance criteria](39-diagnostic-capability-research.md#delivery-order) before implementation. Hardware and service gates remain separate.
+
 ## Delivery assumptions
 
 Estimates are engineering effort for one experienced developer, with occasional technician support and available reference information. Hardware delivery, vehicle availability, licensed service information and technician/reference-tool access have external lead times. Arrange them before P4; waiting for them is not included in its 2–3 engineering weeks. Ranges are provisional; mapping Toyota enhanced diagnostics is the largest uncertainty.
