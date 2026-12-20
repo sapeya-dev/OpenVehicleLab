@@ -1,8 +1,12 @@
-# ToyotaScan
+# OpenVehicleLab
 
-ToyotaScan is the working name for a local vehicle health and diagnostics dashboard built around WiCAN Pro. The first target is a **US-market 2010 Toyota Camry Hybrid**. It will run on a laptop or small computer, with a responsive interface suitable for a tablet later.
+OpenVehicleLab is a local vehicle diagnostics dashboard for owners and independent mechanics. Try a simulated drive, review recorded signals and fault codes, or compare evidence from different drives. The first research vehicle is a **US-market 2010 Toyota Camry Hybrid** with a WiCAN Pro adapter.
 
-The product should make live vehicle data understandable: clear system status, synchronized charts, useful history, battery detail, and traceable diagnostic findings. **Engine health and fault diagnosis drive the scope; performance tuning does not.**
+**Help expand vehicle coverage.** Share a de-identified observation for one feature, check a manufacturer reference or reproduce an example offline. The study tracks each vehicle variant and operation separately. [Contribution guide](docs/40-community-validation.md) · [Vehicle coverage study](docs/39-diagnostic-capability-research.md#vehicle-coverage)
+
+The Python package and command are still named `toyotascan`. [Run it offline](#run-it-offline)
+
+## Project background
 
 This repository contains the research and development plan and the original offline foundation (roadmap B01–B17 and B34): contracts, request policy, an original simulator with 19 scenarios, ELM327-style framing, a central scheduler, generic OBD codecs, power-state and identity handling, session recording and replay, a rule engine with an assessment gate, reports, redacted exports, backup, a local API and a React dashboard served from it. A separate parked test verified four generic readings over WiCAN Pro. The dashboard can now [review the saved capture](docs/36-recorded-vehicle.md). The [recording monitor](docs/37-recording-monitor.md) follows a separate recorder's files. Dashboard vehicle acquisition remains disabled. Initial research was checked on **2026-11-28**; the expanded platform research is dated **2026-11-29, Pacific/Honolulu**.
 
