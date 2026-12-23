@@ -48,6 +48,9 @@ jobs:
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version-file: .node-version
+      # Pull requests are checked out without a branch, which the ticket tool refuses.
+      - name: Name the checked-out commit
+        run: git switch -C ci-run
       - name: Use the pinned npm
         run: npm install --global "npm@$(cat .npm-version)"
       - name: Install locked dependencies
