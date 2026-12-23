@@ -1,0 +1,29 @@
+name: Something is broken or confusing
+description: Report a bug, a setup problem or an unclear screen or page
+title: "[Bug] "
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: Please use simulated data. Leave out VINs, plates, locations and raw recordings from a real car.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: How can we see it too?
+      description: Include the scenario name and speed if you used the simulator.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version or commit
+  - type: input
+    id: system
+    attributes:
+      label: Operating system, Python version and browser
